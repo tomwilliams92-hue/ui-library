@@ -80,3 +80,6 @@ Source, licence and original copyright for every item:
 - **review-009** Bento review grid with featured quote: hyperui (https://github.com/markmead/hyperui/blob/main/public/examples/marketing/testimonials/2.html), MIT. Copyright (c) Mark Mead
 - **review-010** Review list with filter chips and owner replies: hyperui (https://github.com/markmead/hyperui/blob/main/public/examples/marketing/testimonials/3.html), MIT. Copyright (c) Mark Mead
 - **review-011** Snap-scroll review carousel with arrows and progress: hyperui (https://github.com/markmead/hyperui/blob/main/public/examples/marketing/testimonials/2.html), MIT. Copyright (c) Mark Mead
+- **table-001** Data table with sorting, selection and pages: astryx (https://github.com/meta/astryx/tree/main/packages/core/src/Table), MIT. Copyright (c) 2026 Meta Platforms, Inc.
+- **chat-001** AI chat with tool calls and streaming reply: astryx (https://github.com/meta/astryx/tree/main/packages/core/src/Chat), MIT. Copyright (c) 2026 Meta Platforms, Inc.
+- **sidebar-001** App layout with collapsible side nav and phone drawer: astryx (https://github.com/meta/astryx/tree/main/packages/core/src/AppShell), MIT. Copyright (c) 2026 Meta Platforms, Inc.
