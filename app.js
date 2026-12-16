@@ -325,6 +325,16 @@ function onLoad(ev) {
   if (!f.dataset.live || f.src === "about:blank") return;
   clearTimeout(timers.get(f));
   clearMsg(f);
+  // A demo that loaded but drew nothing (blank file, script error, server
+  // error page) counts as failed too. Same-origin, so the body is readable.
+  let empty = false;
+  try {
+    const doc = f.contentDocument, b = doc?.body;
+    empty = !b || (!b.childElementCount && !b.textContent.trim()) ||
+      doc.title === "Error response" ||
+      !b.querySelector(":not(script):not(style):not(template)");
+  } catch { /* not readable: trust the load event */ }
+  if (empty) failed(f);
 }
 function failed(f) {
   const frame = f.parentElement;
