@@ -1,0 +1,6 @@
+{"ref": "scroll-007", "name": "Zoom into photo hero", "category": "scroll",
+ "source": "gsap", "source_url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+ "licence": "site-terms", "copyright": "GSAP Standard Licence (free use, https://gsap.com/standard-license). Pinned scrubbed timeline pattern from the GSAP ScrollTrigger docs; markup and styling here are original.",
+ "framework": "GSAP + ScrollTrigger", "libs": ["gsap"], "added": "2026-12-16",
+ "changes": "Pinned hero with a scrubbed timeline: the photo zooms into the bike, the headline lifts away and fades, a dark shade comes in and a second message appears. Copy for a bike-hire shop. Reduced motion shows the photo and headline stacked, with no zoom. Photo from Unsplash (photo-1507035895480-2b3156c31fc8, unsplash.com/photos/1507035895480-2b3156c31fc8); photographer name could not be retrieved, Unsplash licence needs no credit.",
+ "restyle": ["--accent", "--ink", "--surface", "--font", "--radius", "--origin"], "animated": true}

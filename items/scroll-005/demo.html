@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smooth scroll with velocity marquee</title>
+<link rel="stylesheet" href="../../vendor/lenis/lenis.css">
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #101c26;
+  --muted: #53636f;
+  --surface: #f2f4f3;
+  --accent: #1c6fb5;
+  --band: #101c26;
+  --band-ink: #f2f4f3;
+  --radius: 16px;
+  --speed: 4;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; }
+.hero { padding: 96px 48px 48px; max-width: 1180px; margin: 0 auto; }
+.hero h1 { margin: 0 0 24px; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -0.035em; max-width: 12ch; }
+.hero p { margin: 0 0 32px; max-width: 40ch; font-size: 19px; line-height: 1.5; color: var(--muted); }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; transition: background .2s; }
+.btn:hover { background: var(--ink); }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.rows { padding: 48px 0; background: var(--band); color: var(--band-ink); overflow: hidden; display: grid; gap: 16px; }
+.row { overflow: hidden; white-space: nowrap; }
+.row__belt { display: inline-flex; will-change: transform; }
+.row__set { display: inline-flex; flex: none; align-items: center; }
+.row__set span { font-size: clamp(56px, 9vw, 132px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; padding-right: .3em; }
+.row__set span.dot { font-weight: 300; color: var(--accent); }
+.row--outline .row__set span { color: var(--band); -webkit-text-stroke: 3px var(--band-ink); paint-order: stroke fill; }
+.row--outline .row__set span.dot { -webkit-text-stroke: 0; paint-order: normal; color: var(--accent); }
+.services { max-width: 1180px; margin: 0 auto; padding: 96px 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.services h2 { grid-column: 1 / -1; margin: 0; font-size: 40px; letter-spacing: -0.02em; }
+.services article { padding-top: 24px; border-top: 2px solid var(--ink); }
+.services h3 { margin: 0 0 8px; font-size: 22px; }
+.services p { margin: 0 0 16px; color: var(--muted); font-size: 17px; line-height: 1.55; }
+.services b { font-size: 15px; }
+.foot { padding: 48px; text-align: center; color: var(--muted); font-size: 15px; }
+@media (max-width: 760px) { .services { grid-template-columns: 1fr; padding: 48px 24px; } .hero { padding: 48px 24px 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .row { white-space: normal; }
+  .row__belt { display: block; transform: none !important; }
+  .row__set[aria-hidden="true"] { display: none; }
+  .row__set { display: flex; flex-wrap: wrap; padding: 0 48px; }
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <h1>Plumbing that gets fixed first time</h1>
+  <p>Local, insured and on the road by 8. Most call-outs are sorted the same day.</p>
+  <a class="btn" href="#">Book a visit</a>
+</section>
+<section class="rows" aria-label="What we do">
+  <div class="row" data-dir="-1">
+    <div class="row__belt"><div class="row__set"><span>Boilers</span><span class="dot">/</span><span>Bathrooms</span><span class="dot">/</span><span>Leaks</span><span class="dot">/</span><span>Heating</span><span class="dot">/</span></div></div>
+  </div>
+  <div class="row row--outline" data-dir="1">
+    <div class="row__belt"><div class="row__set"><span>Same-day call-outs</span><span class="dot">/</span><span>Fixed prices</span><span class="dot">/</span><span>Gas Safe</span><span class="dot">/</span></div></div>
+  </div>
+</section>
+<section class="services">
+  <h2>Three jobs we do most</h2>
+  <article><h3>Boiler service</h3><p>Safety check, clean and written report, usually 45 minutes.</p><b>£75 fixed</b></article>
+  <article><h3>Leak and burst</h3><p>Out within two hours across Conwy and Denbighshire, seven days a week.</p><b>From £90 call-out</b></article>
+  <article><h3>New bathrooms</h3><p>Strip out to tiled and finished, one tradesperson in charge from start to end.</p><b>Free survey</b></article>
+</section>
+<p class="foot">Open today 8 till 5 &middot; Gas Safe registered &middot; Fully insured</p>
+<script src="../../vendor/lenis/lenis.min.js"></script>
+<script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rows = [].slice.call(document.querySelectorAll(".row"));
+  var base = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--speed")) || 4;
+  if (reduce) return;
+  var lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+  var factor = 0, states = [];
+  rows.forEach(function (row) {
+    var belt = row.querySelector(".row__belt"), set = row.querySelector(".row__set");
+    var w = 0, copies = 0;
+    function fit() {
+      w = set.getBoundingClientRect().width;
+      var need = Math.max(2, Math.ceil(row.clientWidth / w) + 1);
+      while (copies < need) { if (copies > 0) { var c = set.cloneNode(true); c.setAttribute("aria-hidden", "true"); belt.appendChild(c); } copies++; }
+      st.w = w;
+    }
+    var st = { belt: belt, x: 0, w: 0, dir: parseFloat(row.dataset.dir) || 1, cur: parseFloat(row.dataset.dir) || 1 };
+    fit(); addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    states.push(st);
+  });
+  var last = performance.now();
+  function raf(t) {
+    lenis.raf(t);
+    var dt = Math.min(0.05, (t - last) / 1000); last = t;
+    var target = Math.max(-5, Math.min(5, lenis.velocity / 4));
+    factor += (target - factor) * 0.12;
+    states.forEach(function (s) {
+      var absF = Math.abs(factor);
+      if (absF > 0.1) s.cur = s.dir * (factor >= 0 ? 1 : -1);
+      var pps = (s.w * base) / 100;
+      s.x += s.cur * pps * (1 + absF * 3) * dt;
+      if (s.w) { var m = ((s.x % s.w) + s.w) % s.w; s.belt.style.transform = "translate3d(" + (-m) + "px,0,0)"; }
+    });
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+})();
+</script>
+</body>
+</html>

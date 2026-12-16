@@ -1,0 +1,24 @@
+{
+ "ref": "bg-004",
+ "name": "Dot pattern with moving mask",
+ "category": "bg",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/dot-pattern",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Adapted from Dot Pattern: static dot grid in CSS plus a brighter dot layer revealed through a slowly drifting radial mask (@property animation) instead of per-dot glow; warm café palette.",
+ "restyle": [
+  "--surface",
+  "--ink",
+  "--dot",
+  "--dot-hi",
+  "--gap",
+  "--speed",
+  "--font",
+  "--radius"
+ ],
+ "animated": true
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Light rays background</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:relative;min-height:100dvh;overflow:hidden;display:grid;place-items:center;padding:32px;box-sizing:border-box;isolation:isolate}
+.copy{position:relative;z-index:2;text-align:center;max-width:640px}
+.copy .kicker{margin:0 0 12px;font-size:clamp(12px,1.6vw,14px);font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.copy h1{margin:0;font-size:clamp(28px,5.2vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.copy p.sub{margin:16px auto 0;font-size:clamp(14px,1.8vw,18px);line-height:1.5;color:var(--muted);max-width:44ch}
+.copy a.cta{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:0 24px;border-radius:var(--radius);background:var(--ink);color:var(--surface);font-weight:600;font-size:15px;text-decoration:none;transition:opacity .2s}
+.copy a.cta:hover{opacity:.88}
+.copy a.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+:root{--surface:#0c2230;--ink:#eef6f8;--muted:#b4cbd3;--ray:rgba(160,210,255,.3);--blur:36px;--length:90dvh;--speed:14s;--radius:12px;--font:"Plus Jakarta Sans",system-ui,sans-serif}
+.rays{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate}
+.rays::before,.rays::after{content:"";position:absolute;inset:0;opacity:.6}
+.rays::before{background:radial-gradient(circle at 20% 15%,color-mix(in srgb,var(--ray) 45%,transparent),transparent 70%)}
+.rays::after{background:radial-gradient(circle at 80% 10%,color-mix(in srgb,var(--ray) 35%,transparent),transparent 75%)}
+.ray{position:absolute;top:-12%;left:var(--l);width:var(--w);height:var(--length);transform-origin:top center;border-radius:999px;
+ background:linear-gradient(to bottom,color-mix(in srgb,var(--ray) 70%,transparent),transparent);filter:blur(var(--blur));mix-blend-mode:screen;opacity:0;
+ transform:translateX(-50%) rotate(var(--r0));animation:ray var(--d) ease-in-out var(--delay) infinite}
+@keyframes ray{0%,100%{opacity:0;transform:translateX(-50%) rotate(calc(var(--r0) - var(--s)))}50%{opacity:var(--i);transform:translateX(-50%) rotate(calc(var(--r0) + var(--s)))}}
+@media (prefers-reduced-motion:reduce){.ray{animation:none;opacity:calc(var(--i)*.6)}}
+</style></head>
+<body><main class="stage">
+<div class="rays" id="rays" aria-hidden="true"></div>
+<div class="copy"><p class="kicker">Menai Dental Care</p><h1>A calm dental visit, close to home</h1><p class="sub">New patients welcome. Evening appointments on Tuesdays.</p></div>
+</main>
+<script>
+(function(){
+ var host=document.getElementById("rays"),speed=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--speed"))||14;
+ var COUNT=9;for(var i=0;i<COUNT;i++){
+  var e=document.createElement("div");e.className="ray";
+  var s=e.style;
+  s.setProperty("--l",(6+(i+Math.random()*.8)*(88/COUNT))+"%");
+  s.setProperty("--r0",(-28+Math.random()*56)+"deg");
+  s.setProperty("--w",(160+Math.random()*160)+"px");
+  s.setProperty("--s",(0.8+Math.random()*1.8)+"deg");
+  s.setProperty("--i",(0.8+Math.random()*0.4).toFixed(2));
+  s.setProperty("--d",(speed*(0.75+Math.random()*0.5)).toFixed(1)+"s");
+  s.setProperty("--delay",(-Math.random()*speed).toFixed(1)+"s");
+  host.appendChild(e);
+ }
+})();
+</script></body></html>

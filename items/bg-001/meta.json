@@ -1,0 +1,24 @@
+{
+ "ref": "bg-001",
+ "name": "Retro perspective grid",
+ "category": "bg",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/retro-grid",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind (WebGL, CSS fallback)",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Converted to plain CSS (the original's own CSS fallback: a 3D-tilted grid scrolling forward); slate and sea palette; copy for a bike-hire shop.",
+ "restyle": [
+  "--surface",
+  "--ink",
+  "--line",
+  "--cell",
+  "--angle",
+  "--speed",
+  "--font",
+  "--radius"
+ ],
+ "animated": true
+}

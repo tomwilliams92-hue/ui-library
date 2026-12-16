@@ -1,0 +1,6 @@
+{"ref": "hero-006", "name": "Product-shot hero with tilting job-booking dashboard", "category": "hero",
+ "source": "magicui", "source_url": "https://magicui.design/docs/components/safari",
+ "licence": "MIT", "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion", "libs": [], "added": "2026-12-16",
+ "changes": "Browser-frame product shot idea from Magic UI's safari mockup and hero-section pattern, rebuilt in plain HTML/CSS: a job-booking app screen drawn in HTML (no screenshot), tilting flat on load with rows and a new-booking toast arriving. Copy for a trades booking app.",
+ "restyle": ["--accent", "--accent-soft", "--ink", "--surface", "--card", "--line", "--font", "--radius"], "animated": true}

@@ -1,0 +1,6 @@
+{"ref": "scroll-001", "name": "Stacking service cards", "category": "scroll",
+ "source": "animata", "source_url": "https://animata.design/docs/scroll/stacked-sections",
+ "licence": "MIT", "copyright": "Copyright (c) Animata",
+ "framework": "React + Tailwind", "libs": [], "added": "2026-12-16",
+ "changes": "Converted Stacked Sections to plain CSS (position: sticky) and about 30 lines of JS for the scale-down as the next card covers the last. Copy rewritten for a landscaper. Photo from Unsplash (photo-1416879595882-3373a0480b5b, unsplash.com/photos/1416879595882-3373a0480b5b), reused and cropped differently on each card; photographer name could not be retrieved, Unsplash licence needs no credit.",
+ "restyle": ["--accent", "--ink", "--surface", "--font", "--radius", "--stack-offset", "--card-h", "--card-1", "--card-2", "--card-3", "--card-4"], "animated": true}

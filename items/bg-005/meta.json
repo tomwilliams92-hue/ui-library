@@ -1,0 +1,24 @@
+{
+ "ref": "bg-005",
+ "name": "Light rays",
+ "category": "bg",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/light-rays",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Converted to CSS keyframes (Motion replaced); rays generated once by a few lines of JS; deep sea blue background; copy for a dental clinic.",
+ "restyle": [
+  "--surface",
+  "--ink",
+  "--ray",
+  "--blur",
+  "--length",
+  "--speed",
+  "--font",
+  "--radius"
+ ],
+ "animated": true
+}

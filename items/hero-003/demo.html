@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centred hero with soft animated background</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #10272b;
+  --muted: #4d6468;
+  --surface: #f4f8f6;
+  --accent: #0f766e;
+  --accent-ink: #fff;
+  --glow-a: #9fd8cc;
+  --glow-b: #f3d9b1;
+  --glow-c: #b9d6ee;
+  --radius: 12px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--surface); }
+.hero { position: relative; min-height: 100dvh; overflow: hidden; display: flex; flex-direction: column; isolation: isolate; }
+.mesh { position: absolute; inset: -20%; z-index: -2; filter: blur(80px); opacity: .5; }
+.mesh i { position: absolute; border-radius: 50%; width: 46vw; height: 46vw; animation: float calc(22s / var(--speed)) ease-in-out infinite alternate; }
+.mesh i:nth-child(1) { background: var(--glow-a); left: 8%; top: 6%; }
+.mesh i:nth-child(2) { background: var(--glow-b); right: 6%; top: 18%; animation-duration: calc(28s / var(--speed)); animation-delay: -6s; }
+.mesh i:nth-child(3) { background: var(--glow-c); left: 32%; bottom: 0; animation-duration: calc(34s / var(--speed)); animation-delay: -12s; }
+@keyframes float { from { transform: translate(-6%, -4%) scale(1); } to { transform: translate(8%, 6%) scale(1.15); } }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 48px; }
+.logo { font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.links { display: flex; gap: 32px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.links a { color: inherit; text-decoration: none; transition: color .2s; }
+.links a:hover { color: var(--ink); }
+.cta-sm { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; text-decoration: none; }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px 24px 48px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,.65); border: 1px solid rgba(16,39,43,.1); font-size: 14px; font-weight: 600; margin-bottom: 32px; text-decoration: none; color: var(--ink); backdrop-filter: blur(8px); transition: background .2s; }
+.badge:hover { background: rgba(255,255,255,.9); }
+.shine { color: var(--ink); }
+h1 { font-size: clamp(44px, 6.2vw, 80px); line-height: 1.04; letter-spacing: -.04em; font-weight: 800; margin: 0 0 24px; max-width: 14em; text-wrap: balance; }
+.rot { display: inline-block; position: relative; color: var(--accent); height: 1.1em; vertical-align: bottom; overflow: hidden; }
+.rot span { display: block; transition: transform .5s cubic-bezier(.7,0,.2,1), opacity .5s; }
+.rot span.out { position: absolute; left: 0; top: 0; transform: translateY(-100%); opacity: 0; }
+.rot span.pre { transform: translateY(100%); opacity: 0; }
+p.sub { font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 32em; margin: 0 0 32px; text-wrap: pretty; }
+.actions { display: flex; gap: 12px; margin-bottom: 48px; }
+.btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; font: 600 16px var(--font); text-decoration: none; transition: transform .2s, background .2s; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { transform: translateY(-2px); }
+.btn.ghost { background: rgba(255,255,255,.7); border: 1px solid rgba(16,39,43,.15); color: var(--ink); }
+.btn.ghost:hover { background: #fff; }
+.btn:focus-visible, .badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.stats { display: flex; gap: 48px; justify-content: center; }
+.stats div { text-align: center; }
+.stats b { display: block; font-size: 32px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stats span { font-size: 14px; color: var(--muted); }
+.in { opacity: 0; transform: translateY(16px); animation: in .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 100ms + 100ms); }
+@keyframes in { to { opacity: 1; transform: none; } }
+@media (max-width: 760px) { nav { padding: 16px 24px; } .links { display: none; } .stats { gap: 24px; } .actions { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .in { animation: none; opacity: 1; transform: none; } .mesh i { animation: none; } .rot span { transition: none; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+  <nav class="in" style="--i:0">
+    <div class="logo">Penrhos Dental</div>
+    <div class="links"><a href="#">Treatments</a><a href="#">Our team</a><a href="#">Prices</a><a href="#">Contact</a></div>
+    <a class="cta-sm" href="#">Book online</a>
+  </nav>
+  <main>
+    <a class="badge in" style="--i:1" href="#"><span class="shine">Now taking new NHS and private patients</span></a>
+    <h1 class="in" style="--i:2">Gentle dentistry for <span class="rot" id="rot"><span>every family</span></span></h1>
+    <p class="sub in" style="--i:3">Check-ups, hygiene and emergency appointments in Llandudno, with evening and Saturday slots and a team that never rushes you.</p>
+    <div class="actions in" style="--i:4">
+      <a class="btn primary" href="#">Book a check-up</a>
+      <a class="btn ghost" href="#">See our prices</a>
+    </div>
+    <div class="stats in" style="--i:5">
+      <div><b>4.9</b><span>Google rating</span></div>
+      <div><b>12 min</b><span>Average wait for emergencies</span></div>
+      <div><b>6 days</b><span>Open a week</span></div>
+    </div>
+  </main>
+</section>
+<script>
+(() => {
+  const words = ["every family", "nervous patients", "busy parents", "little smiles"];
+  const box = document.getElementById("rot");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i = 0;
+  setInterval(() => {
+    const cur = box.firstElementChild;
+    i = (i + 1) % words.length;
+    const next = document.createElement("span");
+    next.textContent = words[i];
+    next.className = "pre";
+    next.style.position = "absolute"; next.style.left = "0"; next.style.top = "0";
+    box.style.width = box.offsetWidth + "px";
+    box.appendChild(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      cur.classList.add("out"); next.classList.remove("pre");
+      next.style.position = "";
+      box.style.width = "";
+    }));
+    setTimeout(() => cur.remove(), 600);
+  }, 2600);
+})();
+</script>
+</body>
+</html>

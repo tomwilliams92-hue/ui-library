@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu to close icon button</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#e6e9ee;--ink:#1f2933;--hi:#ffffff;--lo:#c3c9d2;--surface:#e6e9ee;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:12px;--speed:.3s}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.menu{display:flex;align-items:center;gap:16px;min-height:56px;padding:0 24px 0 20px;border:1px solid var(--bg);border-radius:var(--radius);background:var(--bg);color:var(--ink);
+  font:600 16px/1 var(--font);cursor:pointer;box-shadow:6px 6px 12px var(--lo),-6px -6px 12px var(--hi);transition:box-shadow var(--speed),border-color var(--speed)}
+.menu:hover{border-color:var(--hi)}
+.menu:active,.menu[aria-expanded=true]{box-shadow:inset 4px 4px 10px var(--lo),inset -4px -4px 10px var(--hi)}
+.menu:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.icon{position:relative;display:block;width:28px;height:20px}
+.icon i{position:absolute;left:0;width:28px;height:3px;border-radius:100px;background:var(--ink);transition:transform var(--speed) ease,opacity var(--speed) ease,width var(--speed) ease}
+.icon i:nth-child(1){top:0}.icon i:nth-child(2){top:8.5px}.icon i:nth-child(3){top:17px}
+.menu[aria-expanded=true] i:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+.menu[aria-expanded=true] i:nth-child(2){transform:translateX(-12px);opacity:0}
+.menu[aria-expanded=true] i:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+.lbl{position:relative;display:inline-grid;text-align:left}
+.lbl span{grid-area:1/1;transition:opacity var(--speed) ease,transform var(--speed) ease}
+.lbl .close{opacity:0;transform:translateY(6px)}
+.menu[aria-expanded=true] .lbl .open{opacity:0;transform:translateY(-6px)}
+.menu[aria-expanded=true] .lbl .close{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.icon i,.lbl span,.menu{transition:none}}
+</style></head><body>
+<button class="menu" type="button" aria-expanded="false" aria-label="Menu">
+  <span class="icon" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="lbl" aria-hidden="true"><span class="open">Menu</span><span class="close">Close</span></span>
+</button>
+<script>
+var m=document.querySelector('.menu');
+m.addEventListener('click',function(){var o=m.getAttribute('aria-expanded')==='true';m.setAttribute('aria-expanded',String(!o));m.setAttribute('aria-label',o?'Menu':'Close menu')});
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+{"ref": "hero-007", "name": "Minimal type-led hero with count-up stats", "category": "hero",
+ "source": "magicui", "source_url": "https://magicui.design/docs/components/number-ticker",
+ "licence": "MIT", "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion", "libs": [], "added": "2026-12-16",
+ "changes": "Type-only hero: masked line-rise headline, count-up numbers after Magic UI's number-ticker (re-done as a small vanilla ease-out count), sliding-underline link. Copy for a used-car dealer.",
+ "restyle": ["--accent", "--ink", "--surface", "--line", "--font", "--speed"], "animated": true}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ripple button</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+
+:root{--bg:#0f4c5c;--ink:#ffffff;--ripple:#ffffff;--surface:#eef1f4;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:12px;--speed:600ms}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.ripple{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;min-height:48px;padding:12px 32px;border:2px solid var(--bg);border-radius:var(--radius);
+  background:var(--bg);color:var(--ink);font:600 16px/1.2 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ripple:focus-visible{outline:3px solid var(--bg);outline-offset:4px}
+.label{position:relative;z-index:1}
+.layer{position:absolute;inset:0;pointer-events:none}
+.wave{position:absolute;border-radius:50%;background:var(--ripple);opacity:.3;transform:scale(0);animation:rippling var(--speed) ease-out forwards}
+@keyframes rippling{0%{opacity:.45;transform:scale(0)}100%{opacity:0;transform:scale(2.2)}}
+@media (prefers-reduced-motion:reduce){.wave{animation-duration:1ms}}
+</style></head><body>
+<button class="ripple" type="button"><span class="label">Request a callback</span><span class="layer" aria-hidden="true"></span></button>
+<script>
+(function(){
+  var b=document.querySelector('.ripple'),layer=b.querySelector('.layer'),label=b.querySelector('.label');
+  var ms=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--speed'),10)||600;
+  b.addEventListener('click',function(e){
+    var r=b.getBoundingClientRect(),size=Math.max(r.width,r.height);
+    // keyboard clicks have no pointer position: ripple from the centre
+    var cx=e.detail===0?r.width/2:e.clientX-r.left,cy=e.detail===0?r.height/2:e.clientY-r.top;
+    var w=document.createElement('span');w.className='wave';
+    w.style.cssText='width:'+size+'px;height:'+size+'px;left:'+(cx-size/2)+'px;top:'+(cy-size/2)+'px';
+    layer.appendChild(w);setTimeout(function(){w.remove()},ms+50);
+  });
+})();
+</script>
+</body></html>

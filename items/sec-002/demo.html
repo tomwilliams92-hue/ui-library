@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing with monthly or yearly toggle - car valet</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#0f6b5c;--ink:#14231f;--muted:#5b6b66;--surface:#ffffff;--tint:#eef4f2;--line:#d9e3e0;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:16px;--speed:200ms}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:32px}
+.wrap{width:100%;max-width:1040px;text-align:center}
+h1{text-wrap:balance;margin:0 0 8px;font-size:36px;letter-spacing:-.02em}
+.lead{margin:0 auto 24px;color:var(--muted);max-width:46ch;line-height:1.5}
+fieldset{border:0;padding:0;margin:0 0 32px;display:flex;justify-content:center}
+.sw{display:inline-flex;background:var(--tint);padding:4px;border-radius:999px}
+.sw label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:background var(--speed),color var(--speed)}
+.sw label:has(input:checked){background:var(--accent);color:#fff}
+.sw label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.sw small{font-size:12px;background:#fff;color:var(--accent);padding:2px 8px;border-radius:999px}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.plan{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:transform var(--speed),border-color var(--speed)}
+.plan:hover{transform:translateY(-4px);border-color:var(--accent)}
+.plan.pop{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan.pop .muted,.plan.pop li{color:#c9d7d3}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;background:var(--accent);color:#fff;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+h2{margin:0;font-size:20px}
+.muted{color:var(--muted);font-size:14px;margin:4px 0 0;line-height:1.5}
+.price{margin:24px 0 4px;font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1;display:flex;align-items:baseline;gap:4px}
+.price span{font-size:14px;font-weight:500;color:var(--muted)}
+.price b{display:inline-block;transition:opacity 150ms,transform 150ms}
+.price b.swap{opacity:0;transform:translateY(8px)}
+.bill{font-size:13px;color:var(--muted);margin:0 0 24px;min-height:20px}
+.plan.pop .price span,.plan.pop .bill{color:#9db4ae}
+ul{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:12px;flex:1}
+li{display:flex;gap:8px;font-size:14px;line-height:1.4;color:var(--muted)}
+li::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.5l2.5 2.5 4.5-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.btn{display:grid;place-items:center;min-height:48px;border-radius:12px;border:1.5px solid var(--ink);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;transition:background var(--speed),color var(--speed)}
+.btn:hover{background:var(--ink);color:#fff}
+.pop .btn{background:var(--accent);border-color:var(--accent);color:#fff}
+.pop .btn:hover{filter:brightness(1.1)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+@media (max-width:860px){.plans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Valet plans that keep the car clean</h1>
+<p class="lead">Mobile valeting across Wrexham and Deeside. Cancel any time, no contract.</p>
+<fieldset><legend class="sr">Billing period</legend>
+<div class="sw">
+<label><input class="sr" type="radio" name="p" value="m" checked>Monthly</label>
+<label><input class="sr" type="radio" name="p" value="y">Yearly <small>2 months free</small></label>
+</div></fieldset>
+<p class="sr" id="live" aria-live="polite"></p>
+<div class="plans">
+ <section class="plan"><h2>Tidy</h2><p class="muted">A monthly exterior wash to keep it looking cared for.</p>
+  <div class="price"><b data-m="29" data-y="24">£29</b><span>/month</span></div><p class="bill" data-m="Billed monthly" data-y="£290 billed yearly">Billed monthly</p>
+  <ul><li>Exterior hand wash</li><li>Wheels and arches cleaned</li><li>Windows inside and out</li></ul><a class="btn" href="#">Book a wash</a></section>
+ <section class="plan pop"><span class="tag">Most popular</span><h2>Full valet</h2><p class="muted">Inside and out, every month, at your door.</p>
+  <div class="price"><b data-m="59" data-y="49">£59</b><span>/month</span></div><p class="bill" data-m="Billed monthly" data-y="£590 billed yearly">Billed monthly</p>
+  <ul><li>Everything in Tidy</li><li>Full interior vacuum and wipe</li><li>Leather and plastics conditioned</li><li>Wax finish every quarter</li></ul><a class="btn" href="#">Book a valet</a></section>
+ <section class="plan"><h2>Fleet</h2><p class="muted">For vans and company cars, priced per vehicle.</p>
+  <div class="price"><b data-m="45" data-y="38">£45</b><span>/vehicle/month</span></div><p class="bill" data-m="Billed monthly" data-y="£450 billed yearly">Billed monthly</p>
+  <ul><li>On-site at your depot</li><li>Weekly or fortnightly visits</li><li>One monthly invoice</li></ul><a class="btn" href="#">Get a quote</a></section>
+</div>
+</div>
+<script>
+const radios=document.querySelectorAll('input[name=p]');
+function apply(){
+  const k=document.querySelector('input[name=p]:checked').value;
+  document.querySelectorAll('[data-m]').forEach(el=>{
+    const isPrice=el.tagName==='B';
+    if(isPrice){el.classList.add('swap');setTimeout(()=>{el.textContent='£'+(k==='m'?el.dataset.m:el.dataset.y);el.classList.remove('swap')},150);
+    } else el.textContent=el.dataset[k];
+  });
+  document.getElementById('live').textContent=k==='m'?'Showing monthly prices':'Showing yearly prices';
+}
+radios.forEach(r=>r.addEventListener('change',apply));
+</script>
+</body>
+</html>

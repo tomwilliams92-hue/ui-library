@@ -1,0 +1,23 @@
+{
+ "ref": "text-004",
+ "name": "Morphing text",
+ "category": "text",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/morphing-text",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Plain JS port of the blur and SVG threshold-filter cross-morph; plumber copy; no gradient.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--font",
+  "--size",
+  "--morph",
+  "--rest"
+ ],
+ "animated": true
+}

@@ -1,0 +1,21 @@
+{
+ "ref": "bg-008",
+ "name": "Floating dust particles",
+ "category": "bg",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/particles",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind (canvas)",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Rewritten as a vanilla canvas script; particles drift upward and twinkle slowly (mouse easing removed); DPR capped at 2, pauses when hidden, static under reduced motion; moss green palette; copy for a garden-care firm.",
+ "restyle": [
+  "--surface",
+  "--ink",
+  "--dust",
+  "--font",
+  "--radius"
+ ],
+ "animated": true
+}

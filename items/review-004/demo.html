@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live review feed - plumber</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#1f7a8c;--ink:#16303a;--muted:#4f646c;--surface:#ffffff;--page:#e6f0f2;--line:#cfe0e4;--star:#e3a21a;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:16px;--delay:900ms;--list-w:400px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--page);color:var(--ink);height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:24px 24px 0;gap:16px}
+.head{width:100%;max-width:var(--list-w);display:flex;justify-content:space-between;align-items:baseline;flex-shrink:0}
+.head h1{margin:0;font-size:20px;letter-spacing:-.02em}
+.head span{font-size:14px;color:var(--muted)}
+.list{flex:1;min-height:0;width:100%;max-width:var(--list-w);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.slot{display:grid;grid-template-rows:0fr;transition:grid-template-rows 420ms cubic-bezier(.2,.8,.2,1)}
+.slot.in{grid-template-rows:1fr}
+.slot>div{min-height:0;overflow:hidden;padding-bottom:12px}
+.item{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;opacity:0;transform:scale(.9);transform-origin:50% 0;transition:opacity 300ms ease-out,transform 420ms cubic-bezier(.2,.8,.2,1)}
+.slot.in .item{opacity:1;transform:none}
+.av{width:40px;height:40px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-size:16px;font-weight:700;color:#fff;background:var(--accent)}
+.top{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.3}
+.top b{font-weight:600}
+.top i{font-style:normal;color:var(--muted);font-size:12px}
+.stars{display:inline-block;flex-shrink:0;width:calc(5*12px);height:12px;background:linear-gradient(90deg,var(--star) calc(var(--r,5)/5*100%),var(--line) 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z'/%3E%3C/svg%3E") 0 0/12px 12px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z'/%3E%3C/svg%3E") 0 0/12px 12px repeat-x}
+.item p{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.item .stars{margin-top:4px;display:block}
+@media (prefers-reduced-motion:reduce){.slot,.item{transition:none}}
+</style>
+</head>
+<body>
+<header class="head"><h1>Fresh from the van</h1><span>New reviews, as they land</span></header>
+<div class="list" id="list" aria-live="off"></div>
+<script>
+(function(){
+  var data=[{"n": "Sarah", "t": "Bangor", "r": 5, "q": "Fixed our boiler same day, tidy job."}, {"n": "Dylan", "t": "Caernarfon", "r": 5, "q": "Burst pipe at 7am, he was here by 8. Lifesaver."}, {"n": "Karen", "t": "Llandudno", "r": 5, "q": "New bathroom in four days, exactly as quoted."}, {"n": "Ifan", "t": "Beaumaris", "r": 4, "q": "Replaced the radiators and flushed the system. Clean and quiet."}, {"n": "Pauline", "t": "Conwy", "r": 5, "q": "Left the kitchen cleaner than he found it."}, {"n": "Rob", "t": "Menai Bridge", "r": 5, "q": "Honest price for a tap that had beaten two other plumbers."}, {"n": "Nia", "t": "Bethesda", "r": 5, "q": "Annual boiler service booked online in two minutes."}, {"n": "Wyn", "t": "Pwllheli", "r": 5, "q": "Turned up on time, explained everything, sorted it."}];
+  var list=document.getElementById('list'),i=0,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var times=['just now','2m ago','5m ago','12m ago','31m ago','1h ago','2h ago','3h ago'];
+  function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function add(instant){
+    var d=data[i%data.length];i++;
+    var s=document.createElement('div');s.className='slot';
+    s.innerHTML='<div><article class="item"><span class="av">'+d.n[0]+'</span><div><div class="top"><b>'+esc(d.n)+', '+esc(d.t)+'</b></div><span class="stars" style="--r:'+d.r+'" role="img" aria-label="'+d.r+' out of 5"></span><p>'+esc(d.q)+'</p></div></article></div>';
+    list.insertBefore(s,list.firstChild);
+    void s.offsetWidth;
+    if(instant){s.style.transition='none';s.firstChild.firstChild.style.transition='none'}
+    s.classList.add('in');
+    while(list.children.length>6)list.removeChild(list.lastChild);
+  }
+  if(reduce){for(var k=0;k<4;k++)add(true);return}
+  add();
+  var gap=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--delay'))||900;
+  setTimeout(function loop(){add();setTimeout(loop,gap)},500);
+})();
+</script>
+</body>
+</html>

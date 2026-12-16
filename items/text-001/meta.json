@@ -1,0 +1,21 @@
+{
+ "ref": "text-001",
+ "name": "Typing with cursor",
+ "category": "text",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/typing-animation",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Rebuilt as plain JS (type, pause, delete, next phrase) with a CSS blinking cursor; bakery copy; colours via variables.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--font",
+  "--size"
+ ],
+ "animated": true
+}

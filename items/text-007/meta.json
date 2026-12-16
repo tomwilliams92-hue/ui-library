@@ -1,0 +1,22 @@
+{
+ "ref": "text-007",
+ "name": "Hand-drawn underline",
+ "category": "text",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/highlighter",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + rough-notation",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Idea from Magic UI Highlighter; redrawn as two hand-drawn SVG strokes that draw in with stroke-dashoffset, wipe and redraw (no rough-notation); roofer copy.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--font",
+  "--size",
+  "--draw"
+ ],
+ "animated": true
+}

@@ -1,0 +1,6 @@
+{"ref": "scroll-004", "name": "Aperture photo reveal", "category": "scroll",
+ "source": "animata", "source_url": "https://animata.design/docs/scroll/aperture-reveal",
+ "licence": "MIT", "copyright": "Copyright (c) Animata",
+ "framework": "React + Tailwind + Motion", "libs": [], "added": "2026-12-16",
+ "changes": "Converted Aperture Reveal to plain CSS variables driven by a small scroll handler: a photo shows through a pill-shaped opening between two words, widens to fill the screen, then the caption reads in word by word. Opening is measured in JS. Copy for a cafe. Reduced motion shows photo, headline and caption in full. Photo from Unsplash (photo-1554118811-1e0d58224f24, unsplash.com/photos/1554118811-1e0d58224f24); photographer name could not be retrieved, Unsplash licence needs no credit.",
+ "restyle": ["--accent", "--ink", "--surface", "--font", "--radius", "--length"], "animated": true}

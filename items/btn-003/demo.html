@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetic button</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#7c2d12;--ink:#ffffff;--surface:#eef1f4;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:12px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.slot{display:inline-block}
+.mag{display:block;min-height:48px;padding:12px 32px;border:0;border-radius:var(--radius);background:var(--accent);color:var(--ink);
+  font:600 16px/1.2 var(--font);cursor:pointer;will-change:transform;transition:box-shadow .2s ease}
+.mag:hover{box-shadow:0 8px 24px rgba(124,45,18,.25)}
+.mag:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+</style></head><body>
+<span class="slot"><button class="mag" type="button">Book a table</button></span>
+<script>
+(function(){
+  var btn=document.querySelector('.mag'),slot=document.querySelector('.slot');
+  var INTENSITY=0.6,RANGE=100,K=26.7,C=4.1,M=0.2;
+  var x=0,y=0,vx=0,vy=0,tx=0,ty=0,raf=0,last=0;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step(t){
+    var dt=Math.min((t-last)/1000||0.016,0.032);last=t;
+    // spring toward target (stiffness / damping / mass as in motion-primitives)
+    var ax=(-K*(x-tx)-C*vx)/M,ay=(-K*(y-ty)-C*vy)/M;
+    vx+=ax*dt;vy+=ay*dt;x+=vx*dt;y+=vy*dt;
+    btn.style.transform='translate3d('+x.toFixed(2)+'px,'+y.toFixed(2)+'px,0)';
+    if(Math.abs(x-tx)<.05&&Math.abs(y-ty)<.05&&Math.abs(vx)<.05&&Math.abs(vy)<.05){x=tx;y=ty;vx=vy=0;
+      btn.style.transform='translate3d('+x+'px,'+y+'px,0)';raf=0;return}
+    raf=requestAnimationFrame(step);
+  }
+  function go(){if(!raf){last=performance.now();raf=requestAnimationFrame(step)}}
+  document.addEventListener('pointermove',function(e){
+    if(reduce||e.pointerType==='touch')return;
+    var r=slot.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    var dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy);
+    var inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+    if(inside||d<=RANGE+r.width/4){var s=Math.max(0,1-d/(RANGE+r.width/2));tx=dx*INTENSITY*(inside?Math.max(s,.35):s);ty=dy*INTENSITY*(inside?Math.max(s,.35):s)}
+    else{tx=0;ty=0}
+    go();
+  });
+  document.addEventListener('pointerleave',function(){tx=ty=0;go()});
+  btn.addEventListener('click',function(){btn.textContent='Table booked'});
+})();
+</script>
+</body></html>

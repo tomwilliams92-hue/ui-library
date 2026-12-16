@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo hero with stat stack and slot picker</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #12262b;
+  --muted: #566b70;
+  --surface: #f2f6f7;
+  --card: #fff;
+  --line: #dbe4e6;
+  --accent: #1f6f8b;
+  --accent-soft: #dcecf2;
+  --accent-ink: #fff;
+  --radius: 28px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--surface); }
+.hero { min-height: 100dvh; display: flex; flex-direction: column; padding: 24px 48px 48px; max-width: 1360px; margin: 0 auto; }
+nav { display: flex; align-items: center; justify-content: space-between; height: 48px; }
+.logo { font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.links { display: flex; gap: 32px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.links a { color: inherit; text-decoration: none; }
+.links a:hover { color: var(--ink); }
+.cta-sm { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 600; text-decoration: none; }
+.grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-top: 32px; }
+.photo { position: relative; height: min(620px, calc(100dvh - 160px)); border-radius: var(--radius); overflow: hidden; clip-path: inset(100% 0 0 0 round var(--radius)); animation: reveal 1s cubic-bezier(.7,0,.2,1) .1s forwards; }
+@keyframes reveal { to { clip-path: inset(0 0 0 0 round var(--radius)); } }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; transform: scale(1.2); animation: settle 1.6s cubic-bezier(.2,.7,.2,1) .1s forwards; }
+@keyframes settle { to { transform: scale(1); } }
+.stack { position: absolute; left: 16px; bottom: 16px; display: grid; gap: 8px; }
+.stat { background: rgba(255,255,255,.94); border-radius: 16px; padding: 12px 16px; display: flex; align-items: baseline; gap: 12px; font-size: 14px; color: var(--muted); width: 100%; opacity: 0; transform: translateX(-16px); animation: in .6s ease forwards; animation-delay: calc(var(--i) * 140ms + 1.1s); }
+.stat b { font-size: 24px; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+@keyframes in { to { opacity: 1; transform: none; } }
+.eyebrow { font-size: 15px; font-weight: 600; color: var(--accent); margin: 0 0 16px; }
+h1 { font-size: clamp(40px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -.04em; font-weight: 800; margin: 0 0 24px; text-wrap: balance; }
+p.sub { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 30em; margin: 0 0 32px; text-wrap: pretty; }
+.slots { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; max-width: 480px; }
+.slots h2 { margin: 0 0 4px; font-size: 16px; }
+.slots p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.chip { height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font: 600 15px var(--font); color: var(--ink); cursor: pointer; transition: background .15s, border-color .15s, color .15s; font-variant-numeric: tabular-nums; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip:focus-visible, .go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.go { width: 100%; height: 48px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font: 700 16px var(--font); cursor: pointer; transition: transform .2s; }
+.go:hover { transform: translateY(-1px); }
+.fu { opacity: 0; transform: translateY(16px); animation: in .6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 100ms + 200ms); }
+@media (max-width: 860px) { .hero { padding: 16px 24px 32px; } .grid { grid-template-columns: 1fr; } .links { display: none; } .photo { height: 440px; } .photo img { object-position: 50% 24%; } .stack { left: 8px; right: 8px; bottom: 8px; grid-template-columns: repeat(3, 1fr); } .stat { flex-direction: column; gap: 4px; padding: 8px 12px; border-radius: 12px; font-size: 12px; line-height: 1.3; } .stat b { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .photo { animation: none; clip-path: none; } .photo img { animation: none; transform: none; } .stat, .fu { animation: none; opacity: 1; transform: none; } }
+h1 .p { margin-left: -.07em; }
+h1 .dot { margin-left: -.07em; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <nav class="fu" style="--i:0">
+    <div class="logo">Menai Physio</div>
+    <div class="links"><a href="#">Back and neck</a><a href="#">Sports injuries</a><a href="#">Our team</a><a href="#">Prices</a></div>
+    <a class="cta-sm" href="#">Call 01248 555 031</a>
+  </nav>
+  <div class="grid">
+    <div class="photo">
+      <img src="physio.jpg" alt="A physiotherapist treating a patient's neck" width="1027" height="1340">
+      <div class="stack">
+        <div class="stat" style="--i:0"><b data-to="18">0</b> years treating local people</div>
+        <div class="stat" style="--i:1"><b data-to="4.9" data-dec="1">0</b> average review score</div>
+        <div class="stat" style="--i:2"><b data-to="48" data-suffix=" hrs">0</b> typical wait for a first visit</div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow fu" style="--i:1">Chartered physiotherapists in Bangor</p>
+      <h1 class="fu" style="--i:2">Back on your feet<span class="p">,</span> without the long wait<span class="dot">.</span></h1>
+      <p class="sub fu" style="--i:3">One-to-one treatment for back pain, sports injuries and stiff necks. You see the same physio each time and leave with a plan you can follow.</p>
+      <div class="slots fu" style="--i:4">
+        <h2>Next free appointments</h2>
+        <p>Tomorrow, Thursday 17 December</p>
+        <div class="chips" id="chips">
+          <button class="chip" aria-pressed="false">8:30</button><button class="chip" aria-pressed="true">10:15</button><button class="chip" aria-pressed="false">11:00</button>
+          <button class="chip" aria-pressed="false">1:45</button><button class="chip" aria-pressed="false">3:30</button><button class="chip" aria-pressed="false">5:15</button>
+        </div>
+        <button class="go" id="go">Book 10:15</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-to]").forEach(el => {
+    const to = +el.dataset.to, d = +(el.dataset.dec || 0), suf = el.dataset.suffix || "";
+    const set = v => el.textContent = v.toFixed(d) + suf;
+    if (reduce) return set(to);
+    const start = performance.now() + 1100, dur = 1400;
+    const tick = n => { const t = Math.min(Math.max((n - start) / dur, 0), 1); set(to * (1 - Math.pow(1 - t, 3))); if (t < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  const chips = document.querySelectorAll(".chip"), go = document.getElementById("go");
+  chips.forEach(c => c.addEventListener("click", () => {
+    chips.forEach(x => x.setAttribute("aria-pressed", x === c));
+    go.textContent = "Book " + c.textContent;
+  }));
+})();
+</script>
+</body>
+</html>

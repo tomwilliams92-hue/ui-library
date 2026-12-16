@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-bleed photo hero with booking bar</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #fff;
+  --panel: #ffffff;
+  --panel-ink: #14211a;
+  --muted: #5b6a61;
+  --accent: #c2410c;
+  --accent-ink: #fff;
+  --overlay: 10, 22, 16;
+  --radius: 16px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); }
+.hero { position: relative; min-height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #1b2a20; }
+.bg { position: absolute; inset: 0; }
+.bg img { width: 100%; height: 100%; object-fit: cover; animation: push calc(24s / var(--speed)) ease-out both; }
+@keyframes push { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+.bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--overlay), .85) 0%, rgba(var(--overlay), .35) 45%, rgba(var(--overlay), .55) 100%); }
+nav, .copy, .book { position: relative; z-index: 1; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 48px; }
+.logo { font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.links { display: flex; gap: 32px; font-size: 15px; font-weight: 500; }
+.links a { color: rgba(255,255,255,.8); text-decoration: none; transition: color .2s; }
+.links a:hover { color: #fff; }
+.copy { margin-top: auto; padding: 0 48px 48px; max-width: 880px; }
+.copy p.k { font-size: 15px; font-weight: 600; margin: 0 0 16px; color: rgba(255,255,255,.85); }
+h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: 1; letter-spacing: -.04em; font-weight: 800; margin: 0 0 24px; text-wrap: balance; }
+.copy p.s { font-size: 19px; line-height: 1.55; max-width: 34em; margin: 0; color: rgba(255,255,255,.88); text-wrap: pretty; }
+.book { margin: 0 48px 48px; background: var(--panel); color: var(--panel-ink); border-radius: var(--radius); padding: 8px; display: grid; grid-template-columns: 1.1fr 1fr 1fr auto; gap: 8px; max-width: 920px; }
+.field { padding: 8px 16px; border-radius: calc(var(--radius) - 8px); display: flex; flex-direction: column; justify-content: center; min-height: 64px; transition: background .2s; cursor: text; }
+.field:hover, .field:focus-within { background: #f1f4f2; }
+.field label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; letter-spacing: .02em; }
+.field input, .field select { border: 0; background: transparent; font: 600 16px var(--font); color: var(--panel-ink); padding: 0; outline: none; width: 100%; appearance: none; }
+.field input::-webkit-calendar-picker-indicator { opacity: .5; cursor: pointer; }
+.field:focus-within { outline: 2px solid var(--accent); }
+.go { height: 64px; border: 0; padding: 0 32px; border-radius: calc(var(--radius) - 8px); background: var(--accent); color: var(--accent-ink); font: 700 16px var(--font); cursor: pointer; transition: transform .2s, filter .2s; }
+.go:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.go:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.in { opacity: 0; transform: translateY(24px); animation: in .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 110ms + 150ms); }
+@keyframes in { to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { nav { padding: 16px 24px; } .links { display: none; } .copy { padding: 0 24px 24px; } .book { margin: 0 24px 24px; grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .in { animation: none; opacity: 1; transform: none; } .bg img { animation: none; transform: none; } }
+h1 .p { margin-left: -.07em; }
+h1 .dot { margin-left: -.07em; }
+.eyebrow, .bg ~ * .eyebrow { text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="bg"><img src="trail.jpg" alt="" width="1280" height="853"></div>
+  <nav class="in" style="--i:0">
+    <div class="logo">Dyffryn Bike Hire</div>
+    <div class="links"><a href="#">Bikes</a><a href="#">Routes</a><a href="#">Prices</a><a href="#">Contact</a></div>
+  </nav>
+  <div class="copy">
+    <p class="k in" style="--i:1">Mountain and electric bikes from £12 a day</p>
+    <h1 class="in" style="--i:2">Hire a bike<span class="p">.</span> Ride the valley<span class="dot">.</span></h1>
+    <p class="s in" style="--i:3">Helmets, locks and a route map are included. Collect from the shop at 9, be on the trail by quarter past.</p>
+  </div>
+  <form class="book in" style="--i:4" onsubmit="return false">
+    <div class="field"><label for="d">Pick-up date</label><input id="d" type="date" value="2026-12-28"></div>
+    <div class="field"><label for="n">Bikes</label><select id="n"><option>1 bike</option><option selected>2 bikes</option><option>3 bikes</option><option>4 bikes</option><option>5 or more</option></select></div>
+    <div class="field"><label for="t">Bike type</label><select id="t"><option>Mountain bike</option><option>Electric bike</option><option>Kids bike</option></select></div>
+    <button class="go" type="submit">Check availability</button>
+  </form>
+</section>
+</body>
+</html>

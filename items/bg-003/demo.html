@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Animated grid pattern background</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:relative;min-height:100dvh;overflow:hidden;display:grid;place-items:center;padding:32px;box-sizing:border-box;isolation:isolate}
+.copy{position:relative;z-index:2;text-align:center;max-width:640px}
+.copy .kicker{margin:0 0 12px;font-size:clamp(12px,1.6vw,14px);font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.copy h1{margin:0;font-size:clamp(28px,5.2vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.copy p.sub{margin:16px auto 0;font-size:clamp(14px,1.8vw,18px);line-height:1.5;color:var(--muted);max-width:44ch}
+.copy a.cta{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:0 24px;border-radius:var(--radius);background:var(--ink);color:var(--surface);font-weight:600;font-size:15px;text-decoration:none;transition:opacity .2s}
+.copy a.cta:hover{opacity:.88}
+.copy a.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+:root{--surface:#eef1f3;--ink:#23303a;--muted:#4f5e69;--line:rgba(60,84,102,.3);--fill:rgba(60,84,102,.24);--cell:40px;--dur:5s;--radius:12px;--font:"Plus Jakarta Sans",system-ui,sans-serif}
+svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 75% 75% at center,#fff 20%,transparent);mask-image:radial-gradient(ellipse 75% 75% at center,#fff 20%,transparent)}
+svg rect.sq{fill:var(--fill);stroke:var(--line);opacity:0;animation:blink var(--dur) ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:0}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){svg rect.sq{animation:none;opacity:.6}}
+</style></head>
+<body><main class="stage">
+<svg id="g" aria-hidden="true"><defs><pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse" x="-1" y="-1"><path d="M40 0V40M0 40H40" fill="none" stroke="var(--line)"/></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/><g id="sq"></g></svg>
+<div class="copy"><p class="kicker">Rhyl plumbing and heating</p><h1>Boiler service from £65</h1><p class="sub">Local, Gas Safe registered. Same-week appointments.</p></div>
+</main>
+<script>
+(function(){
+ var svg=document.getElementById("g"),layer=document.getElementById("sq"),NS="http://www.w3.org/2000/svg";
+ var cell=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--cell"))||40;
+ var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var N;
+ function pos(r){var w=svg.clientWidth,h=svg.clientHeight;return [Math.floor(Math.random()*w/cell),Math.floor(Math.random()*h/cell)]}
+ function place(el){var p=pos();el.setAttribute("x",p[0]*cell-1+1);el.setAttribute("y",p[1]*cell-1+1);}
+ function build(){
+  layer.textContent="";N=Math.max(24,Math.round(svg.clientWidth*svg.clientHeight/(cell*cell*16)));
+  for(var i=0;i<N;i++){
+   var r=document.createElementNS(NS,"rect");r.setAttribute("class","sq");
+   r.setAttribute("width",cell-1);r.setAttribute("height",cell-1);
+   place(r);
+   if(!reduce){r.style.animationDelay=(-Math.random()*5)+"s";r.addEventListener("animationiteration",function(e){place(e.target)})}
+   layer.appendChild(r);
+  }
+ }
+ build();
+ new ResizeObserver(build).observe(svg);
+ document.addEventListener("visibilitychange",function(){layer.style.animationPlayState=document.hidden?"paused":"running";[].forEach.call(layer.children,function(c){c.style.animationPlayState=document.hidden?"paused":"running"})});
+})();
+</script></body></html>

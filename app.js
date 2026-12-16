@@ -281,7 +281,8 @@ function renderSources() {
         <div class="foot"><span class="price ${s.price === "free" ? "free" : s.price === "paid" ? "paid" : ""}">${esc(PRICE[s.price] || s.price)}</span>
           ${safeUrl(s.url) ? `<a class="btn primary" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener">Open<span class="visually-hidden"> ${esc(s.name)}</span>${ICON.ext}</a>` : ""}</div>
       </article>`).join("")}</div>`;
-  box.querySelectorAll(".source .logo").forEach((img) => { img.width = 40; img.height = 40; });
+  // 28 small logos: load them straight away rather than lazily.
+  box.querySelectorAll(".source img.logo").forEach((img) => { img.width = 40; img.height = 40; img.loading = "eager"; });
 }
 
 /* ---------- lazy demos ---------- */

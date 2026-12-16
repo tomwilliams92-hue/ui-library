@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinned horizontal gallery</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #14232b;
+  --muted: #55646c;
+  --surface: #eef2f0;
+  --accent: #b5501f;
+  --radius: 24px;
+  --card-w: 520px;
+  --gap: 32px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; }
+.pin { height: 100dvh; min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 48px; }
+.head { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 48px; gap: 32px; }
+.head h1 { margin: 0; font-size: clamp(36px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.025em; max-width: 13ch; }
+.head p { margin: 0; max-width: 32ch; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.track { display: flex; gap: var(--gap); padding: 0 48px; width: max-content; will-change: transform; }
+.card { width: var(--card-w); flex: none; }
+.card figure { margin: 0; height: min(52dvh, 460px); min-height: 320px; border-radius: var(--radius); overflow: hidden; background: #cfd8d4; position: relative; }
+.card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .tag { position: absolute; left: 12px; top: 12px; padding: 8px 12px; border-radius: calc(var(--radius) - 12px); background: var(--surface); font-size: 14px; font-weight: 600; }
+.card h2 { margin: 16px 0 4px; font-size: 22px; letter-spacing: -0.01em; }
+.card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
+.card.end { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px; width: 380px; }
+.card.end h2 { font-size: 32px; margin: 0; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; transition: background .2s; }
+.btn:hover { background: var(--ink); }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.meter { margin: 0 48px; display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.meter .line { flex: 1; height: 2px; background: rgb(20 35 43 / .15); border-radius: 2px; overflow: hidden; }
+.meter .line i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+.after { padding: 96px 48px; max-width: 1080px; margin: 0 auto; }
+.after h2 { margin: 0 0 16px; font-size: 32px; letter-spacing: -0.02em; }
+.after p { margin: 0; max-width: 56ch; color: var(--muted); font-size: 18px; line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) {
+  .pin { height: auto; min-height: 0; padding: 48px 0; }
+  .track { width: auto; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 16px; }
+  .card { scroll-snap-align: start; }
+  .meter { display: none; }
+}
+@media (max-width: 700px) { :root { --card-w: 82vw; } .head { flex-direction: column; align-items: flex-start; padding: 0 24px; } .track { padding: 0 24px; } .meter { margin: 0 24px; } }
+</style>
+</head>
+<body>
+<section class="pin" id="pin">
+  <div class="head">
+    <h1 style="text-wrap: balance">Pick a ride, pick a route</h1>
+    <p>Hire by the hour or the day. Helmets, locks and a route map come free with every bike.</p>
+  </div>
+  <div class="track" id="track">
+    <article class="card"><figure><img src="bike-1.jpg" alt="A road bike leaning against a dark wall"><span class="tag">£12 a day</span></figure><h2>Road bikes</h2><p>Light frames for the quiet lanes and the long climb out of Llanberis.</p></article>
+    <article class="card"><figure><img src="bike-2.jpg" alt="A city bike with orange wheels against a white wall"><span class="tag">£9 a day</span></figure><h2>Town bikes</h2><p>Upright, easy and comfortable. Perfect for the seafront and the shops.</p></article>
+    <article class="card"><figure><img src="coffee.jpg" alt="Two people sharing coffee after a ride"><span class="tag">Free with a day hire</span></figure><h2>Coffee stop</h2><p>Show your hire slip at the café on the corner for a free flat white.</p></article>
+    <article class="card end"><h2>Open today 8 till 5</h2><p>Walk in or book ahead and we will have your bike adjusted and ready.</p><a class="btn" href="#">Book a bike</a></article>
+  </div>
+  <div class="meter" aria-hidden="true"><span id="count">01 / 04</span><span class="line"><i id="fill"></i></span></div>
+</section>
+<section class="after">
+  <h2>Everything you need to get going</h2>
+  <p>Children's bikes, trailers and e-bikes are available on request. We are a two-minute walk from the station, and bikes can be returned until 5.30.</p>
+</section>
+<script src="../../vendor/gsap/gsap.min.js"></script>
+<script src="../../vendor/gsap/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var track = document.getElementById("track"), pin = document.getElementById("pin");
+  var fill = document.getElementById("fill"), count = document.getElementById("count");
+  var n = track.children.length;
+  function dist() { return Math.max(0, track.scrollWidth - innerWidth); }
+  gsap.to(track, {
+    x: function () { return -dist(); },
+    ease: "none",
+    scrollTrigger: {
+      trigger: pin, pin: true, scrub: 0.6, start: "top top",
+      end: function () { return "+=" + (dist() + 200); },
+      invalidateOnRefresh: true,
+      onUpdate: function (st) {
+        gsap.set(fill, { scaleX: st.progress });
+        var i = Math.min(n, Math.floor(st.progress * n) + 1);
+        count.textContent = "0" + i + " / 0" + n;
+      }
+    }
+  });
+  gsap.set(fill, { scaleX: 0 });
+})();
+</script>
+</body>
+</html>

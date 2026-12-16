@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typing with cursor</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--font:"Plus Jakarta Sans",system-ui,sans-serif;--ink:#f3ece3;--surface:#2a211b;--accent:#e08a4a;--muted:#b3a698;--size:clamp(32px,7vw,64px)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100dvh;display:grid;place-items:center;background:var(--surface);color:var(--ink);font-family:var(--font);overflow:hidden}
+main{padding:32px;text-align:center;width:100%}
+.sub{margin:24px 0 0;font-size:18px;color:var(--muted)}
+.line{margin:0;font-size:var(--size);font-weight:700;letter-spacing:-.02em;line-height:1.15;min-height:2.3em;display:flex;align-items:center;justify-content:center}
+.cursor{display:inline-block;width:.08em;height:.95em;margin-left:.06em;background:var(--accent);vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+</style></head><body>
+<main>
+<h1 class="line"><span><span id="t"></span><span class="cursor" aria-hidden="true"></span></span></h1>
+<p class="sub">The Corner Bakehouse. Open Tuesday to Saturday.</p>
+</main>
+<script>
+const words=["Fresh bread from 7am","Sourdough baked every day","Coffee and cake until 4"];
+const t=document.getElementById("t");
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){t.textContent=words[0];}
+else{
+ let w=0,c=0,phase="type";
+ const TYPE=85,DEL=40,PAUSE=1600;
+ (function tick(){
+  const word=words[w];let d=TYPE;
+  if(phase==="type"){
+   c++;t.textContent=word.slice(0,c);
+   if(c===word.length){phase="pause";d=PAUSE}
+  }else if(phase==="pause"){phase="del";d=DEL}
+  else{
+   c--;t.textContent=word.slice(0,c);d=DEL;
+   if(c===0){phase="type";w=(w+1)%words.length;d=350}
+  }
+  setTimeout(tick,d);
+ })();
+}
+</script></body></html>

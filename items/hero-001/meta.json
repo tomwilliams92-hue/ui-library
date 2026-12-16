@@ -1,0 +1,6 @@
+{"ref": "hero-001", "name": "Split hero with photo and review stack", "category": "hero",
+ "source": "magicui", "source_url": "https://magicui.design/docs/components/avatar-circles",
+ "licence": "MIT", "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion", "libs": [], "added": "2026-12-16",
+ "changes": "Hero layout composed from Magic UI's avatar-circles and blur-fade patterns, rebuilt in plain CSS (staggered blur-fade entrance, slow photo drift). Copy for a Conwy cafe. Photo by Amar Preciado on Pexels (pexels.com/photo/modern-cafe-barista-preparing-coffee-28793148/), Pexels licence.",
+ "restyle": ["--accent", "--ink", "--surface", "--card", "--font", "--radius", "--speed"], "animated": true}

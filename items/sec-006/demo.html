@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact and opening hours with drawn map - bike hire</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#b8461a;--ink:#1d2a1f;--muted:#5e6d60;--surface:#eef2f0;--card:#fff;--line:#dfe5d6;--green:#cfe0bd;--water:#bfd9e2;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:20px;--speed:200ms}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:32px}
+.wrap{width:100%;max-width:1136px;display:grid;grid-template-columns:1fr 1.15fr;gap:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+h1{margin:0 0 8px;font-size:32px;letter-spacing:-.02em}
+.sub{margin:0 0 24px;color:var(--muted);line-height:1.5}
+.hours{list-style:none;margin:0 0 24px;padding:0}
+.hours li{display:flex;justify-content:space-between;padding:8px 12px;border-radius:8px;font-size:15px}
+.hours li span:last-child{font-weight:600}
+.hours li.today{background:var(--surface)}
+.hours li.today span:first-child::after{content:"Today";margin-left:8px;font-size:12px;font-weight:600;color:var(--accent)}
+.row{display:grid;gap:12px;margin-bottom:24px}
+.row a{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:600}
+.row a:hover{color:var(--accent)}
+.row a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.row svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none;transition:filter var(--speed)}
+.btn:hover{filter:brightness(1.1)}
+.map{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);min-height:560px;background:var(--surface)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:46%;top:44%;transform:translate(-50%,-100%)}
+.pin i{display:block;width:32px;height:32px;border-radius:50% 50% 50% 0;background:var(--accent);transform:rotate(-45deg);box-shadow:0 8px 16px #0003;animation:drop 700ms cubic-bezier(.2,.7,.2,1) both}
+.pin i::after{content:"";position:absolute;inset:10px;border-radius:50%;background:#fff}
+@keyframes walk{to{stroke-dashoffset:-56}}
+.walk{animation:walk 1.6s linear infinite}
+@keyframes drop{from{transform:translateY(-40px) rotate(-45deg);opacity:0}}
+.label{position:absolute;left:46%;top:44%;margin:12px 0 0 -72px;width:144px;text-align:center;background:var(--card);border-radius:12px;padding:8px;font-size:13px;font-weight:600;box-shadow:0 4px 12px #0002}
+.label small{display:block;font-weight:400;color:var(--muted)}
+.chip{position:absolute;left:16px;bottom:16px;background:var(--card);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.map{min-height:360px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="panel">
+<h1>Come and say hello</h1><p class="sub">Pop in to pick a bike, or ring ahead and we will have it ready.</p>
+<ul class="hours">
+<li><span>Monday to Friday</span><span>8am &ndash; 5pm</span></li>
+<li class="today"><span>Saturday</span><span>8am &ndash; 6pm</span></li>
+<li><span>Sunday</span><span>9am &ndash; 4pm</span></li>
+</ul>
+<div class="row">
+<a href="#"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>01286 555 0187</a>
+<a href="#"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@lakesidebikehire.co.uk</a>
+<a href="#"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>14 High Street, Llanberis</a>
+</div>
+<a class="btn" href="#">Book a bike</a>
+</section>
+<div class="map" role="img" aria-label="Map showing the shop on High Street near the lake">
+<svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMid slice">
+<rect width="640" height="560" fill="#f0f1e6"/>
+<path d="M0 0h260c40 60 20 140-30 200s-60 150 10 250 20 110 10 110H0z" fill="var(--water)"/>
+<rect x="470" y="40" width="140" height="120" rx="16" fill="var(--green)"/>
+<rect x="400" y="380" width="200" height="140" rx="16" fill="var(--green)"/>
+<g stroke="#fff" stroke-width="22" stroke-linecap="round" fill="none">
+<path d="M300 0v560"/><path d="M270 250h370"/><path d="M300 400c80 10 180 0 340-50"/><path d="M420 250v-250"/>
+</g>
+<g stroke="#e2e4d3" stroke-width="2" fill="none"><path d="M300 0v560"/><path d="M270 250h370"/></g>
+<g fill="#e4e6d6"><rect x="330" y="280" width="64" height="40" rx="6"/><rect x="330" y="150" width="64" height="70" rx="6"/><rect x="440" y="280" width="90" height="50" rx="6"/><rect x="440" y="180" width="70" height="40" rx="6"/><rect x="545" y="280" width="60" height="50" rx="6"/></g>
+<path d="M600 250H300V200" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12" fill="none" class="walk"/>
+<text x="318" y="540" font-family="Plus Jakarta Sans,sans-serif" font-size="13" fill="#7a8a7c" transform="rotate(-90 318 540)">HIGH STREET</text>
+<text x="80" y="140" font-family="Plus Jakarta Sans,sans-serif" font-size="14" fill="#5d8ea0" font-style="italic">The lake</text>
+</svg>
+<span class="pin"><i></i></span>
+<span class="label">Lakeside Bike Hire<small>Free parking at the back</small></span>
+<span class="chip">5 min walk from the station</span>
+</div>
+</div>
+</body>
+</html>

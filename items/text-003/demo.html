@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Number ticker</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--font:"Plus Jakarta Sans",system-ui,sans-serif;--ink:#1d2b22;--surface:#e9f0e4;--accent:#2f6b3a;--muted:#5a6b5e;--size:clamp(72px,22vw,160px);--count:2200}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100dvh;display:grid;place-items:center;background:var(--surface);color:var(--ink);font-family:var(--font);overflow:hidden}
+main{padding:24px;text-align:center}
+.num{margin:0;font-size:var(--size);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.label{margin:16px 0 0;font-size:20px;font-weight:600;color:var(--accent)}
+.sub{margin:8px 0 0;font-size:16px;color:var(--muted)}
+</style></head><body>
+<main>
+<p class="num"><span id="n" aria-label="1,284">0</span></p>
+<p class="label">bikes hired this season</p>
+<p class="sub">Valley Bike Hire</p>
+</main>
+<script>
+const n=document.getElementById("n"),target=1284;
+const fmt=v=>Math.round(v).toLocaleString("en-GB");
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){n.textContent=fmt(target)}
+else{
+ const dur=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--count"))||2200;
+ const ease=x=>1-Math.pow(1-x,4);
+ function run(){
+  const s=performance.now();
+  (function f(now){
+   const p=Math.min((now-s)/dur,1);n.textContent=fmt(target*ease(p));
+   if(p<1)requestAnimationFrame(f);else setTimeout(()=>{n.animate([{opacity:1},{opacity:0}],{duration:250,fill:"forwards"}).onfinish=()=>{n.textContent="0";n.getAnimations().forEach(a=>a.cancel());run()}},2400);
+  })(s);
+ }
+ run();
+}
+</script></body></html>

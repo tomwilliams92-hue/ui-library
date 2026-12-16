@@ -1,0 +1,23 @@
+{
+ "ref": "text-005",
+ "name": "Scramble reveal",
+ "category": "text",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/hyper-text",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Plain JS scramble that resolves left to right; replays every few seconds and on hover or focus; electrician copy; dark panel.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--font",
+  "--mono",
+  "--size",
+  "--dur"
+ ],
+ "animated": true
+}

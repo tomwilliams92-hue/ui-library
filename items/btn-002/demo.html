@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive hover button</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#c2410c;--ink:#1c1917;--surface:#eef1f4;--bg:#ffffff;--on-accent:#ffffff;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:100px;--speed:.3s}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.ihb{position:relative;overflow:hidden;min-height:48px;min-width:192px;padding:12px 32px;border:1px solid #d6d3d1;border-radius:var(--radius);
+  background:var(--bg);color:var(--ink);font:600 16px/1.2 var(--font);text-align:center;cursor:pointer}
+.ihb:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.row{display:flex;align-items:center;justify-content:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);transition:transform var(--speed) ease}
+.txt{display:inline-block;transition:transform var(--speed) ease,opacity var(--speed) ease}
+.over{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--on-accent);
+  transform:translateX(48px);opacity:0;transition:transform var(--speed) ease,opacity var(--speed) ease}
+.over svg{width:20px;height:20px}
+.ihb:hover .dot,.ihb:focus-visible .dot{transform:scale(100.8)}
+.ihb:hover .txt,.ihb:focus-visible .txt{transform:translateX(48px);opacity:0}
+.ihb:hover .over,.ihb:focus-visible .over{transform:translateX(-4px);opacity:1}
+@media (prefers-reduced-motion:reduce){.dot,.txt,.over{transition:none}}
+</style></head><body>
+<button class="ihb" type="button">
+  <span class="row"><span class="dot"></span><span class="txt">Get a quote</span></span>
+  <span class="over" aria-hidden="true"><span>Get a quote</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+</button>
+</body></html>

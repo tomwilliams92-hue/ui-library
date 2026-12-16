@@ -1,0 +1,6 @@
+{"ref": "scroll-006", "name": "Scroll progress bar with section nav", "category": "scroll",
+ "source": "magicui", "source_url": "https://magicui.design/docs/components/scroll-progress",
+ "licence": "MIT", "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion", "libs": [], "added": "2026-12-16",
+ "changes": "Converted Scroll Progress (a bar scaled by page scroll) to a CSS scroll-driven animation (animation-timeline: scroll()) with a JS fallback, calm teal instead of the original rainbow gradient. Added a sticky section nav with a sliding pill that follows the section in view, my own addition. Copy for a physio clinic.",
+ "restyle": ["--accent", "--ink", "--surface", "--card", "--font", "--radius", "--bar-h"], "animated": true}

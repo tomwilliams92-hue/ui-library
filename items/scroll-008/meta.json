@@ -1,0 +1,6 @@
+{"ref": "scroll-008", "name": "Timeline that draws as you scroll", "category": "scroll",
+ "source": "gsap", "source_url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+ "licence": "site-terms", "copyright": "GSAP Standard Licence (free use, https://gsap.com/standard-license). Scrubbed ScrollTrigger pattern from the GSAP docs; markup and styling here are original.",
+ "framework": "GSAP + ScrollTrigger", "libs": ["gsap"], "added": "2026-12-16",
+ "changes": "A vertical timeline whose line fills with scroll progress (ScrollTrigger scrub), steps light up as the line reaches them, and two counters beside it count up in step. Copy for an electrician. Reduced motion shows the finished timeline and final numbers.",
+ "restyle": ["--accent", "--ink", "--surface", "--card", "--font", "--radius", "--line"], "animated": true}

@@ -1,0 +1,22 @@
+{
+ "ref": "text-003",
+ "name": "Number ticker",
+ "category": "text",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/number-ticker",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Plain JS count-up with ease-out, tabular figures, replays every few seconds; bike hire copy.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--font",
+  "--size",
+  "--count"
+ ],
+ "animated": true
+}

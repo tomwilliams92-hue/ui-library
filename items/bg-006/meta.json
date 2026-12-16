@@ -1,0 +1,25 @@
+{
+ "ref": "bg-006",
+ "name": "Drifting gradient blobs",
+ "category": "bg",
+ "source": "animata",
+ "source_url": "https://animata.design/docs/background/blurry-blob",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Animata",
+ "framework": "React + Tailwind",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Converted to plain CSS; four large blurred blobs (sea, sage, sand, slate) drift and scale slowly (original pop-blob was a fast 4s scale); copy for a car dealer.",
+ "restyle": [
+  "--surface",
+  "--ink",
+  "--blob-1",
+  "--blob-2",
+  "--blob-3",
+  "--blob-4",
+  "--speed",
+  "--font",
+  "--radius"
+ ],
+ "animated": true
+}

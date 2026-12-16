@@ -1,0 +1,6 @@
+{"ref": "scroll-005", "name": "Smooth scroll with velocity marquee", "category": "scroll",
+ "source": "magicui", "source_url": "https://magicui.design/docs/components/scroll-based-velocity",
+ "licence": "MIT", "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion", "libs": ["lenis"], "added": "2026-12-16",
+ "changes": "Converted Scroll Based Velocity to plain JS: two text rows drift in opposite directions, speed up and flip direction with the scroll velocity. Motion's useVelocity replaced by Lenis smooth scroll (vendored) and its velocity value. Copy for a plumber. Reduced motion turns off Lenis and shows the words wrapped and still.",
+ "restyle": ["--accent", "--ink", "--surface", "--band", "--band-ink", "--font", "--radius", "--speed"], "animated": true}

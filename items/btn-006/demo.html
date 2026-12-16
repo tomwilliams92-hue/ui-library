@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading then success button</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+
+:root{--bg:#1f3a5f;--done:#15803d;--ink:#ffffff;--surface:#eef1f4;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:12px;--speed:300ms}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.state{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden;width:176px;height:48px;padding:0;border:0;border-radius:var(--radius);
+  background:var(--bg);color:var(--ink);font:600 16px/1 var(--font);cursor:pointer;
+  transition:width var(--speed) ease,border-radius var(--speed) ease,background-color var(--speed) ease}
+.state:hover:not([data-s]){background:color-mix(in srgb,var(--bg) 88%,#000)}
+.state:focus-visible{outline:3px solid var(--bg);outline-offset:4px}
+.state[data-s=loading]{width:48px;border-radius:24px;cursor:progress}
+.state[data-s=done]{width:176px;background:var(--done)}
+.txt,.spin,.tick{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity var(--speed) ease,transform var(--speed) ease}
+.spin,.tick{opacity:0;transform:scale(.6)}
+.spin svg{width:24px;height:24px;animation:r .8s linear infinite}
+.tick svg{width:20px;height:20px}
+.tick path{stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset 350ms ease 150ms}
+.state[data-s=loading] .txt{opacity:0;transform:scale(.6)}
+.state[data-s=loading] .spin{opacity:1;transform:none}
+.state[data-s=done] .txt{opacity:0}
+.state[data-s=done] .tick{opacity:1;transform:none}
+.state[data-s=done] .tick path{stroke-dashoffset:0}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.state,.txt,.spin,.tick,.tick path{transition:none}.spin svg{animation-duration:2s}}
+</style></head><body>
+<button class="state" type="button" aria-live="polite">
+  <span class="txt">Book now</span>
+  <span class="spin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9" opacity=".4"/><path d="M12 3a9 9 0 0 1 9 9"/></svg></span>
+  <span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Booked</span></span>
+</button>
+<script>
+(function(){
+  var b=document.querySelector('.state'),t1,t2;
+  b.addEventListener('click',function(){
+    if(b.dataset.s==='loading')return;
+    if(b.dataset.s==='done'){return}
+    b.dataset.s='loading';b.setAttribute('aria-busy','true');
+    t1=setTimeout(function(){b.dataset.s='done';b.removeAttribute('aria-busy');
+      t2=setTimeout(function(){delete b.dataset.s},2600)},1400);
+  });
+})();
+</script>
+</body></html>

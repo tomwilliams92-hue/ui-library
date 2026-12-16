@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works steps - plumber</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#2563a8;--ink:#0f2236;--muted:#5a6b7c;--surface:#fff;--tint:#eaf1f9;--line:#d4dfeb;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:16px;--speed:900ms}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:32px}
+.wrap{width:100%;max-width:1040px}
+.top{text-align:center;margin-bottom:64px}
+h1{text-wrap:balance;margin:0 0 8px;font-size:36px;letter-spacing:-.02em}
+.top p{margin:0;color:var(--muted)}
+ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;counter-reset:s}
+ol::before,ol::after{content:"";position:absolute;top:28px;left:12.5%;height:3px;border-radius:3px}
+ol::before{right:12.5%;background:var(--line)}
+ol::after{width:75%;background:var(--accent);transform-origin:left;animation:line calc(var(--speed)*3) .3s cubic-bezier(.4,0,.2,1) both}
+@keyframes line{from{transform:scaleX(0)}}
+li{position:relative;text-align:center;counter-increment:s}
+.dot{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;margin:0 auto 24px;background:var(--surface);border:3px solid var(--accent);display:grid;place-items:center;color:var(--accent);}
+li:nth-child(1) .dot{animation-delay:.2s}
+.dot svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+li:hover .dot{background:var(--accent);color:#fff}
+.dot{transition:background 200ms,color 200ms}
+h2{margin:0 0 8px;font-size:18px}
+h2::before{content:counter(s) ". ";color:var(--accent)}
+li p{margin:0 auto;max-width:24ch;color:var(--muted);font-size:14px;line-height:1.55}
+.foot{display:flex;justify-content:center;margin-top:48px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 32px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;transition:background 200ms}
+.btn:hover{background:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:760px){ol{grid-template-columns:1fr}ol::before,ol::after{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>From leak to fixed in four steps</h1><p>Gas Safe registered plumbers covering Llandudno and the Conwy valley.</p></div>
+<ol>
+<li><div class="dot"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><h2>Tell us the problem</h2><p>Ring or fill in the form. A real person answers within the hour.</p></li>
+<li><div class="dot"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div><h2>Pick a time</h2><p>Same-day or next-day slots, with a two-hour arrival window.</p></li>
+<li><div class="dot"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></div><h2>We fix it</h2><p>Fixed price agreed before we start. No surprises on the day.</p></li>
+<li><div class="dot"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h2>Signed off</h2><p>We tidy up, test everything and give you a 12 month guarantee.</p></li>
+</ol>
+<div class="foot"><a class="btn" href="#">Book a plumber</a></div>
+</div>
+</body>
+</html>

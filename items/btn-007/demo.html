@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hold to confirm button</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--fill:#b42318;--ink:#7f1d1d;--bg:#ffffff;--surface:#eef1f4;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:12px;--hold:1.2s}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.hold{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;min-width:248px;min-height:48px;padding:12px 24px;
+  border:2px solid var(--fill);border-radius:var(--radius);background:var(--bg);color:var(--ink);font:600 16px/1.2 var(--font);cursor:pointer;
+  user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform .15s ease,box-shadow .2s ease}
+.hold:focus-visible{outline:3px solid var(--fill);outline-offset:4px}
+.bar{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--fill);color:#fff;clip-path:inset(0 100% 0 0);transition:clip-path .25s ease-out}
+.hold.holding{transform:translateY(1px)}
+.hold.holding .bar{clip-path:inset(0);transition:clip-path var(--hold) linear}
+.hold.done .bar{clip-path:inset(0);transition:none}
+
+@media (prefers-reduced-motion:reduce){.hold.holding .bar{transition-duration:var(--hold)}.hold{transition:none}}
+</style></head><body>
+<button class="hold" type="button" aria-describedby="h"><span class="t">Hold to cancel test drive</span><span class="bar" aria-hidden="true">Hold to cancel test drive</span></button>
+<span id="h" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Press and hold for about a second to confirm.</span>
+<script>
+(function(){
+  var b=document.querySelector('.hold'),t=b.querySelector('.t'),bar=b.querySelector('.bar'),timer=0;
+  var ms=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hold'))*1000||1200;
+  var label=t.textContent;
+  function start(){
+    if(b.classList.contains('done'))return;
+    b.classList.add('holding');clearTimeout(timer);
+    timer=setTimeout(function(){
+      b.classList.remove('holding');b.classList.add('done');t.textContent=bar.textContent='Test drive cancelled';
+      timer=setTimeout(reset,2400);
+    },ms);
+  }
+  function stop(){
+    if(b.classList.contains('done'))return;
+    clearTimeout(timer);b.classList.remove('holding');
+  }
+  function reset(){b.classList.remove('done','holding');t.textContent=bar.textContent=label}
+  b.addEventListener('pointerdown',function(e){if(e.button===0||e.pointerType!=='mouse')start()});
+  ['pointerup','pointerleave','pointercancel','blur'].forEach(function(n){b.addEventListener(n,stop)});
+  b.addEventListener('keydown',function(e){if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start()}});
+  b.addEventListener('keyup',function(e){if(e.key===' '||e.key==='Enter')stop()});
+  b.addEventListener('contextmenu',function(e){e.preventDefault()});
+})();
+</script>
+</body></html>

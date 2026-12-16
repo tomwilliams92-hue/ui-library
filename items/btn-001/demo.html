@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shimmer button</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#1f3a34;--shimmer:#e9d8a6;--ink:#ffffff;--surface:#eef1f4;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:100px;--speed:3s;--cut:2px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.shimmer{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  min-height:48px;padding:12px 32px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);
+  background:var(--bg);color:var(--ink);font:600 16px/1.2 var(--font);white-space:nowrap;cursor:pointer;
+  transition:transform .3s ease-in-out}
+.shimmer:active{transform:translateY(1px)}
+.shimmer:focus-visible{outline:3px solid var(--bg);outline-offset:4px}
+.spark{position:absolute;inset:0;z-index:-30;filter:blur(2px);container-type:size;overflow:visible}
+.spark-slide{position:absolute;inset:0;aspect-ratio:1;height:100cqh;animation:slide var(--speed) ease-in-out infinite alternate}
+.spark-spin{position:absolute;inset:-100%;width:auto;animation:spin calc(var(--speed)*2) infinite linear;
+  background:conic-gradient(from calc(270deg - 45deg),transparent 0,var(--shimmer) 90deg,transparent 90deg)}
+.glow{position:absolute;inset:0;border-radius:var(--radius);box-shadow:inset 0 -8px 10px #ffffff1f;transition:box-shadow .3s ease-in-out}
+.shimmer:hover .glow{box-shadow:inset 0 -6px 10px #ffffff3f}
+.shimmer:active .glow{box-shadow:inset 0 -10px 10px #ffffff3f}
+.back{position:absolute;inset:var(--cut);z-index:-20;border-radius:var(--radius);background:var(--bg)}
+@keyframes slide{to{transform:translate(calc(100cqw - 100%),0)}}
+@keyframes spin{0%{transform:rotate(0)}15%,35%{transform:rotate(90deg)}65%,85%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spark{display:none}}
+</style></head><body>
+<button class="shimmer" type="button">
+  <span class="spark" aria-hidden="true"><span class="spark-slide"><span class="spark-spin"></span></span></span>
+  Book a boiler service
+  <span class="glow" aria-hidden="true"></span><span class="back" aria-hidden="true"></span>
+</button>
+</body></html>

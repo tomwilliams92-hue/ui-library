@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Star rating input - landscaper</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#e0a21a;--ink:#1f2a22;--muted:#66756b;--surface:#fff;--page:#f1f5ef;--line:#d5dfd3;--star-off:#869487;--btn:#2f6b45;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:16px;--max-w:440px;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--font);background:var(--page);color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:24px}
+form{width:100%;max-width:var(--max-w);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:grid;gap:16px}
+h1{margin:0;font-size:20px;letter-spacing:-.01em}p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.rate{display:flex;gap:4px;border:0;padding:0;margin:0;flex-direction:row-reverse;justify-content:flex-end}
+.rate input{position:absolute;opacity:0;width:1px;height:1px}
+.rate label{width:44px;height:44px;cursor:pointer;background:var(--star-off);-webkit-mask:var(--star) center/32px 32px no-repeat;mask:var(--star) center/32px 32px no-repeat;transition:background 150ms,transform 150ms}
+.rate label:hover,.rate label:hover~label,.rate input:checked~label{background:var(--accent)}
+.rate label:active{transform:scale(.88)}
+.rate input:focus-visible+label{outline:2px solid var(--ink);outline-offset:-4px;border-radius:12px}
+.word{min-height:20px;font-size:14px;font-weight:600;color:var(--ink)}
+textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.5 var(--font);color:var(--ink);background:var(--surface)}
+textarea:focus-visible{outline:2px solid var(--btn);outline-offset:1px;border-color:var(--btn)}
+button{min-height:44px;border:0;border-radius:12px;background:var(--btn);color:#fff;font:600 15px var(--font);cursor:pointer;transition:filter 150ms,transform 150ms}
+button:hover{filter:brightness(1.1)}button:active{transform:scale(.98)}button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.done{display:none;text-align:center;padding:16px 0}.sent .done{display:block}.sent .fields{display:none}
+@media(prefers-reduced-motion:reduce){.rate label,button{transition:none}}
+</style></head><body>
+<form id="f">
+<div class="done" role="status"><h1>Thanks, that helps us a lot</h1><p>Your review will appear once we have checked it.</p></div>
+<div class="fields" style="display:grid;gap:16px">
+<div><h1>How was your new patio?</h1><p>Tell us how the team did and what we could do better.</p></div>
+<fieldset class="rate" style="min-width:0" aria-label="Rating">
+<input type="radio" name="r" id="r5" value="5"><label for="r5" title="Excellent"></label>
+<input type="radio" name="r" id="r4" value="4"><label for="r4" title="Good"></label>
+<input type="radio" name="r" id="r3" value="3"><label for="r3" title="Okay"></label>
+<input type="radio" name="r" id="r2" value="2"><label for="r2" title="Poor"></label>
+<input type="radio" name="r" id="r1" value="1"><label for="r1" title="Awful"></label>
+</fieldset>
+<div class="word" id="w" aria-live="polite">Select a rating</div>
+<textarea aria-label="Your review" placeholder="The lads turned up on time and left the garden spotless..."></textarea>
+<button type="submit">Send review</button>
+</div></form>
+<script>
+var words={1:'Awful',2:'Poor',3:'Okay',4:'Good',5:'Excellent'},w=document.getElementById('w');
+document.querySelectorAll('.rate input').forEach(function(i){i.addEventListener('change',function(){w.textContent=words[i.value]})});
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();this.classList.add('sent')});
+</script></body></html>

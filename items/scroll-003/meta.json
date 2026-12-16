@@ -1,0 +1,25 @@
+{
+ "ref": "scroll-003",
+ "name": "Pinned horizontal gallery",
+ "category": "scroll",
+ "source": "gsap",
+ "source_url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+ "licence": "site-terms",
+ "copyright": "GSAP Standard Licence (free use, https://gsap.com/standard-license). The horizontal-scroll pattern is from the GSAP ScrollTrigger docs; markup and styling here are original.",
+ "framework": "GSAP + ScrollTrigger",
+ "libs": [
+  "gsap"
+ ],
+ "added": "2026-12-16",
+ "changes": "Built on the standard ScrollTrigger pin + scrubbed x-translate horizontal scroll pattern (pin the section, tween the track left by its overflow width, scrub to scroll). Added a counter and progress line. Reduced motion falls back to a native swipeable row. Copy for a bike-hire shop. Photos from Unsplash: photo-1485965120184-e220f721d03e, photo-1507035895480-2b3156c31fc8, photo-1495474472287-4d71bcdd2085 (unsplash.com/photos/<id>); photographer names could not be retrieved, Unsplash licence needs no credit.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--font",
+  "--radius",
+  "--card-w",
+  "--gap"
+ ],
+ "animated": true
+}

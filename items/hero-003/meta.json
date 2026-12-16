@@ -1,0 +1,6 @@
+{"ref": "hero-003", "name": "Centred hero with soft drifting background and word rotate", "category": "hero",
+ "source": "magicui", "source_url": "https://magicui.design/docs/components/word-rotate",
+ "licence": "MIT", "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion", "libs": [], "added": "2026-12-16",
+ "changes": "Centred hero combining Magic UI's word-rotate and animated-shiny-text with a calm blurred colour drift and faint grid (grid after animated-grid-pattern), rebuilt in plain CSS/JS in teal and sand. Copy for a dental practice.",
+ "restyle": ["--accent", "--ink", "--surface", "--glow-a", "--glow-b", "--glow-c", "--font", "--radius", "--speed"], "animated": true}

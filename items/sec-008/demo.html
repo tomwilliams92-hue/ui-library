@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services card grid with hover - landscaper</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#356a31;--ink:#1c2a1b;--muted:#5f705d;--surface:#edf0ee;--card:#fff;--line:#dbe1dd;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:20px;--speed:260ms}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:32px}
+.wrap{width:100%;max-width:1136px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:32px}
+h1{text-wrap:balance;margin:0;font-size:36px;letter-spacing:-.02em;line-height:1.1;max-width:15ch}
+.top p{margin:0;color:var(--muted);max-width:36ch;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{position:relative;display:flex;flex-direction:column;gap:16px;padding:32px;min-height:236px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);text-decoration:none;overflow:hidden;transition:background var(--speed),color var(--speed),transform var(--speed),border-color var(--speed)}
+.card:hover,.card:focus-visible{background:var(--accent);color:#fff;border-color:var(--accent);transform:translateY(-4px)}
+.card:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ic{display:block;line-height:0}
+
+.ic svg{width:28px;height:28px;stroke:var(--accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke var(--speed)}
+.card:hover .ic svg,.card:focus-visible .ic svg{stroke:#fff}
+h2{margin:0;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;transition:color var(--speed)}
+.card:hover p,.card:focus-visible p{color:#f1f7ef}
+.more{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:14px}
+.more b{font-weight:600;color:var(--accent);transition:color var(--speed)}
+.card:hover .more b,.card:focus-visible .more b{color:#fff}
+.arrow{width:32px;height:32px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;transition:transform var(--speed)}
+.arrow::before{content:"";width:8px;height:8px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:translateX(-1px) rotate(45deg)}
+.card:hover .arrow,.card:focus-visible .arrow{transform:translateX(4px)}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}.top{display:block}.top p{margin-top:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>What we can do for your garden</h1><p>Design, build and upkeep for homes and small businesses across Denbighshire.</p></div>
+<div class="grid">
+<a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2-5-5-5 0 3 2 5 5 5z"/></svg></span><h2>Garden design</h2><p>A plan drawn to scale for your plot, with planting lists you can follow.</p><span class="more"><b>From £250</b><span class="arrow"></span></span></a>
+<a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="8" height="5" rx="1"/><rect x="13" y="12" width="8" height="5" rx="1"/><rect x="8" y="6" width="8" height="5" rx="1"/></svg></span><h2>Patios and paths</h2><p>Porcelain, sandstone and block paving laid on a proper sub-base.</p><span class="more"><b>From £65 per m&sup2;</b><span class="arrow"></span></span></a>
+<a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V8l4-3 4 3v12M12 20V10l4-3 4 3v10M2 20h20"/></svg></span><h2>Fencing and decking</h2><p>Close-board fencing, gates and hardwood decking built to last.</p><span class="more"><b>Free survey</b><span class="arrow"></span></span></a>
+<a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 20c0-5 1-8 3-10M12 20c0-6 0-10 1-14M18 20c0-5-1-8-3-10"/></svg></span><h2>Lawns and turf</h2><p>New turf, seeding, scarifying and feeding for a lawn you can use.</p><span class="more"><b>From £12 per m&sup2;</b><span class="arrow"></span></span></a>
+<a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><h2>Garden lighting</h2><p>Low-voltage lights for paths, steps and trees, fitted by a qualified electrician.</p><span class="more"><b>From £480</b><span class="arrow"></span></span></a>
+<a class="card" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20c2-8 6-12 16-14-1 10-5 14-13 14M4 20c3-3 6-6 9-8"/></svg></span><h2>Regular upkeep</h2><p>Fortnightly or monthly visits to mow, trim, weed and tidy.</p><span class="more"><b>From £28 a visit</b><span class="arrow"></span></span></a>
+</div>
+</div>
+</body>
+</html>

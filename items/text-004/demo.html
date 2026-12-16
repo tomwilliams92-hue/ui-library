@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Morphing text</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--font:"Plus Jakarta Sans",system-ui,sans-serif;--ink:#14253d;--surface:#f2f4f7;--accent:#2c5b8f;--muted:#5d6b7c;--size:clamp(36px,9vw,72px);--morph:1.5;--rest:0.6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100dvh;display:grid;place-items:center;background:var(--surface);color:var(--ink);font-family:var(--font);overflow:hidden}
+main{padding:24px;text-align:center;width:100%}
+.morph{position:relative;margin:0 auto;width:100%;max-width:600px;height:calc(var(--size)*1.2);font-size:var(--size);font-weight:800;line-height:1.2;letter-spacing:-.02em;filter:url(#threshold) blur(.6px)}
+.morph span{position:absolute;inset:0 0 auto 0;margin:auto;display:inline-block;width:100%}
+.sub{margin:24px 0 0;font-size:18px;color:var(--muted)}
+svg.f{position:fixed;width:0;height:0}
+</style></head><body>
+<main>
+<h1 class="morph" id="m" aria-label="Leaks fixed, boilers serviced, bathrooms fitted"><span></span><span></span></h1>
+<p class="sub">Hill Street Plumbing. Gas Safe registered. Same-day call-outs.</p>
+</main>
+<svg class="f" aria-hidden="true"><defs><filter id="threshold"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"/></filter></defs></svg>
+<script>
+const texts=["Leaks fixed","Boilers serviced","Bathrooms fitted","Taps replaced"];
+const [a,b]=document.querySelectorAll("#m span");
+const cs=getComputedStyle(document.documentElement);
+const morphTime=parseFloat(cs.getPropertyValue("--morph"))||1.5,cool=parseFloat(cs.getPropertyValue("--rest"))||.6;
+let idx=0,morph=0,cooldown=0,last=performance.now();
+a.textContent=texts[0];
+if(matchMedia("(prefers-reduced-motion: reduce)").matches){a.style.opacity=1;b.style.opacity=0;document.getElementById("m").style.filter="none"}
+else{
+ const set=f=>{
+  b.style.filter="blur("+Math.min(8/f-8,100)+"px)";b.style.opacity=Math.pow(f,.4);
+  const g=1-f;a.style.filter="blur("+Math.min(8/g-8,100)+"px)";a.style.opacity=Math.pow(g,.4);
+  a.textContent=texts[idx%texts.length];b.textContent=texts[(idx+1)%texts.length];
+ };
+ const doMorph=()=>{
+  morph-=cooldown;cooldown=0;let f=morph/morphTime;
+  if(f>1){cooldown=cool;f=1}
+  set(f);if(f===1)idx++;
+ };
+ const doCool=()=>{morph=0;b.style.filter="none";b.style.opacity=1;a.style.filter="none";a.style.opacity=0};
+ (function loop(now){
+  requestAnimationFrame(loop);
+  const dt=(now-last)/1000;last=now;morph+=dt;cooldown-=dt;
+  if(cooldown<=0)doMorph();else doCool();
+ })(last);
+}
+</script></body></html>

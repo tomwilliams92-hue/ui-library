@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blur-in by word</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--font:"Plus Jakarta Sans",system-ui,sans-serif;--ink:#24312f;--surface:#f3f6f4;--accent:#3d7a6c;--muted:#5f6f6b;--size:clamp(32px,7.6vw,56px);--stagger:90ms}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100dvh;display:grid;place-items:center;background:var(--surface);color:var(--ink);font-family:var(--font);overflow:hidden}
+main{padding:24px;text-align:center;max-width:600px}
+h1{margin:0;font-size:var(--size);font-weight:700;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+.w{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(12px);white-space:pre}
+.go .w{animation:in .55s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*var(--stagger))}
+.leave .w{animation:out .35s ease-in forwards}
+@keyframes in{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes out{from{opacity:1;filter:blur(0);transform:none}to{opacity:0;filter:blur(8px);transform:translateY(-8px)}}
+.sub{margin:24px 0 0;font-size:18px;color:var(--muted);opacity:0;transition:opacity .4s}
+.go~.sub{opacity:1}
+@media (prefers-reduced-motion:reduce){.w{opacity:1;filter:none;transform:none;animation:none!important}.sub{opacity:1}}
+</style></head><body>
+<main>
+<h1 id="h" aria-label="Back pain? Seen within 48 hours, by a chartered physio."></h1>
+<p class="sub" id="sub">Riverside Physiotherapy. Open Mon to Fri, 8 to 6.</p>
+</main>
+<script>
+const h=document.getElementById("h"),text="Back pain? Seen within 48 hours, by a chartered physio.";
+h.innerHTML=text.split(" ").map((w,i)=>'<span class="w" aria-hidden="true" style="--i:'+i+'">'+w+(i<text.split(" ").length-1?" ":"")+'</span>').join("");
+const words=h.querySelectorAll(".w");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const sub=document.getElementById("sub");
+ const cycle=()=>{
+  h.classList.remove("leave");sub.style.opacity=0;void h.offsetWidth;h.classList.add("go");
+  setTimeout(()=>{sub.style.opacity=1},words.length*90+400);
+  setTimeout(()=>{h.classList.remove("go");h.classList.add("leave");sub.style.opacity=0},words.length*90+4200);
+  setTimeout(cycle,words.length*90+4700);
+ };
+ sub.style.opacity=0;cycle();
+}
+</script></body></html>

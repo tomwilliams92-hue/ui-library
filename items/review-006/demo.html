@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rating summary with review - dental practice</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#d99a1e;--ink:#1c2530;--muted:#657386;--surface:#fff;--page:#eef3f7;--line:#dde5ec;--bar:#d99a1e;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:16px;--max-w:600px;--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.8l6-.8z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:var(--font);background:var(--page);color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:24px}
+.card{width:100%;max-width:var(--max-w);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.top{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.score{text-align:center}.score b{display:block;font-size:56px;line-height:1;font-weight:700;letter-spacing:-.03em}
+.stars{display:inline-block;width:100px;height:20px;background:linear-gradient(90deg,var(--accent) calc(var(--r)/5*100%),var(--line) 0);-webkit-mask:var(--star) 0 0/20px 20px repeat-x;mask:var(--star) 0 0/20px 20px repeat-x}
+.score .stars{margin-top:8px}.score small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.bars{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:12px 1fr 32px;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
+.bars span.t{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bars i{display:block;height:100%;width:var(--w);background:var(--bar);border-radius:4px;transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
+.bars li:nth-child(2) i{animation-delay:60ms}.bars li:nth-child(3) i{animation-delay:120ms}.bars li:nth-child(4) i{animation-delay:180ms}.bars li:nth-child(5) i{animation-delay:240ms}
+@keyframes grow{from{transform:scaleX(0)}}
+.rev{margin-top:24px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:40px 1fr;gap:16px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#2d6a8f;background:#dcebf4}
+.rev .stars{width:80px;height:16px;-webkit-mask-size:16px 16px;mask-size:16px 16px}
+.rev h3{margin:0;font-size:14px;font-weight:600}.rev h3 span{font-weight:400;color:var(--muted)}
+.rev p{margin:8px 0 0;font-size:15px;line-height:1.5}
+.btn{margin-top:16px;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--font);cursor:pointer;transition:background 150ms,border-color 150ms}
+.btn:hover{background:var(--page);border-color:#c5d1dc}.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:480px){.top{grid-template-columns:1fr;gap:24px}}
+@media(prefers-reduced-motion:reduce){.bars i{animation:none}.btn{transition:none}}
+</style></head><body>
+<section class="card" aria-label="Patient rating">
+<div class="top">
+<div class="score"><b>4.8</b><span class="stars" style="--r:4.8" role="img" aria-label="4.8 out of 5"></span><small>312 reviews</small></div>
+<ul class="bars" aria-label="Rating breakdown">
+<li>5<span class="t"><i style="--w:86%"></i></span>268</li>
+<li>4<span class="t"><i style="--w:9%"></i></span>28</li>
+<li>3<span class="t"><i style="--w:3%"></i></span>9</li>
+<li>2<span class="t"><i style="--w:1%"></i></span>4</li>
+<li>1<span class="t"><i style="--w:1%"></i></span>3</li>
+</ul></div>
+<article class="rev"><div class="av" aria-hidden="true">R</div><div>
+<h3>Rhian <span>from Colwyn Bay, 2 weeks ago</span></h3>
+<span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span>
+<p>I put off a filling for years because I was nervous. They talked me through every step and I felt nothing. Booked my check-up for March.</p></div></article>
+<button class="btn" type="button">Read all 312 reviews</button>
+</section></body></html>

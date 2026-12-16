@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drifting gradient blobs background</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:relative;min-height:100dvh;overflow:hidden;display:grid;place-items:center;padding:32px;box-sizing:border-box;isolation:isolate}
+.copy{position:relative;z-index:2;text-align:center;max-width:640px}
+.copy .kicker{margin:0 0 12px;font-size:clamp(12px,1.6vw,14px);font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.copy h1{margin:0;font-size:clamp(28px,5.2vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.copy p.sub{margin:16px auto 0;font-size:clamp(14px,1.8vw,18px);line-height:1.5;color:var(--muted);max-width:44ch}
+.copy a.cta{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:0 24px;border-radius:var(--radius);background:var(--ink);color:var(--surface);font-weight:600;font-size:15px;text-decoration:none;transition:opacity .2s}
+.copy a.cta:hover{opacity:.88}
+.copy a.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+:root{--surface:#eef0f2;--ink:#1f2a2e;--muted:#2e3d41;--blob-1:#6fa8b0;--blob-2:#9db89a;--blob-3:#e0c9a0;--blob-4:#7d93a3;--speed:28s;--radius:12px;--font:"Plus Jakarta Sans",system-ui,sans-serif}
+.mesh{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;width:56vmax;height:56vmax;border-radius:50%;filter:blur(64px);opacity:.6;mix-blend-mode:multiply;will-change:transform;animation:drift var(--speed) ease-in-out infinite}
+.b1{background:var(--blob-1);left:-14vmax;top:-18vmax}
+.b2{background:var(--blob-2);right:-18vmax;top:-6vmax;animation-duration:calc(var(--speed)*1.3);animation-direction:alternate-reverse}
+.b3{background:var(--blob-3);left:10vmax;bottom:-30vmax;animation-duration:calc(var(--speed)*1.1)}
+.b4{background:var(--blob-4);right:-6vmax;bottom:-26vmax;opacity:.45;animation-duration:calc(var(--speed)*1.5);animation-direction:alternate-reverse}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}33%{transform:translate(8vmax,5vmax) scale(1.18)}66%{transform:translate(-5vmax,9vmax) scale(.86)}100%{transform:translate(0,0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+</style></head>
+<body><main class="stage">
+<div class="mesh" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
+<div class="copy"><p class="kicker">Conwy Valley Motors</p><h1>Used cars, checked and ready</h1><p class="sub">Every car comes with a 12-month warranty. Book a test drive.</p><a class="cta" href="#">Book a test drive</a></div>
+</main></body></html>

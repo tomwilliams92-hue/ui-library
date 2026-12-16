@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stats band - roofer</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#e0a020;--ink:#fff;--muted:#a9b4bd;--surface:#16242f;--line:#2b3d4b;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:20px;--speed:3200ms}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:#f1f3f4;min-height:100dvh;display:grid;place-items:center;padding:32px}
+.band{width:100%;max-width:1136px;background:var(--surface);color:var(--ink);border-radius:var(--radius);padding:64px;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;inset:0;pointer-events:none}
+.head{position:relative;display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+h1{text-wrap:balance;margin:0;font-size:36px;letter-spacing:-.02em;line-height:1.1;max-width:16ch}
+.head p{margin:0;color:var(--muted);max-width:36ch;line-height:1.6}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none}
+.stats li{padding:0 32px;border-left:1px solid var(--line)}
+.stats li:first-child{border-left:0;padding-left:0}
+.num{display:block;font-size:56px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.num em{font-style:normal;color:var(--accent)}
+.lbl{display:block;margin:12px 0 24px;color:var(--muted);font-size:14px;line-height:1.5}
+.stats li{display:flex;flex-direction:column}.bar{display:block;margin-top:auto!important;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--w);background:var(--accent);transform-origin:left;animation:grow var(--speed) cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.bar i{animation:none}}
+@media (max-width:820px){.stats{grid-template-columns:1fr 1fr;row-gap:32px}.stats li:nth-child(3){border-left:0;padding-left:0}.head{display:block}}
+</style>
+</head>
+<body>
+<section class="band">
+<div class="head"><h1>Roofing done properly since 2004</h1><p>Family-run in Gwynedd. Every job is quoted in writing and finished with a guarantee.</p></div>
+<ul class="stats">
+<li><span class="num"><span data-to="1850">1,850</span><em>+</em></span><span class="lbl">roofs repaired or replaced across North Wales</span><span class="bar"><i style="--w:92%"></i></span></li>
+<li><span class="num"><span data-to="20">20</span><em> yrs</em></span><span class="lbl">trading with the same two directors</span><span class="bar"><i style="--w:70%"></i></span></li>
+<li><span class="num"><span data-to="98">98</span><em>%</em></span><span class="lbl">of customers would recommend us to a neighbour</span><span class="bar"><i style="--w:98%"></i></span></li>
+<li><span class="num"><span data-to="24">24</span><em> hr</em></span><span class="lbl">emergency call-out for leaks after storms</span><span class="bar"><i style="--w:55%"></i></span></li>
+</ul>
+</section>
+<script>
+(function(){
+  var els=document.querySelectorAll('[data-to]');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var start=performance.now(),dur=3200;
+  els.forEach(function(e){e.textContent='0'});
+  function tick(t){
+    var p=Math.min(1,(t-start)/dur),k=1-Math.pow(1-p,3);
+    els.forEach(function(e){e.textContent=Math.round(+e.dataset.to*k).toLocaleString('en-GB')});
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

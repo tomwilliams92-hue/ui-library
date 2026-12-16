@@ -1,0 +1,6 @@
+{"ref": "hero-004", "name": "Word-reveal headline hero (GSAP SplitText)", "category": "hero",
+ "source": "gsap", "source_url": "https://gsap.com/docs/v3/Plugins/SplitText/",
+ "licence": "site-terms", "copyright": "GSAP Standard Licence (gsap.com/standard-license), plugin vendored in vendor/gsap",
+ "framework": "GSAP SplitText", "libs": ["gsap"], "added": "2026-12-16",
+ "changes": "Original composition using the SplitText masked word reveal pattern from the GSAP docs, with a clip-path photo reveal and staggered fades. Copy for a plumber. Photo by cottonbro studio on Pexels (pexels.com/photo/a-person-holding-brown-doorknob-7220892/), Pexels licence.",
+ "restyle": ["--accent", "--ink", "--surface", "--font", "--radius", "--speed"], "animated": true}

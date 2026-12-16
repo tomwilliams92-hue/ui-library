@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word rotate</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--font:"Plus Jakarta Sans",system-ui,sans-serif;--ink:#16202b;--surface:#eef1f4;--accent:#0f6b5c;--muted:#5d6b78;--size:clamp(36px,8vw,72px);--speed:2000}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100dvh;display:grid;place-items:center;background:var(--surface);color:var(--ink);font-family:var(--font);overflow:hidden}
+main{padding:24px;text-align:center}
+h1{margin:0;font-size:var(--size);font-weight:800;letter-spacing:-.03em;line-height:1.1;display:flex;gap:.28em;justify-content:center;align-items:center}
+.slot{display:inline-grid;overflow:hidden;padding:.08em 0;text-align:left;color:var(--accent)}
+.slot span{grid-area:1/1;visibility:hidden;white-space:nowrap}
+.slot span.on{visibility:visible}
+.sub{margin:16px 0 0;font-size:18px;color:var(--muted)}
+</style></head><body>
+<main>
+<h1><span>Book a</span><span class="slot" id="slot"><span class="on">service</span><span>MOT</span><span>valet</span><span>test drive</span></span></h1>
+<p class="sub">Harbour Road Motors. Open Mon to Sat, 8 to 5.</p>
+</main>
+<script>
+const slot=document.getElementById("slot"),items=[...slot.children];
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ const every=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--speed"))||2000;
+ let i=0;
+ const step=()=>{
+  const cur=items[i],next=items[(i+1)%items.length];
+  const out=cur.animate([{opacity:1,transform:"translateY(0)"},{opacity:0,transform:"translateY(50%)"}],{duration:220,easing:"ease-in"});
+  out.onfinish=()=>{
+   cur.classList.remove("on");next.classList.add("on");
+   next.animate([{opacity:0,transform:"translateY(-50%)"},{opacity:1,transform:"translateY(0)"}],{duration:250,easing:"ease-out"});
+   i=(i+1)%items.length;
+  };
+ };
+ setTimeout(()=>{step();setInterval(step,every)},1200);
+}
+</script></body></html>

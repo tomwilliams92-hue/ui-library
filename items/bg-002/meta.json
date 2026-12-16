@@ -1,0 +1,21 @@
+{
+ "ref": "bg-002",
+ "name": "Flickering grid",
+ "category": "bg",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/flickering-grid",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind (canvas)",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Converted to a vanilla canvas script; DPR capped at 2, pauses when off-screen or hidden, static under reduced motion; sage colour; centre mask added so the copy stays readable; copy for a physio clinic.",
+ "restyle": [
+  "--surface",
+  "--ink",
+  "--grid",
+  "--font",
+  "--radius"
+ ],
+ "animated": true
+}

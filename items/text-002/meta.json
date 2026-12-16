@@ -1,0 +1,22 @@
+{
+ "ref": "text-002",
+ "name": "Word rotate",
+ "category": "text",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/word-rotate",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Plain JS/WAAPI: old word slides down and fades, new word slides in from above (same 250 ms motion); words reserve width so the line does not jump; car dealer copy.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--font",
+  "--size",
+  "--speed"
+ ],
+ "animated": true
+}

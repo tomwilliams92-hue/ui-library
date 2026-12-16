@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flickering grid background</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:relative;min-height:100dvh;overflow:hidden;display:grid;place-items:center;padding:32px;box-sizing:border-box;isolation:isolate}
+.copy{position:relative;z-index:2;text-align:center;max-width:640px}
+.copy .kicker{margin:0 0 12px;font-size:clamp(12px,1.6vw,14px);font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.copy h1{margin:0;font-size:clamp(28px,5.2vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.copy p.sub{margin:16px auto 0;font-size:clamp(14px,1.8vw,18px);line-height:1.5;color:var(--muted);max-width:44ch}
+.copy a.cta{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:0 24px;border-radius:var(--radius);background:var(--ink);color:var(--surface);font-weight:600;font-size:15px;text-decoration:none;transition:opacity .2s}
+.copy a.cta:hover{opacity:.88}
+.copy a.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+:root{--surface:#f1f4ee;--ink:#1d2b24;--muted:#4c5f55;--grid:#3f6a52;--radius:12px;--font:"Plus Jakarta Sans",system-ui,sans-serif}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+ -webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 50%,transparent 20%,#000 100%);mask-image:radial-gradient(ellipse 60% 55% at 50% 50%,transparent 20%,#000 100%)}
+</style></head>
+<body><main class="stage">
+<canvas id="c" aria-hidden="true"></canvas>
+<div class="copy"><p class="kicker">Bangor physio clinic</p><h1>Back on your feet, sooner</h1><p class="sub">Appointments this week. Open today 8 to 5.</p></div>
+</main>
+<script>
+(function(){
+ var cv=document.getElementById("c"),ctx=cv.getContext("2d");
+ var SIZE=4,GAP=6,CHANCE=0.3,MAXO=0.4;
+ var rgb=(function(){var t=document.createElement("canvas");t.width=t.height=1;var x=t.getContext("2d");x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--grid").trim();x.fillRect(0,0,1,1);var d=x.getImageData(0,0,1,1).data;return d[0]+","+d[1]+","+d[2]})();
+ var dpr=1,cols=0,rows=0,sq=null,W=0,H=0,visible=true,raf=0,last=0;
+ var reduce=matchMedia("(prefers-reduced-motion: reduce)");
+ function setup(){
+  W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=W*dpr;cv.height=H*dpr;
+  cols=Math.ceil(W/(SIZE+GAP));rows=Math.ceil(H/(SIZE+GAP));
+  sq=new Float32Array(cols*rows);for(var i=0;i<sq.length;i++)sq[i]=Math.random()*MAXO;
+  draw();
+ }
+ function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  for(var i=0;i<cols;i++)for(var j=0;j<rows;j++){
+   ctx.fillStyle="rgba("+rgb+","+sq[i*rows+j]+")";
+   ctx.fillRect(i*(SIZE+GAP)*dpr,j*(SIZE+GAP)*dpr,SIZE*dpr,SIZE*dpr);
+  }
+ }
+ function tick(t){
+  raf=0;if(!visible||reduce.matches||document.hidden)return;
+  var dt=Math.min((t-last)/1000,0.1);last=t;
+  for(var i=0;i<sq.length;i++)if(Math.random()<CHANCE*dt)sq[i]=Math.random()*MAXO;
+  draw();raf=requestAnimationFrame(tick);
+ }
+ function run(){if(!raf&&visible&&!reduce.matches&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick)}}
+ new ResizeObserver(function(){setup();run()}).observe(cv);
+ new IntersectionObserver(function(e){visible=e[0].isIntersecting;run()}).observe(cv);
+ document.addEventListener("visibilitychange",run);
+ reduce.addEventListener("change",function(){draw();run()});
+})();
+</script></body></html>

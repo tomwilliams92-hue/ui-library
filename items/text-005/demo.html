@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scramble text</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--font:"Plus Jakarta Sans",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ink:#f1ece2;--surface:#1c2430;--accent:#e0a53a;--muted:#98a3b3;--size:clamp(24px,5.4vw,44px);--dur:1200}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100dvh;display:grid;place-items:center;background:var(--surface);color:var(--ink);font-family:var(--font);overflow:hidden}
+main{padding:24px;text-align:center;width:100%}
+.scr{margin:0;font-family:var(--mono);font-size:var(--size);font-weight:700;letter-spacing:.02em;line-height:1.2;cursor:default;white-space:pre-wrap}
+.scr:focus-visible{outline:2px solid var(--accent);outline-offset:8px;border-radius:8px}
+.sub{margin:24px 0 0;font-size:16px;color:var(--muted)}
+</style></head><body>
+<main>
+<h1 class="scr" id="s" tabindex="0" aria-label="FUSE BOARDS FITTED SAFELY">FUSE BOARDS FITTED SAFELY</h1>
+<p class="sub">Brook Electrical. Qualified, insured, certificate on the day.</p>
+</main>
+<script>
+const el=document.getElementById("s"),final="FUSE BOARDS FITTED SAFELY";
+const set="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const dur=parseInt(getComputedStyle(document.documentElement).getPropertyValue("--dur"))||1000;
+let busy=false;
+function play(){
+ if(busy)return;busy=true;const s=performance.now();
+ (function f(now){
+  const p=Math.min((now-s)/dur,1),it=p*final.length;
+  el.textContent=[...final].map((c,i)=>c===" "?c:(i<=it?c:set[Math.floor(Math.random()*26)])).join("");
+  if(p<1)requestAnimationFrame(f);else{el.textContent=final;busy=false}
+ })(s);
+}
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ el.addEventListener("mouseenter",play);el.addEventListener("focus",play);
+ setTimeout(play,600);setInterval(play,4000);
+}
+</script></body></html>

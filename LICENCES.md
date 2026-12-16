@@ -3,3 +3,59 @@
 Each demo is a plain HTML/CSS/JS conversion of an open-licence component.
 Source, licence and original copyright for every item:
 
+- **hero-001** Split hero with photo and review stack: magicui (https://magicui.design/docs/components/avatar-circles), MIT. Copyright (c) Magic UI
+- **hero-002** Full-bleed photo hero with booking bar: shadcn (https://ui.shadcn.com/docs/components/input), MIT. Copyright (c) 2023 shadcn
+- **hero-003** Centred hero with soft drifting background and word rotate: magicui (https://magicui.design/docs/components/word-rotate), MIT. Copyright (c) Magic UI
+- **hero-004** Word-reveal headline hero (GSAP SplitText): gsap (https://gsap.com/docs/v3/Plugins/SplitText/), site-terms. GSAP Standard Licence (gsap.com/standard-license), plugin vendored in vendor/gsap
+- **hero-005** Split hero with scrolling trust strip: magicui (https://magicui.design/docs/components/marquee), MIT. Copyright (c) Magic UI
+- **hero-006** Product-shot hero with tilting job-booking dashboard: magicui (https://magicui.design/docs/components/safari), MIT. Copyright (c) Magic UI
+- **hero-007** Minimal type-led hero with count-up stats: magicui (https://magicui.design/docs/components/number-ticker), MIT. Copyright (c) Magic UI
+- **hero-008** Photo hero with stat stack and slot picker: magicui (https://magicui.design/docs/components/number-ticker), MIT. Copyright (c) Magic UI
+- **sec-001** Bento feature grid (cafe): magicui (https://magicui.design/docs/components/bento-grid), MIT. Copyright (c) Magic UI
+- **sec-002** Pricing with monthly/yearly toggle (car valet): hyperui (https://www.hyperui.dev/components/marketing/pricing), MIT. Copyright (c) Mark Mead
+- **sec-003** FAQ accordion (dental clinic): hyperui (https://www.hyperui.dev/components/marketing/faqs), MIT. Copyright (c) Mark Mead
+- **sec-004** Stats band with count-up (roofer): hyperui (https://www.hyperui.dev/components/marketing/stats), MIT. Copyright (c) Mark Mead
+- **sec-005** How it works steps (plumber): hyperui (https://www.hyperui.dev/components/application/steps), MIT. Copyright (c) Mark Mead
+- **sec-006** Contact, hours and drawn map (bike hire): hyperui (https://www.hyperui.dev/components/marketing/contact-forms), MIT. Copyright (c) Mark Mead
+- **sec-007** Footer with newsletter signup (physio): hyperui (https://www.hyperui.dev/components/marketing/footers), MIT. Copyright (c) Mark Mead
+- **sec-008** Services card grid with hover (landscaper): hyperui (https://www.hyperui.dev/components/marketing/feature-grids), MIT. Copyright (c) Mark Mead
+- **scroll-001** Stacking service cards: animata (https://animata.design/docs/scroll/stacked-sections), MIT. Copyright (c) Animata
+- **scroll-002** Text that fills as you scroll: magicui (https://magicui.design/docs/components/text-reveal), MIT. Copyright (c) Magic UI
+- **scroll-003** Pinned horizontal gallery: gsap (https://gsap.com/docs/v3/Plugins/ScrollTrigger/), site-terms. GSAP Standard Licence (free use, https://gsap.com/standard-license). The horizontal-scroll pattern is from the GSAP ScrollTrigger docs; markup and styling here are original.
+- **scroll-004** Aperture photo reveal: animata (https://animata.design/docs/scroll/aperture-reveal), MIT. Copyright (c) Animata
+- **scroll-005** Smooth scroll with velocity marquee: magicui (https://magicui.design/docs/components/scroll-based-velocity), MIT. Copyright (c) Magic UI
+- **scroll-006** Scroll progress bar with section nav: magicui (https://magicui.design/docs/components/scroll-progress), MIT. Copyright (c) Magic UI
+- **scroll-007** Zoom into photo hero: gsap (https://gsap.com/docs/v3/Plugins/ScrollTrigger/), site-terms. GSAP Standard Licence (free use, https://gsap.com/standard-license). Pinned scrubbed timeline pattern from the GSAP ScrollTrigger docs; markup and styling here are original.
+- **scroll-008** Timeline that draws as you scroll: gsap (https://gsap.com/docs/v3/Plugins/ScrollTrigger/), site-terms. GSAP Standard Licence (free use, https://gsap.com/standard-license). Scrubbed ScrollTrigger pattern from the GSAP docs; markup and styling here are original.
+- **text-001** Typing with cursor: magicui (https://magicui.design/docs/components/typing-animation), MIT. Copyright (c) Magic UI
+- **text-002** Word rotate: magicui (https://magicui.design/docs/components/word-rotate), MIT. Copyright (c) Magic UI
+- **text-003** Number ticker: magicui (https://magicui.design/docs/components/number-ticker), MIT. Copyright (c) Magic UI
+- **text-004** Morphing text: magicui (https://magicui.design/docs/components/morphing-text), MIT. Copyright (c) Magic UI
+- **text-005** Scramble reveal: magicui (https://magicui.design/docs/components/hyper-text), MIT. Copyright (c) Magic UI
+- **text-006** Blur-in by word: magicui (https://magicui.design/docs/components/text-animate), MIT. Copyright (c) Magic UI
+- **text-007** Hand-drawn underline: magicui (https://magicui.design/docs/components/highlighter), MIT. Copyright (c) Magic UI
+- **text-008** Letter roll: motion-primitives (https://motion-primitives.com/docs/text-roll), MIT. Copyright (c) 2024 ibelick
+- **btn-001** Shimmer CTA: magicui (https://magicui.design/docs/components/shimmer-button), MIT. Copyright (c) Magic UI
+- **btn-002** Dot-fill arrow slide: magicui (https://magicui.design/docs/components/interactive-hover-button), MIT. Copyright (c) Magic UI
+- **btn-003** Magnetic button: motion-primitives (https://motion-primitives.com/docs/magnetic), MIT. Copyright (c) 2024 ibelick
+- **btn-004** 3D press button: uiverse (https://uiverse.io/PriyanshuGupta28/brave-mole-100), MIT. Copyright (c) 2023 Uiverse.io
+- **btn-005** Click ripple: magicui (https://magicui.design/docs/components/ripple-button), MIT. Copyright (c) Magic UI
+- **btn-006** Book now, spinner, tick: uiverse (https://uiverse.io/sahilxkhadka/moody-dodo-87), MIT. Copyright (c) 2023 Uiverse.io
+- **btn-007** Hold to confirm: uiverse (https://uiverse.io/BurgiSimon/wonderful-seahorse-35), MIT. Copyright (c) 2023 Uiverse.io
+- **btn-008** Menu to close morph: uiverse (https://uiverse.io/Jack17432/shaggy-earwig-15), MIT. Copyright (c) 2023 Uiverse.io
+- **bg-001** Retro perspective grid: magicui (https://magicui.design/docs/components/retro-grid), MIT. Copyright (c) Magic UI
+- **bg-002** Flickering grid: magicui (https://magicui.design/docs/components/flickering-grid), MIT. Copyright (c) Magic UI
+- **bg-003** Animated grid pattern: magicui (https://magicui.design/docs/components/animated-grid-pattern), MIT. Copyright (c) Magic UI
+- **bg-004** Dot pattern with moving mask: magicui (https://magicui.design/docs/components/dot-pattern), MIT. Copyright (c) Magic UI
+- **bg-005** Light rays: magicui (https://magicui.design/docs/components/light-rays), MIT. Copyright (c) Magic UI
+- **bg-006** Drifting gradient blobs: animata (https://animata.design/docs/background/blurry-blob), MIT. Copyright (c) Animata
+- **bg-007** Low-poly terrain: threejs (https://threejs.org/examples/), MIT. Copyright © 2010-2026 three.js authors
+- **bg-008** Floating dust particles: magicui (https://magicui.design/docs/components/particles), MIT. Copyright (c) Magic UI
+- **review-001** Two-row review marquee: magicui (https://magicui.design/docs/components/marquee), MIT. Copyright (c) Magic UI
+- **review-002** Vertical review wall, three columns: magicui (https://magicui.design/docs/components/marquee), MIT. Copyright (c) Magic UI
+- **review-003** Shuffling review card stack: animata (https://animata.design/docs/card/card-stack), MIT. Copyright (c) Animata
+- **review-004** Live review feed that stacks in: magicui (https://magicui.design/docs/components/animated-list), MIT. Copyright (c) Magic UI
+- **review-005** Testimonial carousel with avatar tabs: hyperui (https://github.com/markmead/hyperui/blob/main/public/examples/marketing/testimonials/1.html), MIT. Copyright (c) Mark Mead
+- **review-006** Rating summary with breakdown bars: hyperui (https://github.com/markmead/hyperui/tree/main/public/examples/marketing/reviews), MIT. Copyright (c) Mark Mead
+- **review-007** Big quote spotlight with photo: hyperui (https://github.com/markmead/hyperui/tree/main/public/examples/marketing/testimonials), MIT. Copyright (c) Mark Mead
+- **review-008** Star rating input with review form: origin-ui (https://github.com/origin-space/originui), MIT. Copyright (c) 2025 coss.com and Origin UI

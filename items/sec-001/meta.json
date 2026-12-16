@@ -1,0 +1,24 @@
+{
+ "ref": "sec-001",
+ "name": "Bento feature grid (cafe)",
+ "category": "sec",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/bento-grid",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Layout idea taken from the original, rebuilt as plain HTML/CSS/JS with a custom design and original copy; no photos.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--muted",
+  "--surface",
+  "--card",
+  "--font",
+  "--radius",
+  "--speed"
+ ],
+ "animated": true
+}

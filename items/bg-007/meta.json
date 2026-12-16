@@ -1,0 +1,26 @@
+{
+ "ref": "bg-007",
+ "name": "Low-poly terrain",
+ "category": "bg",
+ "source": "threejs",
+ "source_url": "https://threejs.org/examples/",
+ "licence": "MIT",
+ "copyright": "Copyright © 2010-2026 three.js authors",
+ "framework": "Three.js (vanilla)",
+ "libs": [
+  "three"
+ ],
+ "added": "2026-12-16",
+ "changes": "Original scene written for this library using the vendored Three.js (flat-shaded displaced plane, fog, slow rolling hills) in the style of the three.js terrain examples; DPR capped at 2, pauses when hidden, static under reduced motion; copy for a roofer.",
+ "restyle": [
+  "--surface",
+  "--ink",
+  "--sky",
+  "--low",
+  "--high",
+  "--speed",
+  "--font",
+  "--radius"
+ ],
+ "animated": true
+}

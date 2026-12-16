@@ -1,0 +1,6 @@
+{"ref": "scroll-002", "name": "Text that fills as you scroll", "category": "scroll",
+ "source": "magicui", "source_url": "https://magicui.design/docs/components/text-reveal",
+ "licence": "MIT", "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion", "libs": [], "added": "2026-12-16",
+ "changes": "Converted Text Reveal to plain CSS and a small scroll handler: sticky stage, each word turns from ghost grey to ink as the section scrolls, with a thin progress line. Starts with the first words already lit. Words are split in JS with an aria-label on the paragraph. Copy for a cafe. Reduced motion shows all the text in full ink.",
+ "restyle": ["--accent", "--ink", "--ghost", "--surface", "--font", "--radius", "--size"], "animated": true}

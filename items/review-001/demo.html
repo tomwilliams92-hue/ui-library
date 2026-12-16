@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-row review marquee - cafe</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#b4532a;--ink:#2b211b;--muted:#7a6a5f;--surface:#fffaf3;--page:#f4ebdd;--line:#e6d9c6;--star:#d98a1f;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:16px;--speed:38s;--gap:16px;--card-w:264px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--page);color:var(--ink);min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:24px;overflow:hidden}
+.head{text-align:center;padding:0 24px}
+.head h1{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.head p{margin:8px 0 0;color:var(--muted);font-size:14px;display:flex;justify-content:center;align-items:center;gap:8px}
+.stars{display:inline-block;width:calc(5*var(--s,14px));height:var(--s,14px);background:linear-gradient(90deg,var(--star) calc(var(--r,5)/5*100%),var(--line) 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z'/%3E%3C/svg%3E") 0 0/var(--s,14px) var(--s,14px) repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z'/%3E%3C/svg%3E") 0 0/var(--s,14px) var(--s,14px) repeat-x}
+.rows{display:flex;flex-direction:column;gap:var(--gap);-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.marquee{display:flex;gap:var(--gap);overflow:hidden}
+.group{display:flex;flex-shrink:0;gap:var(--gap);min-width:100%;justify-content:space-around;animation:scroll var(--speed) linear infinite}
+.marquee.rev .group{animation-direction:reverse}
+.marquee:hover .group{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(calc(-100% - var(--gap)))}}
+figure{margin:0;width:var(--card-w);flex-shrink:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;transition:background-color .2s}
+figure:hover{background:#fff}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--accent);background:color-mix(in oklab,var(--accent) 14%,var(--surface))}
+figcaption{font-size:14px;font-weight:600;line-height:1.2}
+figcaption small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+blockquote{margin:0;font-size:14px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.group{animation:none}.marquee{overflow-x:auto}}
+</style>
+</head>
+<body>
+<header class="head">
+<h1>Kind words from the regulars</h1>
+<p><span class="stars" style="--r:4.9;--s:16px" role="img" aria-label="4.9 out of 5"></span> 4.9 from 312 reviews</p>
+</header>
+<div class="rows">
+<div class="marquee"><div class="group">
+<figure><div class="who"><span class="av">G</span><figcaption>Gwen<small>Conwy</small></figcaption></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Best flat white in Conwy, and the bacon roll is enormous. We are in every Saturday.</blockquote></figure>
+<figure><div class="who"><span class="av">R</span><figcaption>Rhys<small>Llandudno</small></figcaption></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Dog-friendly, warm, and they remembered my usual after two visits.</blockquote></figure>
+<figure><div class="who"><span class="av">L</span><figcaption>Lowri<small>Penmaenmawr</small></figcaption></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Gluten-free brownie that tastes like a proper brownie. Lovely with our little ones.</blockquote></figure>
+<figure><div class="who"><span class="av">M</span><figcaption>Mark<small>Colwyn Bay</small></figcaption></div><span class="stars" style="--r:4" role="img" aria-label="4 out of 5"></span><blockquote>Quick lunch between meetings, soup was properly homemade. Back on Thursday.</blockquote></figure>
+<figure><div class="who"><span class="av">J</span><figcaption>Janet<small>Deganwy</small></figcaption></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Booked the back room for Mum's 70th. Cake, tea and no fuss at all.</blockquote></figure>
+</div></div>
+<div class="marquee rev"><div class="group">
+<figure><div class="who"><span class="av">O</span><figcaption>Owen<small>Bangor</small></figcaption></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Quiet enough to work from on a Tuesday, and the wifi is solid.</blockquote></figure>
+<figure><div class="who"><span class="av">S</span><figcaption>Sian<small>Conwy</small></figcaption></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>The cinnamon buns sell out by eleven, so get in early.</blockquote></figure>
+<figure><div class="who"><span class="av">D</span><figcaption>Dave<small>Abergele</small></figcaption></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Friendly, fair prices, and the porridge is a winner on cold mornings.</blockquote></figure>
+<figure><div class="who"><span class="av">P</span><figcaption>Pat<small>Betws-y-Coed</small></figcaption></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Our walking group meets here every month. They never rush us.</blockquote></figure>
+<figure><div class="who"><span class="av">C</span><figcaption>Carys<small>Llanrwst</small></figcaption></div><span class="stars" style="--r:4" role="img" aria-label="4 out of 5"></span><blockquote>Proper local ingredients, you can taste it. The honey on toast is a must.</blockquote></figure>
+</div></div>
+</div>
+<script>
+// Repeat each track so the loop never shows a gap (the first group stays the real one).
+document.querySelectorAll('.marquee').forEach(function(m){
+  var g=m.querySelector('.group');
+  for(var i=0;i<3;i++){var c=g.cloneNode(true);c.setAttribute('aria-hidden','true');m.appendChild(c)}
+});
+</script>
+</body>
+</html>

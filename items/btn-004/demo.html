@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D press button</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+
+:root{--hue:196;--ink:#ffffff;--surface:#eef1f4;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:8px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.pushable{position:relative;padding:0;border:0;background:transparent;cursor:pointer;outline-offset:6px;outline-color:hsl(var(--hue) 55% 32%);
+  transition:filter 250ms;-webkit-tap-highlight-color:transparent}
+.shadow{position:absolute;inset:0;border-radius:var(--radius);background:hsl(var(--hue) 20% 60% / .55);filter:blur(2px);will-change:transform;
+  transform:translateY(2px);transition:transform 600ms cubic-bezier(.3,.7,.4,1)}
+.edge{position:absolute;inset:0;border-radius:var(--radius);
+  background:linear-gradient(to right,hsl(var(--hue) 55% 22%) 0%,hsl(var(--hue) 55% 30%) 8%,hsl(var(--hue) 55% 22%) 92%,hsl(var(--hue) 55% 16%) 100%)}
+.front{display:block;position:relative;min-height:48px;padding:16px 32px;border-radius:var(--radius);background:hsl(var(--hue) 55% 36%);color:var(--ink);
+  font:600 16px/1.2 var(--font);transform:translateY(-4px);transition:transform 600ms cubic-bezier(.3,.7,.4,1)}
+.pushable:hover{filter:brightness(110%)}
+.pushable:hover .front{transform:translateY(-6px);transition:transform 250ms cubic-bezier(.3,.7,.4,1.5)}
+.pushable:active .front{transform:translateY(-2px);transition:transform 34ms}
+.pushable:hover .shadow{transform:translateY(4px);transition:transform 250ms cubic-bezier(.3,.7,.4,1.5)}
+.pushable:active .shadow{transform:translateY(1px);transition:transform 34ms}
+.pushable:focus:not(:focus-visible){outline:none}
+@media (prefers-reduced-motion:reduce){.shadow,.front{transition:none!important}}
+</style></head><body>
+<button class="pushable" type="button"><span class="shadow"></span><span class="edge"></span><span class="front">Book a physio visit</span></button>
+</body></html>

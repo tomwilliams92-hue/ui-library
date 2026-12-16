@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacking service cards</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #1d2a22;
+  --muted: #5d6b62;
+  --surface: #f3f1ea;
+  --accent: #2f6b46;
+  --radius: 24px;
+  --stack-offset: 32px;
+  --card-h: 520px;
+  --card-1: #e4eadb;
+  --card-2: #f0e4d0;
+  --card-3: #d9e6e4;
+  --card-4: #ebdcd6;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; }
+.page { max-width: 1120px; margin: 0 auto; padding: 48px 32px 96px; }
+header.intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 32px; }
+.intro h1 { margin: 0; font-size: 44px; line-height: 1.08; letter-spacing: -0.02em; max-width: 14ch; }
+.intro p { margin: 0; max-width: 34ch; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.deck { display: flex; flex-direction: column; gap: 16px; padding-bottom: calc(4 * var(--stack-offset)); }
+.card { position: sticky; top: 0; padding-top: calc(var(--i) * var(--stack-offset)); }
+.card__inner {
+  height: var(--card-h); border-radius: var(--radius); overflow: hidden;
+  display: grid; grid-template-columns: 1fr 1fr; background: var(--bg);
+  transform-origin: 50% 0; will-change: transform;
+  border: 1px solid rgb(29 42 34 / .08);
+}
+.card__text { padding: 48px; display: flex; flex-direction: column; justify-content: space-between; }
+.card__num { font-size: 14px; font-weight: 600; letter-spacing: .04em; color: var(--accent); }
+.card h2 { margin: 12px 0 16px; font-size: 36px; line-height: 1.1; letter-spacing: -0.02em; }
+.card p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 38ch; }
+.card__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 15px; font-weight: 600; }
+.card__foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; transition: background .2s; }
+.card__foot a:hover { background: var(--accent); }
+.card__foot a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card__media { position: relative; margin: 12px; border-radius: calc(var(--radius) - 12px); overflow: hidden; background: rgb(29 42 34 / .08); }
+.card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.card__media--1 img { object-position: 30% 50%; }
+.card__media--2 img { object-position: 85% 20%; transform: scale(1.5); transform-origin: 85% 20%; }
+.card__media--3 img { object-position: 10% 70%; transform: scale(1.7); transform-origin: 10% 90%; }
+.card__media--4 img { object-position: 50% 10%; transform: scale(1.4); transform-origin: 70% 10%; filter: saturate(.8); }
+@media (max-width: 760px) {
+  .page { padding: 24px 16px 64px; }
+  header.intro { flex-direction: column; align-items: flex-start; }
+  .intro h1 { font-size: 32px; }
+  .card__inner { grid-template-columns: 1fr; grid-template-rows: auto 1fr; height: auto; min-height: 480px; }
+  .card__media { order: -1; min-height: 160px; }
+  .card__text { padding: 24px; gap: 24px; }
+  .card h2 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card { position: static; padding-top: 0; }
+  .card__inner { transform: none !important; }
+  .deck { padding-bottom: 0; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="intro">
+    <h1>Gardens that look after themselves</h1>
+    <p>Four ways we work with homeowners across Conwy Valley, from a single visit to a full redesign.</p>
+  </header>
+  <div class="deck" id="deck">
+    <article class="card" style="--i:0">
+      <div class="card__inner" style="--bg:var(--card-1)">
+        <div class="card__text">
+          <div><span class="card__num">01 / 04</span><h2>Regular garden care</h2><p>Mowing, edging, weeding and hedges kept tidy every fortnight, same crew each time.</p></div>
+          <div class="card__foot"><span>From £28 a visit</span><a href="#">Book a visit</a></div>
+        </div>
+        <div class="card__media card__media--1"><img src="garden.jpg" alt="Potting compost and a trowel on a garden bench"></div>
+      </div>
+    </article>
+    <article class="card" style="--i:1">
+      <div class="card__inner" style="--bg:var(--card-2)">
+        <div class="card__text">
+          <div><span class="card__num">02 / 04</span><h2>Planting and borders</h2><p>We choose plants that suit your soil and your light, then plant them properly.</p></div>
+          <div class="card__foot"><span>Quotes in 48 hours</span><a href="#">Get a quote</a></div>
+        </div>
+        <div class="card__media card__media--2"><img src="garden.jpg" alt="Fresh compost ready for planting"></div>
+      </div>
+    </article>
+    <article class="card" style="--i:2">
+      <div class="card__inner" style="--bg:var(--card-3)">
+        <div class="card__text">
+          <div><span class="card__num">03 / 04</span><h2>Patios and paths</h2><p>Sandstone, porcelain or gravel, laid on a proper sub-base so it stays flat for years.</p></div>
+          <div class="card__foot"><span>10-year workmanship cover</span><a href="#">See our work</a></div>
+        </div>
+        <div class="card__media card__media--3"><img src="garden.jpg" alt="Garden tools resting on a stone surface"></div>
+      </div>
+    </article>
+    <article class="card" style="--i:3">
+      <div class="card__inner" style="--bg:var(--card-4)">
+        <div class="card__text">
+          <div><span class="card__num">04 / 04</span><h2>Seasonal clear-ups</h2><p>Leaves, pruning and green waste taken away, ready for spring. Open Monday to Saturday, 8 to 5.</p></div>
+          <div class="card__foot"><span>Fixed price, no surprises</span><a href="#">Call 01492 555 014</a></div>
+        </div>
+        <div class="card__media card__media--4"><img src="garden.jpg" alt="Pots and clippers after a clear-up"></div>
+      </div>
+    </article>
+  </div>
+</div>
+<script>
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var deck = document.getElementById("deck");
+  var cards = [].slice.call(deck.querySelectorAll(".card"));
+  var inners = cards.map(function (c) { return c.firstElementChild; });
+  var offset = function () { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--stack-offset")) || 32; };
+  var total = cards.length, frame = 0;
+  var endScale = function (i) { return 1 - 0.04 * (total - 1 - i); };
+  function update() {
+    frame = 0;
+    var off = offset();
+    for (var i = 0; i < total - 1; i++) {
+      var next = cards[i + 1].getBoundingClientRect().top;
+      var pinned = (i + 1) * off;
+      var rowH = cards[i].offsetHeight || 1;
+      var dist = Math.max(rowH - pinned, 1);
+      var p = Math.min(1, Math.max(0, 1 - (next - pinned) / dist));
+      var s = 1 + (endScale(i) - 1) * p;
+      inners[i].style.transform = p <= 0.001 ? "" : "scale(" + s.toFixed(4) + ")";
+    }
+  }
+  function req() { if (!frame) frame = requestAnimationFrame(update); }
+  update();
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", req);
+})();
+</script>
+</body>
+</html>

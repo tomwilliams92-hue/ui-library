@@ -1,0 +1,22 @@
+{
+ "ref": "sec-008",
+ "name": "Services card grid with hover (landscaper)",
+ "category": "sec",
+ "source": "hyperui",
+ "source_url": "https://www.hyperui.dev/components/marketing/feature-grids",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Mark Mead",
+ "framework": "HTML + Tailwind",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Layout idea taken from the original, rebuilt as plain HTML/CSS/JS with a custom design and original copy; no photos.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--card",
+  "--font",
+  "--radius"
+ ],
+ "animated": false
+}

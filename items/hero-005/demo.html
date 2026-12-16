@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero with scrolling trust strip</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #f3f6fb;
+  --muted: #a6b4c8;
+  --surface: #0f1b2d;
+  --panel: #172a44;
+  --line: rgba(255,255,255,.12);
+  --accent: #fbbf24;
+  --accent-ink: #1a1405;
+  --radius: 20px;
+  --duration: 36s;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--surface); }
+.hero { min-height: 100dvh; display: flex; flex-direction: column; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 24px 48px; }
+.logo { font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.links { display: flex; gap: 32px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.links a { color: inherit; text-decoration: none; transition: color .2s; }
+.links a:hover { color: var(--ink); }
+.cta-sm { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 700; text-decoration: none; }
+.main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 16px 48px 48px; max-width: 1360px; width: 100%; margin: 0 auto; }
+.kicker { font-size: 15px; font-weight: 600; color: var(--accent); margin: 0 0 16px; }
+h1 { font-size: clamp(40px, 5.2vw, 70px); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; margin: 0 0 24px; text-wrap: balance; }
+p.sub { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 30em; margin: 0 0 32px; text-wrap: pretty; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 12px; font: 700 16px var(--font); text-decoration: none; transition: transform .2s, background .2s; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { transform: translateY(-2px); }
+.btn.ghost { border: 1px solid var(--line); color: var(--ink); }
+.btn.ghost:hover { background: rgba(255,255,255,.06); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.photo { position: relative; height: min(520px, calc(100dvh - 300px)); min-height: 320px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.quote { position: absolute; right: 16px; bottom: 16px; width: 248px; background: rgba(15,27,45,.88); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 14px; line-height: 1.45; }
+.quote b { display: block; color: var(--accent); font-size: 13px; margin-bottom: 4px; }
+.trust { border-top: 1px solid var(--line); padding: 24px 0; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); overflow: hidden; display: flex; }
+.trust ul { display: flex; flex-shrink: 0; gap: 48px; padding: 0 24px 0 0; margin: 0; list-style: none; animation: marquee var(--duration) linear infinite; min-width: 100%; justify-content: space-around; }
+.trust:hover ul { animation-play-state: paused; }
+.trust li { display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: 16px; font-weight: 600; color: var(--muted); }
+.trust li svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+.in { opacity: 0; transform: translateY(16px); animation: in .6s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 90ms + 100ms); }
+@keyframes in { to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { nav { padding: 16px 24px; } .links { display: none; } .main { grid-template-columns: 1fr; padding: 16px 24px 32px; } }
+@media (prefers-reduced-motion: reduce) { .in { animation: none; opacity: 1; transform: none; } .trust ul { animation: none; } .trust { overflow-x: auto; } }
+h1 .p { margin-left: -.07em; }
+h1 .dot { margin-left: -.07em; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <nav class="in" style="--i:0">
+    <div class="logo">Bryn Electrical</div>
+    <div class="links"><a href="#">Rewires</a><a href="#">EV chargers</a><a href="#">Safety checks</a><a href="#">Reviews</a></div>
+    <a class="cta-sm" href="#">Free quote</a>
+  </nav>
+  <div class="main">
+    <div>
+      <p class="kicker in" style="--i:1">Domestic electricians in Gwynedd</p>
+      <h1 class="in" style="--i:2">Safe<span class="p">,</span> tidy electrical work<span class="p">,</span> done when we say<span class="dot">.</span></h1>
+      <p class="sub in" style="--i:3">New fuse boards, rewires, EV chargers and landlord safety reports. A fixed quote in writing before any work starts.</p>
+      <div class="actions in" style="--i:4"><a class="btn primary" href="#">Get a free quote</a><a class="btn ghost" href="#">See recent jobs</a></div>
+    </div>
+    <div class="photo in" style="--i:3">
+      <img src="electrician.jpg" alt="An electrician working on a consumer unit" width="1400" height="764">
+      <div class="quote"><b>Recent review, 5 stars</b>"Turned up on time, left the house cleaner than he found it."</div>
+    </div>
+  </div>
+  <div class="trust in" style="--i:6" aria-label="Why customers choose us">
+    <ul id="a"></ul>
+  </div>
+</section>
+<script>
+const items = ["Fully insured to £2m","Part P registered","Fixed quotes in writing","5-year workmanship guarantee","Same-week visits","EICR reports in 24 hours","No call-out charge"];
+const check = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const html = items.map(t => `<li>${check}${t}</li>`).join("");
+const a = document.getElementById("a");
+a.innerHTML = html;
+for (let i = 0; i < 2; i++) { const c = a.cloneNode(true); c.removeAttribute("id"); c.setAttribute("aria-hidden", "true"); a.parentNode.appendChild(c); }
+</script>
+</body>
+</html>

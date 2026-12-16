@@ -1,0 +1,23 @@
+{
+ "ref": "text-008",
+ "name": "Letter roll",
+ "category": "text",
+ "source": "motion-primitives",
+ "source_url": "https://motion-primitives.com/docs/text-roll",
+ "licence": "MIT",
+ "copyright": "Copyright (c) 2024 ibelick",
+ "framework": "React + Tailwind + Motion",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Plain CSS rotateX flip per letter with stagger (two stacked copies, as the original); plays on load, every few seconds, and on hover, focus or click; dental clinic copy.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--font",
+  "--size",
+  "--dur",
+  "--gap"
+ ],
+ "animated": true
+}

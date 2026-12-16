@@ -1,0 +1,24 @@
+{
+ "ref": "bg-003",
+ "name": "Animated grid pattern",
+ "category": "bg",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/animated-grid-pattern",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Converted to SVG pattern plus CSS keyframes (Motion replaced); squares re-place themselves after each fade; sand and slate colours; copy for a plumber.",
+ "restyle": [
+  "--surface",
+  "--ink",
+  "--line",
+  "--fill",
+  "--cell",
+  "--dur",
+  "--font",
+  "--radius"
+ ],
+ "animated": true
+}

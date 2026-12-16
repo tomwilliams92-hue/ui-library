@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shuffling review stack - roofer</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#e0a020;--ink:#1a2a38;--muted:#617080;--surface:#ffffff;--page:#e8edf1;--line:#d3dce3;--star:#e0a020;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:16px;--card-w:440px;--card-h:200px;--speed:260ms}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--page);color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:24px}
+.wrap{width:100%;max-width:var(--card-w);display:flex;flex-direction:column;align-items:center;gap:24px}
+.stack{position:relative;width:100%;height:var(--card-h);margin-top:24px}
+.card{position:absolute;inset:0 0 auto 0;height:var(--card-h);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:12px;transform-origin:50% 0;transition:transform var(--speed) cubic-bezier(.2,.8,.2,1),opacity var(--speed) ease-out;will-change:transform;cursor:pointer}
+.card[data-p="0"]{transform:none;z-index:20}
+.card[data-p="1"]{transform:translateY(-12px) scale(.94) rotate(-1deg);z-index:10}
+.card[data-p="2"]{transform:translateY(-22px) scale(.88) rotate(1deg);z-index:5}
+.card[data-p="3"]{transform:translateY(-22px) scale(.88);z-index:0;opacity:0;pointer-events:none}
+.stack:not(.ready) .card[data-p="1"],.stack:not(.ready) .card[data-p="2"]{transform:none}
+.card.leaving{transform:translateY(130%) rotate(3deg) scale(.92);opacity:0;z-index:30;pointer-events:none}
+.card.snap{transition:none}
+.card:not([data-p="0"]) *{visibility:hidden}
+.card[data-p="0"] *,.card.leaving *{visibility:visible}
+.stars{display:inline-block;flex-shrink:0;width:calc(5*16px);height:16px;background:linear-gradient(90deg,var(--star) calc(var(--r,5)/5*100%),var(--line) 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z'/%3E%3C/svg%3E") 0 0/16px 16px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z'/%3E%3C/svg%3E") 0 0/16px 16px repeat-x}
+blockquote{margin:0;font-size:16px;line-height:1.55;flex:1}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.who b{color:var(--ink)}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--ink);color:var(--accent)}
+.bar{display:flex;align-items:center;gap:16px}
+.next{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 24px;cursor:pointer;transition:background-color 150ms,transform 150ms}
+.next:hover{background:var(--accent);border-color:var(--accent)}
+.next:active{transform:scale(.97)}
+.next:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:48px}
+@media (max-width:520px){.card{padding:16px}blockquote{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="stack" id="stack" aria-live="polite">
+<article class="card" data-i="0"><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Storm took six slates off on a Friday night. They were up there by nine on Saturday morning and left the garden spotless.</blockquote><div class="who"><span class="av">C</span><b>Colin</b><span>Bangor</span></div></article>
+<article class="card" data-i="1"><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Full re-roof on our terrace. Quoted in writing, finished a day early, and the lads were tidy and polite throughout.</blockquote><div class="who"><span class="av">S</span><b>Sandra</b><span>Caernarfon</span></div></article>
+<article class="card" data-i="2"><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Fixed a leak three other firms could not find. Showed me photos before and after, which I appreciated.</blockquote><div class="who"><span class="av">H</span><b>Huw</b><span>Llanberis</span></div></article>
+<article class="card" data-i="3"><span class="stars" style="--r:4" role="img" aria-label="4 out of 5"></span><blockquote>New fascias and gutters, fair price and no surprises. Only wish I had called them sooner.</blockquote><div class="who"><span class="av">M</span><b>Meinir</b><span>Porthmadog</span></div></article>
+<article class="card" data-i="4"><span class="stars" style="--r:5" role="img" aria-label="5 out of 5"></span><blockquote>Honest advice: repair, not replace. Saved us a few thousand pounds and I trust them for the next job.</blockquote><div class="who"><span class="av">T</span><b>Terry</b><span>Conwy</span></div></article>
+</div>
+<div class="bar"><button class="next" id="next" type="button">Next review</button><span class="count" id="count">1 / 5</span></div>
+</div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card')),n=cards.length,head=0,busy=false,timer;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var count=document.getElementById('count');
+  function pos(){cards.forEach(function(c,i){var p=(i-head+n)%n;c.dataset.p=Math.min(p,3)});count.textContent=(head+1)+' / '+n}
+  function advance(){
+    if(busy)return;busy=true;
+    var old=cards[head];
+    if(!reduce)old.classList.add('leaving');
+    head=(head+1)%n;pos();
+    setTimeout(function(){
+      old.classList.add('snap');old.classList.remove('leaving');
+      void old.offsetWidth;old.classList.remove('snap');busy=false;
+    },reduce?0:300);
+  }
+  function play(first){clearInterval(timer);if(reduce)return;timer=setTimeout(function(){advance();play()},first?1700:4500)}
+  document.getElementById('stack').addEventListener('click',function(){advance();play()});
+  document.getElementById('next').addEventListener('click',function(){advance();play()});
+  pos();play(true);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){document.getElementById('stack').classList.add('ready')})});
+})();
+</script>
+</body>
+</html>

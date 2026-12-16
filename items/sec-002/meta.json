@@ -1,0 +1,22 @@
+{
+ "ref": "sec-002",
+ "name": "Pricing with monthly/yearly toggle (car valet)",
+ "category": "sec",
+ "source": "hyperui",
+ "source_url": "https://www.hyperui.dev/components/marketing/pricing",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Mark Mead",
+ "framework": "HTML + Tailwind",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Layout idea taken from the original, rebuilt as plain HTML/CSS/JS with a custom design and original copy; no photos.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--tint",
+  "--font",
+  "--radius"
+ ],
+ "animated": false
+}

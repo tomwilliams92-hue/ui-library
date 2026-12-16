@@ -1,0 +1,22 @@
+{
+ "ref": "text-006",
+ "name": "Blur-in by word",
+ "category": "text",
+ "source": "magicui",
+ "source_url": "https://magicui.design/docs/components/text-animate",
+ "licence": "MIT",
+ "copyright": "Copyright (c) Magic UI",
+ "framework": "React + Tailwind + Motion",
+ "libs": [],
+ "added": "2026-12-16",
+ "changes": "Rebuilt the blur-in-by-word variant in plain CSS keyframes with JS replay loop; physio copy.",
+ "restyle": [
+  "--accent",
+  "--ink",
+  "--surface",
+  "--font",
+  "--size",
+  "--stagger"
+ ],
+ "animated": true
+}

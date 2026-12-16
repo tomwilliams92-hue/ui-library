@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Retro grid background</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:relative;min-height:100dvh;overflow:hidden;display:grid;place-items:center;padding:32px;box-sizing:border-box;isolation:isolate}
+.copy{position:relative;z-index:2;text-align:center;max-width:640px}
+.copy .kicker{margin:0 0 12px;font-size:clamp(12px,1.6vw,14px);font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.copy h1{margin:0;font-size:clamp(28px,5.2vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.copy p.sub{margin:16px auto 0;font-size:clamp(14px,1.8vw,18px);line-height:1.5;color:var(--muted);max-width:44ch}
+.copy a.cta{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:0 24px;border-radius:var(--radius);background:var(--ink);color:var(--surface);font-weight:600;font-size:15px;text-decoration:none;transition:opacity .2s}
+.copy a.cta:hover{opacity:.88}
+.copy a.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+:root{--surface:#0e1e26;--ink:#eef5f4;--muted:#a9c2c4;--line:rgba(110,205,200,.9);--cell:60px;--angle:65deg;--speed:20s;--radius:12px;--font:"Plus Jakarta Sans",system-ui,sans-serif}
+.grid{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.7;perspective:200px;-webkit-mask-image:linear-gradient(to bottom,transparent calc(50% - 60px),#000 calc(50% + 30px));mask-image:linear-gradient(to bottom,transparent calc(50% - 60px),#000 calc(50% + 30px))}
+.tilt{position:absolute;inset:0;transform:rotateX(var(--angle))}
+.scroll{position:absolute;inset:0;margin-left:-200%;height:300dvh;width:600vw;transform-origin:100% 0;
+ background-image:linear-gradient(to right,var(--line) 1px,transparent 0),linear-gradient(to bottom,var(--line) 1px,transparent 0);
+ background-size:var(--cell) var(--cell);background-repeat:repeat;transform:translateY(-50%);animation:roll var(--speed) linear infinite}
+@keyframes roll{to{transform:translateY(0)}}
+.fade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,var(--surface),transparent 85%),radial-gradient(ellipse 80% 45% at 50% 0%,rgba(110,205,200,.16),transparent 80%)}
+@media (prefers-reduced-motion:reduce){.scroll{animation:none}}
+</style></head>
+<body><main class="stage">
+<div class="grid" aria-hidden="true"><div class="tilt"><div class="scroll"></div></div></div>
+<div class="fade" aria-hidden="true"></div>
+<div class="copy"><p class="kicker">Llanberis bike hire</p><h1>Open daily, 8 to 6</h1><p class="sub">Mountain and road bikes from £12 a day. Helmets and locks included.</p></div>
+</main></body></html>
