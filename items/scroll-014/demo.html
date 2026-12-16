@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full-screen snap sections with side dots</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #101820;
+  --surface: #f4f1ea;
+  --accent: #f2b705;
+  --radius: 24px;
+  --speed: .6s;
+}
+* { box-sizing: border-box; }
+html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: #fff; background: var(--ink); -webkit-font-smoothing: antialiased; }
+.panel { position: relative; min-height: 100dvh; scroll-snap-align: start; display: flex; align-items: flex-end; padding: 96px 96px 96px 48px; overflow: hidden; isolation: isolate; }
+.panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(1.08); transition: transform 1.6s ease; }
+.panel.on > img { transform: none; }
+.panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(16 24 32 / .9), rgb(16 24 32 / .5) 60%, rgb(16 24 32 / .55)); }
+.copy { max-width: 640px; }
+.copy > * { opacity: 0; transform: translateY(24px); transition: opacity var(--speed) ease, transform var(--speed) ease; }
+.panel.on .copy > * { opacity: 1; transform: none; }
+.panel.on .copy > :nth-child(2) { transition-delay: .08s; }
+.panel.on .copy > :nth-child(3) { transition-delay: .16s; }
+.panel.on .copy > :nth-child(4) { transition-delay: .24s; }
+.kicker { margin: 0 0 16px; font-size: 14px; font-weight: 700; color: var(--accent); }
+h1, h2 { margin: 0 0 16px; font-size: clamp(36px, 5.4vw, 72px); line-height: 1.03; letter-spacing: -0.03em; text-wrap: balance; }
+.copy p.lead { margin: 0 0 24px; font-size: 19px; line-height: 1.5; color: rgb(255 255 255 / .85); max-width: 46ch; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: var(--ink); font-weight: 700; text-decoration: none; transition: background .2s, transform .2s; }
+.btn:hover { background: #fff; }
+.btn.ghost { background: rgb(255 255 255 / .14); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .4); }
+.btn.ghost:hover { background: rgb(255 255 255 / .28); }
+.btn:focus-visible, .nav a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.dark-panel { background: var(--ink); align-items: center; }
+.dark-panel::before { display: none; }
+.dark-panel .copy { max-width: 1000px; }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 32px 0 0; padding: 32px 0 0; border-top: 1px solid rgb(255 255 255 / .2); list-style: none; }
+.facts b { display: block; font-size: clamp(32px, 4vw, 56px); letter-spacing: -0.03em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.facts span { font-size: 16px; color: rgb(255 255 255 / .75); }
+.nav { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; gap: 4px; }
+.nav a { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 44px; padding: 0 4px; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; }
+.nav a span { opacity: 0; transform: translateX(8px); transition: opacity .2s, transform .2s; pointer-events: none; }
+.nav a:hover span, .nav a:focus-visible span { opacity: 1; transform: none; }
+.nav a i { width: 12px; height: 12px; border-radius: 50%; background: rgb(255 255 255 / .4); transition: background .2s, transform .2s; }
+.nav a.on i { background: var(--accent); transform: scale(1.4); }
+@media (max-width: 700px) {
+  .panel { padding: 96px 24px 48px; }
+  .copy p.lead { font-size: 17px; }
+  .facts { grid-template-columns: 1fr; gap: 16px; }
+  .facts b { display: inline; margin-right: 12px; font-size: 32px; }
+  .nav { right: 0; }
+  .nav a span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .copy > *, .panel > img { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Sections">
+  <a href="#home" class="on"><span>Home</span><i></i></a>
+  <a href="#work"><span>Our work</span><i></i></a>
+  <a href="#book"><span>Book a visit</span><i></i></a>
+</nav>
+<section class="panel on" id="home">
+  <img src="house.jpg" alt="A modern house lit up at dusk with a large garden tree">
+  <div class="copy">
+    <p class="kicker">Electricians in Conwy and the Vale</p>
+    <h1>Lights on, first time</h1>
+    <p class="lead">Rewires, fuse boards, EV chargers and smart lighting from a local, fully insured team.</p>
+    <div class="row"><a class="btn" href="#book">Get a free quote</a><a class="btn ghost" href="#work">See our work</a></div>
+  </div>
+</section>
+<section class="panel" id="work">
+  <img src="electrician.jpg" alt="An electrician in a hard hat working on a fuse box">
+  <div class="copy">
+    <p class="kicker">Safe, tidy, certified</p>
+    <h2>Every job signed off and certificated</h2>
+    <p class="lead">NICEIC registered. We test everything, leave the place clean and give you the paperwork the same day.</p>
+    <div class="row"><a class="btn" href="#book">Book a survey</a></div>
+  </div>
+</section>
+<section class="panel dark-panel" id="book">
+  <div class="copy">
+    <p class="kicker">Open Monday to Saturday, 7.30 till 5.30</p>
+    <h2>Fixed prices before we start</h2>
+    <p class="lead">Tell us what you need and we will visit, measure up and send a written quote within 24 hours.</p>
+    <div class="row"><a class="btn" href="#">Call 01492 555 014</a><a class="btn ghost" href="#">Request a call back</a></div>
+    <ul class="facts"><li><b>18 yrs</b><span>trading locally</span></li><li><b>2,400+</b><span>homes done</span></li><li><b>24 hrs</b><span>for a written quote</span></li></ul>
+  </div>
+</section>
+<script>
+(function () {
+  var panels = [].slice.call(document.querySelectorAll(".panel"));
+  var links = [].slice.call(document.querySelectorAll(".nav a"));
+  if (!("IntersectionObserver" in window)) { panels.forEach(function (p) { p.classList.add("on"); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var id = e.target.id;
+      e.target.classList.add("on");
+      links.forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + id); });
+    });
+  }, { threshold: 0.55 });
+  panels.forEach(function (p) { if (p.id !== "home") p.classList.remove("on"); io.observe(p); });
+})();
+</script>
+</body>
+</html>

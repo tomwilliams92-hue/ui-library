@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review list with owner replies - physio clinic</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#2f5d8a;--ink:#1d2733;--muted:#66717f;--surface:#fff;--page:#f3f5f8;--line:#dde3ea;--star:#e0a21b;--star-off:#d3dae2;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:16px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--page);color:var(--ink);min-height:100dvh;padding:32px 24px;display:flex;justify-content:center;align-items:flex-start}
+.stars{display:block;width:calc(5*var(--s,16px));height:var(--s,16px);background:linear-gradient(90deg,var(--star) calc(var(--r,5)/5*100%),var(--star-off) 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z'/%3E%3C/svg%3E") 0 0/var(--s,16px) var(--s,16px) repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z'/%3E%3C/svg%3E") 0 0/var(--s,16px) var(--s,16px) repeat-x}
+.wrap{width:100%;max-width:640px}
+h1{margin:0 0 16px;font-size:20px;letter-spacing:-.02em}
+.chips{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:13px;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.chips button:hover{border-color:var(--accent)}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;animation:in .25s ease-out}
+li[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.row b{font-size:14px}
+.row time{font-size:12px;color:var(--muted)}
+li h2{margin:12px 0 4px;font-size:15px;line-height:1.3}
+li p{margin:0;font-size:14px;line-height:1.5;color:#3a4654}
+.reply{margin-top:12px;border:1px solid color-mix(in oklab,var(--accent) 20%,#fff);background:color-mix(in oklab,var(--accent) 7%,#fff);border-radius:12px;padding:12px}
+.reply b{font-size:12px;color:var(--accent);display:block;margin-bottom:4px}
+.reply p{font-size:13px}
+.ver{font-size:12px;color:var(--accent);font-weight:600}
+@media (prefers-reduced-motion:reduce){li{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Patient reviews</h1>
+<div class="chips" role="group" aria-label="Filter reviews">
+<button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="5">5 stars</button><button aria-pressed="false" data-f="4">4 stars</button><button aria-pressed="false" data-f="reply">With a reply</button>
+</div>
+<ul id="list">
+<li data-s="5" data-reply="1"><div class="row"><b>Carys Hughes</b><time datetime="2026-11-28">28 Nov 2026</time></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5 stars"></span><h2>Walking the hills again</h2><p>Six sessions for my knee and I walked Tryfan again in October. Exercises were simple and I could do them at home.</p><div class="reply"><b>Reply from the clinic</b><p>Lovely to hear, Carys. Keep up the calf raises through the winter.</p></div></li>
+<li data-s="5"><div class="row"><b>Ian Foster</b><time datetime="2026-11-12">12 Nov 2026</time></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5 stars"></span><h2>Sorted my back in three visits</h2><p>Explained what was wrong in plain English and gave me a plan I could stick to.</p></li>
+<li data-s="4" data-reply="1"><div class="row"><b>Megan Price</b><time datetime="2026-10-30">30 Oct 2026</time></div><span class="stars" style="--r:4" role="img" aria-label="4 out of 5 stars"></span><h2>Good care, car park is tight</h2><p>Treatment was excellent. Parking on a Monday morning is the only downside.</p><div class="reply"><b>Reply from the clinic</b><p>Thanks Megan. There is free parking behind the library, two minutes away.</p></div></li>
+<li data-s="5"><div class="row"><b>Tony Bevan</b><time datetime="2026-10-04">4 Oct 2026</time></div><span class="stars" style="--r:5" role="img" aria-label="5 out of 5 stars"></span><h2>Evening slots saved me</h2><p>I work shifts and they fitted me in after six. Shoulder is nearly back to normal.</p></li>
+</ul>
+</div>
+<script>
+var b=document.querySelectorAll('.chips button'),items=document.querySelectorAll('#list li');
+b.forEach(function(x){x.addEventListener('click',function(){
+b.forEach(function(y){y.setAttribute('aria-pressed',y===x)});
+var f=x.dataset.f;
+items.forEach(function(li){li.hidden=!(f==='all'||(f==='reply'?li.dataset.reply:li.dataset.s===f))})})});
+</script>
+</body>
+</html>

@@ -11,6 +11,9 @@ Source, licence and original copyright for every item:
 - **hero-006** Product-shot hero with tilting job-booking dashboard: magicui (https://magicui.design/docs/components/safari), MIT. Copyright (c) Magic UI
 - **hero-007** Minimal type-led hero with count-up stats: magicui (https://magicui.design/docs/components/number-ticker), MIT. Copyright (c) Magic UI
 - **hero-008** Photo hero with stat stack and slot picker: magicui (https://magicui.design/docs/components/number-ticker), MIT. Copyright (c) Magic UI
+- **hero-009** Bento grid hero with route map and live tiles: shadcn (https://ui.shadcn.com/docs/components/card), MIT. Copyright (c) 2023 shadcn
+- **hero-010** Hero with auto-sweeping before and after slider: shadcn (https://ui.shadcn.com/docs/components/slider), MIT. Copyright (c) 2023 shadcn
+- **hero-011** Headline hero with auto-cycling expanding service panels: shadcn (https://ui.shadcn.com/docs/components/tabs), MIT. Copyright (c) 2023 shadcn
 - **sec-001** Bento feature grid (cafe): magicui (https://magicui.design/docs/components/bento-grid), MIT. Copyright (c) Magic UI
 - **sec-002** Pricing with monthly/yearly toggle (car valet): hyperui (https://www.hyperui.dev/components/marketing/pricing), MIT. Copyright (c) Mark Mead
 - **sec-003** FAQ accordion (dental clinic): hyperui (https://www.hyperui.dev/components/marketing/faqs), MIT. Copyright (c) Mark Mead
@@ -19,6 +22,9 @@ Source, licence and original copyright for every item:
 - **sec-006** Contact, hours and drawn map (bike hire): hyperui (https://www.hyperui.dev/components/marketing/contact-forms), MIT. Copyright (c) Mark Mead
 - **sec-007** Footer with newsletter signup (physio): hyperui (https://www.hyperui.dev/components/marketing/footers), MIT. Copyright (c) Mark Mead
 - **sec-008** Services card grid with hover (landscaper): hyperui (https://www.hyperui.dev/components/marketing/feature-grids), MIT. Copyright (c) Mark Mead
+- **sec-009** CTA band with two buttons (car dealer): hyperui (https://www.hyperui.dev/components/marketing/ctas), MIT. Copyright (c) Mark Mead
+- **sec-010** Logo wall with scrolling rows (electrician): hyperui (https://www.hyperui.dev/components/marketing/logo-clouds), MIT. Copyright (c) Mark Mead
+- **sec-011** Team grid with hover bios (physio clinic): hyperui (https://www.hyperui.dev/components/marketing/team-sections), MIT. Copyright (c) Mark Mead
 - **scroll-001** Stacking service cards: animata (https://animata.design/docs/scroll/stacked-sections), MIT. Copyright (c) Animata
 - **scroll-002** Text that fills as you scroll: magicui (https://magicui.design/docs/components/text-reveal), MIT. Copyright (c) Magic UI
 - **scroll-003** Pinned horizontal gallery: gsap (https://gsap.com/docs/v3/Plugins/ScrollTrigger/), site-terms. GSAP Standard Licence (free use, https://gsap.com/standard-license). The horizontal-scroll pattern is from the GSAP ScrollTrigger docs; markup and styling here are original.
@@ -27,6 +33,9 @@ Source, licence and original copyright for every item:
 - **scroll-006** Scroll progress bar with section nav: magicui (https://magicui.design/docs/components/scroll-progress), MIT. Copyright (c) Magic UI
 - **scroll-007** Zoom into photo hero: gsap (https://gsap.com/docs/v3/Plugins/ScrollTrigger/), site-terms. GSAP Standard Licence (free use, https://gsap.com/standard-license). Pinned scrubbed timeline pattern from the GSAP ScrollTrigger docs; markup and styling here are original.
 - **scroll-008** Timeline that draws as you scroll: gsap (https://gsap.com/docs/v3/Plugins/ScrollTrigger/), site-terms. GSAP Standard Licence (free use, https://gsap.com/standard-license). Scrubbed ScrollTrigger pattern from the GSAP docs; markup and styling here are original.
+- **scroll-012** Sticky photo with scrolling steps: mdn (https://developer.mozilla.org/en-US/docs/Web/CSS/position#sticky_positioning), CC0-1.0. MDN code examples are CC0 (public domain). Pattern from MDN's documentation; markup and styling here are original.
+- **scroll-013** Parallax photo columns: mdn (https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline/view), CC0-1.0. MDN code examples are CC0 (public domain). Pattern from MDN's documentation; markup and styling here are original.
+- **scroll-014** Full-screen snap sections with side dots: mdn (https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-type), CC0-1.0. MDN code examples are CC0 (public domain). Pattern from MDN's documentation; markup and styling here are original.
 - **text-001** Typing with cursor: magicui (https://magicui.design/docs/components/typing-animation), MIT. Copyright (c) Magic UI
 - **text-002** Word rotate: magicui (https://magicui.design/docs/components/word-rotate), MIT. Copyright (c) Magic UI
 - **text-003** Number ticker: magicui (https://magicui.design/docs/components/number-ticker), MIT. Copyright (c) Magic UI
@@ -35,6 +44,9 @@ Source, licence and original copyright for every item:
 - **text-006** Blur-in by word: magicui (https://magicui.design/docs/components/text-animate), MIT. Copyright (c) Magic UI
 - **text-007** Hand-drawn underline: magicui (https://magicui.design/docs/components/highlighter), MIT. Copyright (c) Magic UI
 - **text-008** Letter roll: motion-primitives (https://motion-primitives.com/docs/text-roll), MIT. Copyright (c) 2024 ibelick
+- **text-009** Spinning circle text: magicui (https://magicui.design/docs/components/spinning-text), MIT. Copyright (c) Magic UI
+- **text-010** Scroll-style word reveal: magicui (https://magicui.design/docs/components/text-reveal), MIT. Copyright (c) Magic UI
+- **text-011** 3D letter flip: magicui (https://magicui.design/docs/components/text-3d-flip), MIT. Copyright (c) Magic UI
 - **btn-001** Shimmer CTA: magicui (https://magicui.design/docs/components/shimmer-button), MIT. Copyright (c) Magic UI
 - **btn-002** Dot-fill arrow slide: magicui (https://magicui.design/docs/components/interactive-hover-button), MIT. Copyright (c) Magic UI
 - **btn-003** Magnetic button: motion-primitives (https://motion-primitives.com/docs/magnetic), MIT. Copyright (c) 2024 ibelick
@@ -43,6 +55,9 @@ Source, licence and original copyright for every item:
 - **btn-006** Book now, spinner, tick: uiverse (https://uiverse.io/sahilxkhadka/moody-dodo-87), MIT. Copyright (c) 2023 Uiverse.io
 - **btn-007** Hold to confirm: uiverse (https://uiverse.io/BurgiSimon/wonderful-seahorse-35), MIT. Copyright (c) 2023 Uiverse.io
 - **btn-008** Menu to close morph: uiverse (https://uiverse.io/Jack17432/shaggy-earwig-15), MIT. Copyright (c) 2023 Uiverse.io
+- **btn-009** Like heart toggle: uiverse (https://uiverse.io/LilaRest/loud-walrus-26), MIT. Copyright (c) 2023 Uiverse.io
+- **btn-010** Copy to clipboard with tooltip: uiverse (https://uiverse.io/Galahhad/kind-cheetah-52), MIT. Copyright (c) 2023 Uiverse.io
+- **btn-011** Waiting list text-swap toggle: animata (https://animata.design/docs/button/animated-follow-button), MIT. Copyright (c) Animata
 - **bg-001** Retro perspective grid: magicui (https://magicui.design/docs/components/retro-grid), MIT. Copyright (c) Magic UI
 - **bg-002** Flickering grid: magicui (https://magicui.design/docs/components/flickering-grid), MIT. Copyright (c) Magic UI
 - **bg-003** Animated grid pattern: magicui (https://magicui.design/docs/components/animated-grid-pattern), MIT. Copyright (c) Magic UI
@@ -51,6 +66,9 @@ Source, licence and original copyright for every item:
 - **bg-006** Drifting gradient blobs: animata (https://animata.design/docs/background/blurry-blob), MIT. Copyright (c) Animata
 - **bg-007** Low-poly terrain: threejs (https://threejs.org/examples/), MIT. Copyright © 2010-2026 three.js authors
 - **bg-008** Floating dust particles: magicui (https://magicui.design/docs/components/particles), MIT. Copyright (c) Magic UI
+- **bg-009** Ripple rings: magicui (https://magicui.design/docs/components/ripple), MIT. Copyright (c) Magic UI
+- **bg-010** Meteor streaks: magicui (https://magicui.design/docs/components/meteors), MIT. Copyright (c) Magic UI
+- **bg-011** Hexagon pattern with lit cells: magicui (https://magicui.design/docs/components/hexagon-pattern), MIT. Copyright (c) Magic UI
 - **review-001** Two-row review marquee: magicui (https://magicui.design/docs/components/marquee), MIT. Copyright (c) Magic UI
 - **review-002** Vertical review wall, three columns: magicui (https://magicui.design/docs/components/marquee), MIT. Copyright (c) Magic UI
 - **review-003** Shuffling review card stack: animata (https://animata.design/docs/card/card-stack), MIT. Copyright (c) Animata
@@ -59,3 +77,6 @@ Source, licence and original copyright for every item:
 - **review-006** Rating summary with breakdown bars: hyperui (https://github.com/markmead/hyperui/tree/main/public/examples/marketing/reviews), MIT. Copyright (c) Mark Mead
 - **review-007** Big quote spotlight with photo: hyperui (https://github.com/markmead/hyperui/tree/main/public/examples/marketing/testimonials), MIT. Copyright (c) Mark Mead
 - **review-008** Star rating input with review form: origin-ui (https://github.com/origin-space/originui), MIT. Copyright (c) 2025 coss.com and Origin UI
+- **review-009** Bento review grid with featured quote: hyperui (https://github.com/markmead/hyperui/blob/main/public/examples/marketing/testimonials/2.html), MIT. Copyright (c) Mark Mead
+- **review-010** Review list with filter chips and owner replies: hyperui (https://github.com/markmead/hyperui/blob/main/public/examples/marketing/testimonials/3.html), MIT. Copyright (c) Mark Mead
+- **review-011** Snap-scroll review carousel with arrows and progress: hyperui (https://github.com/markmead/hyperui/blob/main/public/examples/marketing/testimonials/2.html), MIT. Copyright (c) Mark Mead

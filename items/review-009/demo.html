@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bento review grid - dental practice</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#0f6b6b;--ink:#17302f;--muted:#5d7473;--surface:#ffffff;--page:#eef4f3;--line:#d5e3e1;--star:#e0a21b;--star-off:#cfdcda;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:16px;--gap:12px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--page);color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:24px}
+.stars{display:block;width:calc(5*var(--s,16px));height:var(--s,16px);background:linear-gradient(90deg,var(--star) calc(var(--r,5)/5*100%),var(--star-off) 0);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z'/%3E%3C/svg%3E") 0 0/var(--s,16px) var(--s,16px) repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1.5l2.6 5.27 5.82.85-4.21 4.1.99 5.8L10 14.9l-5.2 2.62.99-5.8-4.21-4.1 5.82-.85z'/%3E%3C/svg%3E") 0 0/var(--s,16px) var(--s,16px) repeat-x}
+.wrap{width:100%;max-width:880px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+h1{margin:0;font-size:24px;letter-spacing:-.02em;line-height:1.2}
+.top p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(0,auto);gap:var(--gap)}
+.card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(8px);animation:in .4s ease-out forwards;animation-delay:calc(var(--i)*70ms);transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--accent)}
+@keyframes in{to{opacity:1;transform:none}}
+.card blockquote{margin:0;font-size:14px;line-height:1.5;flex:1}
+.feat{grid-column:span 2;grid-row:span 2;background:var(--accent);color:#fff;border-color:var(--accent);padding:24px;justify-content:space-between}
+.feat blockquote{font-size:20px;line-height:1.4;letter-spacing:-.01em;font-weight:600;flex:0}
+.feat{--star:#ffd36b;--star-off:rgba(255,255,255,.3)}
+.who{display:flex;align-items:center;gap:12px}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:color-mix(in oklab,var(--accent) 14%,#fff);color:var(--accent);flex:none}
+.feat .av{background:rgba(255,255,255,.18);color:#fff}
+.who b{display:block;font-size:14px;line-height:1.2}
+.who small{font-size:12px;color:var(--muted)}
+.feat .who small{color:rgba(255,255,255,.75)}
+.stat{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.stat strong{font-size:40px;letter-spacing:-.03em;line-height:1}
+.stat span{font-size:13px;color:var(--muted)}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.feat{grid-column:auto;grid-row:auto}.feat blockquote{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><div><h1>What our patients say</h1><p>Real reviews from the last twelve months</p></div></div>
+<div class="grid">
+<figure class="card feat" style="--i:0"><div><span class="stars" style="--r:5;--s:18px;margin-bottom:16px" role="img" aria-label="5 out of 5 stars"></span><blockquote>I put off the dentist for years. Hannah talked me through every step, and I left without a single worry.</blockquote></div><figcaption class="who"><span class="av">HP</span><span><b>Helen Parry</b><small>Nervous patient, Colwyn Bay</small></span></figcaption></figure>
+<figure class="card stat" style="--i:1"><strong>4.9</strong><span class="stars" style="--r:4.9;--s:16px" role="img" aria-label="4.9 out of 5 stars"></span><span>from 286 reviews</span></figure>
+<figure class="card" style="--i:2"><span class="stars" style="--r:5" role="img" aria-label="5 out of 5 stars"></span><blockquote>Seen the same day for a cracked tooth. Fixed by lunchtime.</blockquote><figcaption class="who"><span class="av">AJ</span><span><b>Alun Jones</b><small>Llandudno</small></span></figcaption></figure>
+<figure class="card" style="--i:3"><span class="stars" style="--r:5" role="img" aria-label="5 out of 5 stars"></span><blockquote>The kids actually ask to go. The hygienist is brilliant with them.</blockquote><figcaption class="who"><span class="av">KE</span><span><b>Katie Evans</b><small>Conwy</small></span></figcaption></figure>
+<figure class="card" style="--i:4"><span class="stars" style="--r:4" role="img" aria-label="4 out of 5 stars"></span><blockquote>Clear prices before any treatment. No nasty surprises on the bill.</blockquote><figcaption class="who"><span class="av">DR</span><span><b>David Roberts</b><small>Rhos-on-Sea</small></span></figcaption></figure>
+<figure class="card" style="--i:5"><span class="stars" style="--r:5" role="img" aria-label="5 out of 5 stars"></span><blockquote>My whitening was gentle and the result looks natural.</blockquote><figcaption class="who"><span class="av">SM</span><span><b>Sophie Mills</b><small>Deganwy</small></span></figcaption></figure>
+</div>
+</div>
+</body>
+</html>

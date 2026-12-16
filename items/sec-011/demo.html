@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team grid with hover bios - physio clinic</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#1f7a74;--ink:#16292b;--muted:#587072;--surface:#eef3f2;--card:#fff;--line:#d8e3e1;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:20px;--speed:240ms}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);min-height:100dvh;display:grid;place-items:center;padding:32px}
+.wrap{width:100%;max-width:1136px;display:flex;flex-direction:column;gap:48px}
+.head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+h1{margin:0;font-size:40px;line-height:1.1;letter-spacing:-.02em;max-width:18ch;text-wrap:balance;padding-right:.04em}
+.head p{margin:0;color:var(--muted);max-width:48ch;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.person{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:8px;display:flex;flex-direction:column;gap:16px;transition:transform var(--speed),border-color var(--speed)}
+.person:hover,.person:focus-within{transform:translateY(-4px);border-color:var(--accent)}
+.photo{position:relative;aspect-ratio:1/1;border-radius:calc(var(--radius) - 8px);display:grid;place-items:center;overflow:hidden;background:var(--tone)}
+.photo b{font-size:56px;font-weight:700;letter-spacing:-.02em;color:var(--accent);padding-right:.04em}
+.bio{position:absolute;inset:0;padding:16px;display:flex;align-items:flex-end;background:linear-gradient(0deg,rgba(22,41,43,.92),rgba(22,41,43,.7));color:#fff;font-size:14px;line-height:1.5;opacity:0;transform:translateY(8px);transition:opacity var(--speed),transform var(--speed)}
+.person:hover .bio,.person:focus-within .bio{opacity:1;transform:none}
+.meta{padding:0 16px 16px;display:flex;flex-direction:column;gap:4px}
+.meta h2{margin:0;font-size:18px}
+.meta span{font-size:14px;color:var(--muted)}
+.person a{position:absolute;inset:0;border-radius:var(--radius)}
+.person a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){body{padding:24px 16px}h1{font-size:28px}.photo b{font-size:40px}.meta{padding:0 8px 8px}.meta h2{font-size:16px}.bio{font-size:12px;padding:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head">
+<h1>Meet the people who will treat you</h1>
+<p>Four chartered physiotherapists and a sports massage therapist, all working from our Llandudno clinic.</p>
+</div>
+<div class="grid">
+<figure class="person" style="--tone:#d9ebe8"><div class="photo"><b>SE</b><p class="bio" style="margin:0">Sian leads the clinic. Back and neck pain, and getting runners back to the start line.</p></div><figcaption class="meta"><h2>Sian Evans</h2><span>Lead physiotherapist</span></figcaption><a href="#" aria-label="Sian Evans, lead physiotherapist"></a></figure>
+<figure class="person" style="--tone:#e6ecd6"><div class="photo"><b>DO</b><p class="bio" style="margin:0">Dai works with knee and shoulder injuries, before and after surgery.</p></div><figcaption class="meta"><h2>Dai Owen</h2><span>Senior physiotherapist</span></figcaption><a href="#" aria-label="Dai Owen, senior physiotherapist"></a></figure>
+<figure class="person" style="--tone:#f0e4d6"><div class="photo"><b>PK</b><p class="bio" style="margin:0">Priya runs our Pilates classes and helps with pregnancy-related aches.</p></div><figcaption class="meta"><h2>Priya Kaur</h2><span>Physio and Pilates</span></figcaption><a href="#" aria-label="Priya Kaur, physio and Pilates"></a></figure>
+<figure class="person" style="--tone:#dde6ee"><div class="photo"><b>LJ</b><p class="bio" style="margin:0">Liam does sports and deep tissue massage, and sees most of our rugby club.</p></div><figcaption class="meta"><h2>Liam Jones</h2><span>Sports massage therapist</span></figcaption><a href="#" aria-label="Liam Jones, sports massage therapist"></a></figure>
+</div>
+</div>
+</body>
+</html>

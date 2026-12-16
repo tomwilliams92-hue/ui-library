@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spinning circle text</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--font:"Plus Jakarta Sans",system-ui,sans-serif;--ink:#2a2d33;--surface:#f4f2ee;--accent:#b4452c;--muted:#6a6e75;--dial:min(78vw,320px);--speed:16s}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100dvh;display:grid;place-items:center;background:var(--surface);color:var(--ink);font-family:var(--font);overflow:hidden}
+.dial{position:relative;width:var(--dial);aspect-ratio:1;border-radius:50%;--r:calc(var(--dial)/2 - 22px);overflow:hidden}
+.ring{position:absolute;inset:0;animation:spin var(--speed) linear infinite}
+.ring span{position:absolute;left:50%;top:50%;font-size:clamp(14px,4.2vw,17px);font-weight:600;letter-spacing:-.01em;line-height:1;transform:translate(-50%,-50%) rotate(calc(360deg/var(--n)*var(--i))) translateY(calc(var(--r)*-1))}
+.mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:4px}
+.mid b{font-size:clamp(48px,15vw,64px);font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.mid small{font-size:14px;color:var(--muted);font-weight:500}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ring{animation:none}}
+</style></head><body>
+<div class="dial" role="img" aria-label="MOT and service from £89. Open Monday to Saturday.">
+ <div class="ring" id="ring" aria-hidden="true"></div>
+ <div class="mid" aria-hidden="true"><b>£89</b><small>MOT and service</small></div>
+</div>
+<script>
+const t="MOT and service from £89 · Open Mon to Sat · ",r=document.getElementById("ring");
+r.innerHTML=[...t].map((c,i)=>'<span style="--i:'+i+';--n:'+t.length+'">'+(c===" "?"&nbsp;":c)+'</span>').join("");
+</script></body></html>

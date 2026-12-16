@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hexagon pattern background</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:relative;min-height:100dvh;overflow:hidden;display:grid;place-items:center;padding:32px;box-sizing:border-box;isolation:isolate}
+.copy{position:relative;z-index:2;text-align:center;max-width:640px}
+.copy .kicker{margin:0 0 12px;font-size:clamp(12px,1.6vw,14px);font-weight:600;letter-spacing:.04em;color:var(--muted)}
+.copy h1{margin:0;font-size:clamp(28px,5.2vw,56px);line-height:1.08;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.copy p.sub{margin:16px auto 0;font-size:clamp(14px,1.8vw,18px);line-height:1.5;color:var(--muted);max-width:44ch}
+.copy a.cta{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:0 24px;border-radius:var(--radius);background:var(--ink);color:var(--surface);font-weight:600;font-size:15px;text-decoration:none;transition:opacity .2s}
+.copy a.cta:hover{opacity:.88}
+.copy a.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+:root{--surface:#eef1f3;--ink:#18232d;--muted:#475a69;--line:#6b8294;--fill:#2f6f8f;--radius:12px;--font:"Plus Jakarta Sans",system-ui,sans-serif;--hex:36}
+svg.hex{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;stroke:var(--line);stroke-opacity:.35;fill:none;
+ -webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 50%,transparent 20%,#000 100%);mask-image:radial-gradient(ellipse 60% 55% at 50% 50%,transparent 20%,#000 100%)}
+svg.hex polygon.on{fill:var(--fill);stroke:none;fill-opacity:0;animation:hexon 4s ease-in-out forwards}
+@keyframes hexon{0%{fill-opacity:0}40%{fill-opacity:.18}100%{fill-opacity:0}}
+@media (prefers-reduced-motion:reduce){svg.hex polygon.on{animation:none;fill-opacity:.18}}
+.copy p.sub{text-wrap:balance}
+</style></head>
+<body><main class="stage">
+<svg class="hex" id="h" aria-hidden="true"></svg>
+<div class="copy"><p class="kicker">Dolgellau Motor Co.</p><h1>Quality used cars, honestly priced</h1><p class="sub">Every car serviced and warranted. Open today 9&nbsp;to&nbsp;5.</p><a class="cta" href="#cars">View cars</a></div>
+</main>
+<script>
+(function(){
+ var svg=document.getElementById("h"),NS="http://www.w3.org/2000/svg",reduce=matchMedia("(prefers-reduced-motion: reduce)");
+ var R=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--hex"))||36,cols,rows,cx=1.5*R,cy=Math.sqrt(3)*R,timer=0,cells=[];
+ function pts(x,y){var a=[];for(var i=0;i<6;i++){var t=Math.PI/3*i;a.push((x+R*Math.cos(t)).toFixed(1)+","+(y+R*Math.sin(t)).toFixed(1))}return a.join(" ")}
+ function build(){
+  var W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  svg.innerHTML="";cells=[];
+  cols=Math.ceil(W/cx)+1;rows=Math.ceil(H/cy)+1;
+  for(var c=0;c<cols;c++)for(var r=0;r<rows;r++){
+   var p=document.createElementNS(NS,"polygon");p.setAttribute("points",pts(c*cx,r*cy+(c%2?cy/2:0)));svg.appendChild(p);cells.push(p)}
+  if(reduce.matches)for(var k=0;k<10;k++)cells[Math.floor(Math.random()*cells.length)].classList.add("on");
+ }
+ function pulse(){
+  if(document.hidden||reduce.matches||!cells.length)return;
+  var p=cells[Math.floor(Math.random()*cells.length)];
+  p.classList.remove("on");void p.getBoundingClientRect();p.classList.add("on");
+ }
+ new ResizeObserver(build).observe(svg);
+ timer=setInterval(pulse,260);
+})();
+</script></body></html>

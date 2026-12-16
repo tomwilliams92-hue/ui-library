@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text-swap toggle button</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#1f6f6b;--accent-ink:#ffffff;--on:#e3f1ef;--on-ink:#14504d;--surface:#f4f6f6;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:999px;--speed:.25s}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100dvh}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.swap{position:relative;display:inline-block;min-width:232px;height:48px;padding:0;overflow:hidden;border:2px solid var(--accent);border-radius:var(--radius);
+  background:var(--accent);color:var(--accent-ink);font:700 16px/1 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background-color var(--speed) ease,color var(--speed) ease,transform .15s ease}
+.swap:active{transform:scale(.97)}
+.swap:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.swap[aria-pressed="true"]{background:var(--on);color:var(--on-ink)}
+.row{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 24px;white-space:nowrap;
+  transition:transform var(--speed) cubic-bezier(.4,0,.2,1),opacity var(--speed) ease}
+.row.b{transform:translateY(100%);opacity:0}
+.swap[aria-pressed="true"] .row.a{transform:translateY(-100%);opacity:0}
+.swap[aria-pressed="true"] .row.b{transform:none;opacity:1}
+.row svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.swap,.row{transition:none}}
+</style></head><body>
+<button class="swap" type="button" aria-pressed="false">
+  <span class="row a">Join the waiting list</span>
+  <span class="row b" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>On the list</span>
+</button>
+<script>
+(function(){
+  var b=document.querySelector('.swap');
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on);
+    b.setAttribute('aria-label',on?'On the waiting list. Press to leave':'Join the waiting list');
+  });
+})();
+</script>
+</body></html>

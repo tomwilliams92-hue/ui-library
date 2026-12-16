@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and after hero</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #f3efe8;
+  --muted: #b3aca0;
+  --surface: #1d1b19;
+  --line: rgba(243,239,232,.16);
+  --accent: #e2873b;
+  --accent-ink: #1d1b19;
+  --radius: 24px;
+  --handle: #ffffff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--surface); }
+.hero { min-height: 100dvh; max-width: 1280px; margin: 0 auto; padding: 24px 48px 48px; display: flex; flex-direction: column; }
+nav { height: 48px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; }
+nav b { font-size: 18px; font-weight: 800; letter-spacing: -.02em; }
+nav a { color: inherit; text-decoration: none; margin-left: 32px; }
+nav a:hover { color: var(--accent); }
+.main { flex: 1; display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr); gap: 48px; align-items: center; padding-top: 24px; }
+.copy > * { opacity: 0; transform: translateY(12px); animation: up .7s cubic-bezier(.2,.7,.1,1) forwards; animation-delay: calc(var(--i) * 100ms + 100ms); }
+@keyframes up { to { opacity: 1; transform: none; } }
+.eyebrow { margin: 0 0 24px; font-size: 15px; font-weight: 600; color: var(--accent); }
+h1 { margin: 0 0 24px; font-size: clamp(44px, 5.6vw, 76px); line-height: .98; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
+h1 .c { margin-left: -.07em; }
+.lead { margin: 0 0 32px; font-size: 18px; line-height: 1.55; color: var(--muted); max-width: 26em; }
+.row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.cta { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .2s ease, filter .2s ease; }
+.cta:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.cta:focus-visible, .ghost:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.ghost { color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; padding: 12px 0; border-bottom: 2px solid var(--line); transition: border-color .2s; }
+.ghost:hover { border-color: var(--accent); }
+.proof { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; gap: 32px; font-size: 14px; color: var(--muted); }
+.proof b { display: block; font-size: 28px; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.compare { position: relative; aspect-ratio: 4 / 3.4; border-radius: var(--radius); overflow: hidden; background: #888; touch-action: pan-y; cursor: ew-resize; user-select: none; opacity: 0; animation: up .8s cubic-bezier(.2,.7,.1,1) .25s forwards; --pos: 50%; }
+.compare svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.compare .after { clip-path: inset(0 0 0 var(--pos)); }
+.tag { position: absolute; top: 16px; padding: 8px 12px; border-radius: 12px; font-size: 14px; font-weight: 700; background: rgba(29,27,25,.78); color: #fff; }
+.tag.b { left: 16px; } .tag.a { right: 16px; background: var(--accent); color: var(--accent-ink); }
+.bar { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--handle); }
+.knob { position: absolute; top: 50%; left: var(--pos); width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: var(--handle); color: #1d1b19; display: grid; place-items: center; box-shadow: 0 0 0 4px rgba(0,0,0,.18); }
+.knob svg { position: static; width: 24px; height: 24px; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: ew-resize; }
+.compare:has(input:focus-visible) .knob { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 860px) {
+  .hero { padding: 16px 24px 32px; }
+  nav a { display: none; }
+  .main { grid-template-columns: 1fr; gap: 32px; }
+  .proof { gap: 24px; margin-top: 32px; }
+  .compare { aspect-ratio: 4 / 3.6; }
+}
+@media (prefers-reduced-motion: reduce) { .copy > *, .compare { animation: none; opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<section class="hero">
+  <nav><b>Tŷ Slate Roofing</b><div><a href="#">Repairs</a><a href="#">Re-roofs</a><a href="#">Gutters</a><a href="#">Free quote</a></div></nav>
+  <div class="main">
+    <div class="copy">
+      <p class="eyebrow" style="--i:0">Roofers in Llandudno and the Conwy valley</p>
+      <h1 style="--i:1">Old roof<span class="c">,</span> new life<span class="c">.</span></h1>
+      <p class="lead" style="--i:2">We strip, re-slate and re-lead tired roofs, and tell you straight when a repair will do. Fixed price, tidy site, ten‑year guarantee.</p>
+      <div class="row" style="--i:3"><a class="cta" href="#">Get a free quote</a><a class="ghost" href="#">See recent jobs</a></div>
+      <div class="proof" style="--i:4"><span><b>26 years</b>on the roofs</span><span><b>1,400+</b>jobs finished</span><span><b>10 year</b>guarantee</span></div>
+    </div>
+    <div class="compare" id="cmp">
+      <svg class="before" viewBox="0 0 640 544" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <svg class="after" viewBox="0 0 640 544" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <span class="tag b">Before</span><span class="tag a">After</span>
+      <div class="bar"></div>
+      <div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the roof before and after">
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function rnd(seed) { var s = seed; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function draw(svg, worn) {
+    var r = rnd(7);
+    el("rect", { width: 640, height: 544, fill: worn ? "#9aa3a6" : "#bcd3e2" }, svg);
+    if (!worn) el("rect", { width: 640, height: 200, fill: "#d6e6ef" }, svg);
+    // roof plane
+    var g = el("g", {}, svg);
+    var clip = el("clipPath", { id: worn ? "cb" : "ca" }, svg);
+    el("path", { d: "M-20 150 L660 90 L660 520 L-20 520Z" }, clip);
+    var roof = el("g", { "clip-path": "url(#" + (worn ? "cb" : "ca") + ")" }, svg);
+    el("rect", { x: -20, y: 80, width: 700, height: 460, fill: worn ? "#4a4540" : "#2f3a46" }, roof);
+    var rows = 12, rh = 36, tw = 56;
+    for (var i = 0; i < rows; i++) {
+      var y = 96 + i * rh, off = (i % 2) * tw / 2;
+      for (var x = -tw; x < 700; x += tw) {
+        var shade = worn ? Math.floor(60 + r() * 40) : Math.floor(56 + r() * 8);
+        var col = worn ? "rgb(" + (shade + 10) + "," + (shade + 4) + "," + (shade - 6) + ")" : "rgb(" + (shade - 8) + "," + (shade + 6) + "," + (shade + 22) + ")";
+        el("rect", { x: x + off + 1.5, y: y, width: tw - 3, height: rh - 3, rx: 3, fill: col }, roof);
+        if (worn && r() < .22) {
+          var mx = x + off + r() * 40 + 6, my = y + rh - 10;
+          for (var m = 0; m < 3; m++) el("ellipse", { cx: mx + m * 9, cy: my - r() * 8, rx: 8 + r() * 8, ry: 5 + r() * 4, fill: "rgb(" + (70 + Math.floor(r() * 30)) + "," + (100 + Math.floor(r() * 40)) + ",50)", opacity: .85 }, roof);
+        }
+        if (worn && r() < .06) el("rect", { x: x + off + 1.5, y: y + 8, width: tw - 3, height: rh - 12, fill: "#2c2926", opacity: .7 }, roof);
+        if (!worn) el("rect", { x: x + off + 1.5, y: y + rh - 7, width: tw - 3, height: 3, rx: 1.5, fill: "rgba(255,255,255,.1)" }, roof);
+      }
+    }
+    // chimney
+    el("rect", { x: 440, y: 20, width: 70, height: 120, fill: worn ? "#7a5a4c" : "#8e6a5a" }, svg);
+    for (var b = 0; b < 6; b++) el("line", { x1: 440, x2: 510, y1: 20 + b * 20, y2: 20 + b * 20, stroke: worn ? "#5d4338" : "#6f5042", "stroke-width": 2 }, svg);
+    el("rect", { x: 434, y: 12, width: 82, height: 12, fill: worn ? "#6a6560" : "#d5d9dc" }, svg);
+    el("path", { d: "M430 150 L520 140 L520 156 L430 166Z", fill: worn ? "#8a8a84" : "#c7ccd0" }, svg);
+    // gutter
+    el("path", { d: "M-20 480 L660 470 L660 500 L-20 510Z", fill: worn ? "#5b5a55" : "#e6e8e9" }, svg);
+    if (worn) for (var s = 0; s < 7; s++) el("rect", { x: 40 + s * 90 + r() * 30, y: 500, width: 4 + r() * 6, height: 30 + r() * 14, fill: "#3b3a36", opacity: .45 }, svg);
+    if (worn) for (var w = 0; w < 5; w++) el("ellipse", { cx: 60 + r() * 520, cy: 492, rx: 14 + r() * 14, ry: 5, fill: "#6d7a3d" }, svg);
+  }
+  var cmp = document.getElementById("cmp"), input = cmp.querySelector("input");
+  draw(cmp.querySelector(".before"), true);
+  draw(cmp.querySelector(".after"), false);
+  function set(v) { cmp.style.setProperty("--pos", v + "%"); input.value = v; }
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var stop = false;
+  ["pointerdown", "keydown", "input"].forEach(function (e) { cmp.addEventListener(e, function () { stop = true; }); });
+  input.addEventListener("input", function () { set(+input.value); });
+  if (reduce) { set(50); return; }
+  var t0 = null;
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function tick(ts) {
+    if (stop) return;
+    if (t0 === null) t0 = ts + 900;
+    var t = (ts - t0) / 5200;
+    if (t < 0) { set(50); requestAnimationFrame(tick); return; }
+    if (t >= 1) { set(50); return; }
+    // 50 -> 12 -> 88 -> 50
+    var p = t < .3 ? 50 - 38 * ease(t / .3) : t < .75 ? 12 + 76 * ease((t - .3) / .45) : 88 - 38 * ease((t - .75) / .25);
+    set(p); requestAnimationFrame(tick);
+  }
+  set(50); requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

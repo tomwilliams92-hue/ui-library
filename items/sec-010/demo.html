@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo wall with scrolling rows - electrician</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#d9931a;--ink:#1d232b;--muted:#667080;--surface:#f4f1ea;--card:#fff;--line:#e2ddd0;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:16px;--speed:36s}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--surface);color:var(--ink);min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:32px;overflow-x:hidden}
+.wrap{width:100%;min-width:0;max-width:1136px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:48px}
+.head{display:flex;flex-direction:column;align-items:center;gap:16px}
+h1{margin:0;font-size:40px;line-height:1.1;letter-spacing:-.02em;max-width:20ch;text-wrap:balance;padding-right:.04em}
+.head p{margin:0;color:var(--muted);max-width:48ch;line-height:1.6}
+.rows{width:100%;display:flex;flex-direction:column;gap:16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);overflow:hidden}
+.row{display:flex;width:max-content;gap:16px;animation:slide var(--speed) linear infinite}
+.row.rev{animation-direction:reverse}
+.rows:hover .row{animation-play-state:paused}
+.logo{flex:none;width:232px;height:80px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);color:var(--ink);font-weight:700;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
+.logo svg{width:24px;height:24px;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo small{font-size:12px;font-weight:600;color:var(--muted);display:block;line-height:1}
+.logo span{display:flex;flex-direction:column;gap:4px;text-align:left}
+@keyframes slide{to{transform:translateX(calc(-50% - 8px))}}
+@media (prefers-reduced-motion:reduce){.row{animation:none}.rows{overflow-x:auto}}
+@media (max-width:600px){body{padding:24px 0}h1{font-size:28px;padding:0 16px}.head p{padding:0 16px}.logo{width:216px;height:72px;font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="head">
+<h1>Wired by people who are properly registered</h1>
+<p>We hold the same approvals as the big contractors, so your landlord, insurer and building control are all happy.</p>
+</div>
+<div class="rows" aria-label="Our approvals and suppliers">
+<div class="row"><div class="logo"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>NICEIC<small>Approved</small></span></div><div class="logo"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Part P<small>Registered</small></span></div><div class="logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Trusted Trades<small>Member</small></span></div><div class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg><span>Gwynedd Electrical<small>Supplier</small></span></div><div class="logo"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z"/><path d="M10 20v-6h4v6"/></svg><span>Safe Homes<small>Insured</small></span></div><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 18l6-12 4 8 3-5 5 9z"/></svg><span>Eryri Lighting<small>Supplier</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>NICEIC<small>Approved</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Part P<small>Registered</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Trusted Trades<small>Member</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg><span>Gwynedd Electrical<small>Supplier</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z"/><path d="M10 20v-6h4v6"/></svg><span>Safe Homes<small>Insured</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l6-12 4 8 3-5 5 9z"/></svg><span>Eryri Lighting<small>Supplier</small></span></div></div>
+<div class="row rev"><div class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg><span>Gwynedd Electrical<small>Supplier</small></span></div><div class="logo"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z"/><path d="M10 20v-6h4v6"/></svg><span>Safe Homes<small>Insured</small></span></div><div class="logo"><svg viewBox="0 0 24 24"><path d="M3 18l6-12 4 8 3-5 5 9z"/></svg><span>Eryri Lighting<small>Supplier</small></span></div><div class="logo"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>NICEIC<small>Approved</small></span></div><div class="logo"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Part P<small>Registered</small></span></div><div class="logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Trusted Trades<small>Member</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M12 8v8"/></svg><span>Gwynedd Electrical<small>Supplier</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10l8-6 8 6v10z"/><path d="M10 20v-6h4v6"/></svg><span>Safe Homes<small>Insured</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18l6-12 4 8 3-5 5 9z"/></svg><span>Eryri Lighting<small>Supplier</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>NICEIC<small>Approved</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Part P<small>Registered</small></span></div><div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Trusted Trades<small>Member</small></span></div></div>
+</div>
+</div>
+</body>
+</html>

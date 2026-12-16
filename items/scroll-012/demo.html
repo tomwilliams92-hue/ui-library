@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky photo, scrolling steps</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #17262b;
+  --muted: #586a6e;
+  --surface: #f3f1ec;
+  --accent: #1f7a6d;
+  --radius: 24px;
+  --speed: .5s;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--surface); -webkit-font-smoothing: antialiased; }
+.intro { padding: 96px 48px 48px; max-width: 1280px; margin: 0 auto; }
+.eyebrow { margin: 0 0 16px; font-size: 14px; font-weight: 700; color: var(--accent); }
+.intro h1 { margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.03em; max-width: 14ch; text-wrap: balance; }
+.story { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 1280px; margin: 0 auto; padding: 0 48px; align-items: start; }
+.steps { padding: 0; margin: 0; list-style: none; }
+.step { min-height: 80dvh; display: flex; flex-direction: column; justify-content: center; max-width: 460px; opacity: .3; transition: opacity var(--speed) ease; }
+.step.on { opacity: 1; }
+.step .n { font-size: 14px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; margin-bottom: 12px; }
+.step h2 { margin: 0 0 12px; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; letter-spacing: -0.02em; }
+.step p { margin: 0; font-size: 18px; line-height: 1.55; color: var(--muted); }
+.step .meta { margin-top: 24px; display: inline-flex; align-self: flex-start; padding: 8px 16px; border-radius: 999px; background: #fff; border: 1px solid rgb(23 38 43 / .12); font-size: 14px; font-weight: 600; }
+.stage { position: sticky; top: 0; height: 100dvh; display: flex; align-items: center; }
+.frame { position: relative; width: 100%; height: min(76dvh, 640px); border-radius: var(--radius); overflow: hidden; background: #d6dcd8; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity var(--speed) ease, transform 1.2s ease; }
+.frame img.on { opacity: 1; transform: none; }
+.dots { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgb(255 255 255 / .9); }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: rgb(23 38 43 / .25); transition: background .2s, transform .2s; }
+.dots i.on { background: var(--accent); transform: scale(1.25); }
+.outro { padding: 96px 48px; max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
+.outro h2 { margin: 0 0 8px; font-size: 32px; letter-spacing: -0.02em; }
+.outro p { margin: 0; color: var(--muted); font-size: 18px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; transition: background .2s; }
+.btn:hover { background: var(--ink); }
+.btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .intro { padding: 48px 24px 24px; }
+  .story { grid-template-columns: 1fr; gap: 0; padding: 0 24px; }
+  .stage { order: -1; top: 0; height: auto; z-index: 2; padding: 12px 0; background: var(--surface); }
+  .frame { height: 32dvh; min-height: 200px; border-radius: 16px; }
+  .step { min-height: 56dvh; max-width: none; }
+  .step:last-child { justify-content: flex-end; padding-bottom: 24px; }
+  .step p { font-size: 17px; }
+  .outro { padding: 48px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .step, .frame img { transition: none; }
+  .step { opacity: 1; }
+  .frame img { transform: none; }
+}
+</style>
+</head>
+<body>
+<header class="intro">
+  <p class="eyebrow">Your first three visits</p>
+  <h1>From sore to back playing, step by step</h1>
+</header>
+<main class="story">
+  <ol class="steps" id="steps">
+    <li class="step on" data-i="0"><span class="n">01</span><h2>We find the cause</h2><p>An hour with a chartered physio. We watch you move, test the sore spot and explain what is going on in plain English.</p><span class="meta">60 minutes, £55</span></li>
+    <li class="step" data-i="1"><span class="n">02</span><h2>Hands-on treatment</h2><p>Massage, joint mobilisation and dry needling to settle the pain, so you can start moving properly again.</p><span class="meta">30 minutes, £40</span></li>
+    <li class="step" data-i="2"><span class="n">03</span><h2>Build it back stronger</h2><p>A short programme you can do at home or in our gym, checked every week until you are back to full strength.</p><span class="meta">Included in your plan</span></li>
+  </ol>
+  <div class="stage">
+    <div class="frame" id="frame">
+      <img class="on" src="strength.jpg" alt="A person lifting a dumbbell from a rack">
+      <img src="hands.jpg" alt="A therapist applying oil to a patient's back before a massage">
+      <img src="rope.jpg" alt="An athlete swinging battle ropes outdoors">
+      <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    </div>
+  </div>
+</main>
+<section class="outro">
+  <div><h2>Open today 8 till 6</h2><p>Same-week appointments, most insurers accepted.</p></div>
+  <a class="btn" href="#">Book an appointment</a>
+</section>
+<script>
+(function () {
+  var steps = [].slice.call(document.querySelectorAll(".step"));
+  var imgs = [].slice.call(document.querySelectorAll("#frame img"));
+  var dots = [].slice.call(document.querySelectorAll(".dots i"));
+  function show(i) {
+    steps.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    imgs.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+    dots.forEach(function (s, k) { s.classList.toggle("on", k === i); });
+  }
+  if (!("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) show(+e.target.dataset.i); });
+  }, { rootMargin: "-45% 0px -45% 0px" });
+  steps.forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>

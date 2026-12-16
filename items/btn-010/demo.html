@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copy to clipboard button</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#2f2d2b;--bg-hover:#403d3a;--ink:#f1ece6;--accent:#8fd0b0;--tip-bg:#f6f3ef;--tip-ink:#2f2d2b;--surface:#ece8e3;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:12px;--speed:.2s}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100dvh}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.wrap{position:relative;padding-top:40px}
+.copy{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:8px 16px 8px 24px;
+  background:var(--bg);color:var(--ink);border:0;border-radius:var(--radius);font:600 16px/1 var(--font);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background-color var(--speed) ease,transform .15s ease}
+.copy:hover{background:var(--bg-hover)}
+.copy:active{transform:scale(.97)}
+.copy:focus-visible{outline:3px solid var(--bg);outline-offset:4px}
+.code{letter-spacing:.06em}
+.ico{position:relative;width:24px;height:24px;flex:none;color:#c9c2ba;transition:color var(--speed) ease}
+.copy:hover .ico{color:var(--accent)}
+.ico svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .15s ease,transform .2s ease}
+.ico .tick{opacity:0;transform:scale(.6)}
+.copy.copied .ico{color:var(--accent)}
+.copy.copied .ico .clip{opacity:0;transform:scale(.6)}
+.copy.copied .ico .tick{opacity:1;transform:scale(1)}
+.tip{position:absolute;left:50%;top:0;transform:translate(-50%,6px);padding:8px 12px;background:var(--tip-bg);color:var(--tip-ink);
+  border-radius:8px;font:600 12px/1 var(--font);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s ease,transform .2s ease}
+.tip::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+.wrap:hover .tip,.wrap:focus-within .tip{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.copy,.ico svg,.tip,.ico{transition:none}}
+</style></head><body>
+<div class="wrap">
+  <span class="tip" id="tip" role="status" aria-live="polite">Copy your voucher code</span>
+  <button class="copy" type="button" aria-describedby="tip">
+    <span class="code">BEANS-10</span>
+    <span class="ico" aria-hidden="true">
+      <svg class="clip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+      <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </span>
+  </button>
+</div>
+<script>
+(function(){
+  var b=document.querySelector('.copy'),tip=document.getElementById('tip'),code=b.querySelector('.code').textContent,t=0;
+  var idle=tip.textContent;
+  function done(){b.classList.add('copied');tip.textContent='Copied, show it at the till';clearTimeout(t);t=setTimeout(function(){b.classList.remove('copied');tip.textContent=idle},2000)}
+  b.addEventListener('click',function(){
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,done)}else{done()}
+  });
+})();
+</script>
+</body></html>

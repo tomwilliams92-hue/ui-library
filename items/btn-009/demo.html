@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save to favourites heart toggle</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{--accent:#d64550;--ink:#4a4545;--surface:#f4f1ee;--bg:#e8e5e2;--rim:#fde3e3;--font:"Plus Jakarta Sans",system-ui,sans-serif;--radius:32px;--speed:.3s}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100dvh}
+body{display:grid;place-items:center;background:var(--surface);font-family:var(--font)}
+.like{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 24px 12px 20px;background:var(--bg);color:var(--ink);
+  border:6px solid var(--rim);border-radius:var(--radius);box-shadow:inset 0 -2px 6px rgba(10,37,64,.25);
+  font:800 18px/1 var(--font);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform var(--speed) cubic-bezier(.68,-.55,.27,2.5),background-color var(--speed) ease,border-color var(--speed) ease}
+.like:hover{background:#efedeb;transform:scale(1.04)}
+.like:active{transform:scale(.97)}
+.like:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.heart{position:relative;width:28px;height:28px;flex:none}
+.heart svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--accent);transition:opacity .15s ease}
+.heart .filled{opacity:0}
+.like:hover .heart .empty,.like[aria-pressed="true"] .heart .empty{opacity:0}
+.like:hover .heart .filled,.like[aria-pressed="true"] .heart .filled{opacity:1}
+.like[aria-pressed="true"]{border-color:var(--accent)}
+.like.beat .heart{animation:beat .6s ease}
+@keyframes beat{0%,60%,100%{transform:scale(1)}20%,80%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.like,.heart svg{transition:none}.like.beat .heart{animation:none}}
+</style></head><body>
+<button class="like" type="button" aria-pressed="false">
+  <span class="heart" aria-hidden="true">
+    <svg class="empty" viewBox="0 0 24 24"><path d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2zm-3.566 15.604c.881-.556 1.676-1.109 2.42-1.701C18.335 14.533 20 11.943 20 9c0-2.36-1.537-4-3.5-4-1.076 0-2.24.57-3.086 1.414L12 7.828l-1.414-1.414C9.74 5.57 8.576 5 7.5 5 5.56 5 4 6.656 4 9c0 2.944 1.666 5.533 4.645 7.903.745.592 1.54 1.145 2.421 1.7.299.189.595.37.934.572.339-.202.635-.383.934-.571z"/></svg>
+    <svg class="filled" viewBox="0 0 24 24"><path d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2z"/></svg>
+  </span>
+  <span class="label">Save this e-bike</span>
+</button>
+<script>
+(function(){
+  var b=document.querySelector('.like'),l=b.querySelector('.label');
+  b.addEventListener('click',function(){
+    var on=b.getAttribute('aria-pressed')!=='true';
+    b.setAttribute('aria-pressed',on);
+    l.textContent=on?'Saved to your list':'Save this e-bike';
+    b.classList.remove('beat');void b.offsetWidth;if(on)b.classList.add('beat');
+  });
+})();
+</script>
+</body></html>
