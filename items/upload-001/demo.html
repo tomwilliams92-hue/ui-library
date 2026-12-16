@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated file upload: room photos</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #141a24;
+  --muted: #5d6675;
+  --surface: #f4f6fa;
+  --card: #fff;
+  --line: #e1e5ec;
+  --accent: #225bff;
+  --accent-soft: #e6edff;
+  --accent-ink: #fff;
+  --ok: #17784a;
+  --bad: #b3261e;
+  --radius: 16px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); display: grid; place-items: center; padding: 16px; height: 100dvh; overflow: hidden; }
+button { font: inherit; color: inherit; }
+.card { width: 100%; max-width: 880px; max-height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; overflow: hidden; }
+.col { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.head h1 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.zone { flex: 1; min-height: 160px; border: 2px dashed #c7cedb; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; cursor: pointer; transition: border-color calc(.2s * var(--speed)), background calc(.2s * var(--speed)), transform calc(.25s * var(--speed)) cubic-bezier(.3,1.3,.5,1); }
+.zone:hover { border-color: #9aa4b6; background: var(--surface); }
+.zone:focus-visible, .rm:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.zone.over { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.02); }
+.zone svg { width: 40px; height: 40px; color: var(--muted); margin-bottom: 8px; transition: transform calc(.3s * var(--speed)) cubic-bezier(.3,1.5,.5,1), color .2s; }
+.zone.over svg { transform: translateY(-4px) scale(1.15); color: var(--accent); }
+.zone p { margin: 0; font-size: 14px; font-weight: 600; }
+.zone small { font-size: 12px; color: var(--muted); }
+.err { margin: 0; min-height: 0; font-size: 13px; color: var(--bad); }
+.err:empty { display: none; }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; overflow: auto; flex: 1; min-height: 0; }
+.list-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--muted); }
+.row { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); animation: in calc(.3s * var(--speed)) cubic-bezier(.2,.7,.2,1) both; }
+.row.out { animation: out calc(.18s * var(--speed)) ease-in forwards; }
+@keyframes in { from { opacity: 0; transform: translateX(-16px) scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes out { to { opacity: 0; transform: translateX(24px) scale(.95); } }
+.thumb { width: 40px; height: 40px; border-radius: 8px; background: var(--accent-soft) center / cover; color: var(--accent); display: grid; place-items: center; overflow: hidden; }
+.thumb svg { width: 20px; height: 20px; }
+.meta { min-width: 0; }
+.meta b { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta span { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.row.done .meta span { color: var(--ok); }
+.prog { height: 4px; border-radius: 4px; background: var(--line); margin-top: 4px; overflow: hidden; }
+.prog i { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .12s linear; }
+.row.done .prog i { background: var(--ok); }
+.rm { width: 32px; height: 32px; border: 0; background: transparent; border-radius: 8px; color: var(--muted); display: grid; place-items: center; cursor: pointer; transition: background .15s, color .15s; }
+.rm:hover { background: var(--card); color: var(--ink); }
+.rm svg { width: 16px; height: 16px; }
+.empty { margin: 0; padding: 24px; text-align: center; font-size: 13px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 860px) {
+  .card { grid-template-columns: 1fr; gap: 16px; padding: 16px; overflow: auto; }
+  .zone { min-height: 128px; padding: 16px; }
+  .list { overflow: visible; flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .row, .row.out { animation: fade .15s linear both; }
+  .row.out { animation-direction: reverse; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .zone, .zone svg, .prog i { transition: none; }
+  .zone.over { transform: none; }
+}
+</style>
+</head>
+<body>
+<section class="card" aria-label="Room photos upload">
+  <div class="col">
+    <div class="head">
+      <h1>Add photos of your rooms</h1>
+      <p>Tŷ Mawr Guest House, Conwy. These go on your listing page.</p>
+    </div>
+    <input class="sr" type="file" id="pick" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+    <div class="zone" id="zone" role="button" tabindex="0" aria-label="Photo upload area. Drag and drop photos or press to browse">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M7.5 7.5L12 3l4.5 4.5M12 3v13.5"/></svg>
+      <p id="msg">Drag and drop or click to upload</p>
+      <small>JPG, PNG or WebP, up to 8 MB each</small>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </div>
+  <div class="col">
+    <div class="list-head"><span>Photos</span><span id="count"></span></div>
+    <ul class="list" id="list" aria-label="Selected photos"></ul>
+    <p class="empty" id="empty">Nothing chosen yet.</p>
+  </div>
+</section>
+<script>
+(function () {
+  var MAX = 8 * 1024 * 1024;
+  var zone = document.getElementById("zone"), pick = document.getElementById("pick");
+  var list = document.getElementById("list"), empty = document.getElementById("empty");
+  var msg = document.getElementById("msg"), err = document.getElementById("err"), count = document.getElementById("count");
+  var items = [], depth = 0, auto = true, demo = null, uid = 0;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var IMG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></svg>';
+  var X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>';
+
+  function size(b) { return b < 1024 ? b + " B" : b < 1048576 ? (b / 1024).toFixed(1) + " KB" : (b / 1048576).toFixed(1) + " MB"; }
+
+  function sync() {
+    empty.hidden = items.length > 0;
+    var n = items.filter(function (i) { return !i.demo; }).length;
+    count.textContent = n ? n + (n === 1 ? " photo" : " photos") : "";
+  }
+
+  function add(name, bytes, file, isDemo) {
+    var it = { id: ++uid, name: name, bytes: bytes, p: 0, demo: !!isDemo, url: null };
+    var li = document.createElement("li");
+    li.className = "row";
+    li.innerHTML = '<div class="thumb">' + IMG + '</div><div class="meta"><b></b><span></span><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>' + (isDemo ? "<span></span>" : '<button class="rm" type="button">' + X + '</button>');
+    li.querySelector("b").textContent = name;
+    if (file && /^image\//.test(file.type)) {
+      it.url = URL.createObjectURL(file);
+      var t = li.querySelector(".thumb"); t.style.backgroundImage = 'url("' + it.url + '")'; t.innerHTML = "";
+    }
+    var rm = li.querySelector(".rm");
+    if (rm) { rm.setAttribute("aria-label", "Remove " + name); rm.addEventListener("click", function (e) { e.stopPropagation(); remove(it); }); }
+    it.el = li; it.bar = li.querySelector(".prog i"); it.pb = li.querySelector(".prog"); it.txt = li.querySelector(".meta span");
+    set(it, 0);
+    list.appendChild(li); items.push(it); sync();
+    return it;
+  }
+
+  function set(it, p) {
+    it.p = p;
+    it.bar.style.transform = "scaleX(" + p / 100 + ")";
+    it.pb.setAttribute("aria-valuenow", Math.round(p));
+    it.txt.textContent = p >= 100 ? size(it.bytes) + ", uploaded" : size(it.bytes) + ", " + Math.round(p) + "%";
+    it.el.classList.toggle("done", p >= 100);
+  }
+
+  function simulate(it, ms) {
+    var t0 = performance.now();
+    (function step(now) {
+      if (!it.el.isConnected) return;
+      var p = Math.min(100, ((now - t0) / ms) * 100);
+      set(it, p);
+      if (p < 100) requestAnimationFrame(step); else if (it.onDone) it.onDone();
+    })(t0);
+  }
+
+  function remove(it, quick) {
+    items = items.filter(function (x) { return x !== it; });
+    if (it.url) URL.revokeObjectURL(it.url);
+    var el = it.el;
+    if (quick || reduce) el.remove(); else { el.classList.add("out"); setTimeout(function () { el.remove(); }, 200); }
+    sync();
+  }
+
+  function take(files) {
+    stopDemo();
+    err.textContent = "";
+    var bad = [];
+    Array.prototype.forEach.call(files, function (f) {
+      if (!/^image\//.test(f.type)) { bad.push(f.name + " is not a photo"); return; }
+      if (f.size > MAX) { bad.push(f.name + " is over 8 MB"); return; }
+      var it = add(f.name, f.size, f);
+      simulate(it, 1200 + Math.min(f.size / 2000, 2400));
+    });
+    if (bad.length) err.textContent = bad.join(". ") + ".";
+  }
+
+  function stopDemo() {
+    if (!auto) return;
+    auto = false;
+    if (demo) { clearTimeout(demo.t); remove(demo.it, true); demo = null; }
+  }
+
+  function runDemo() {
+    if (!auto) return;
+    var it = add("Room 2 - double, sea view.jpg", 2.4 * 1048576, null, true);
+    demo = { it: it, t: 0 };
+    it.onDone = function () {
+      demo.t = setTimeout(function () { if (!auto) return; remove(it); demo = null; demo = { t: setTimeout(runDemo, 500) }; }, 1100);
+    };
+    simulate(it, 3000);
+  }
+
+  zone.addEventListener("click", function () { stopDemo(); pick.click(); });
+  zone.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); stopDemo(); pick.click(); } });
+  pick.addEventListener("change", function () { take(pick.files); pick.value = ""; });
+  zone.addEventListener("dragenter", function (e) { e.preventDefault(); depth++; zone.classList.add("over"); msg.textContent = "Drop photos here"; stopDemo(); });
+  zone.addEventListener("dragover", function (e) { e.preventDefault(); });
+  zone.addEventListener("dragleave", function () { if (--depth <= 0) { depth = 0; zone.classList.remove("over"); msg.textContent = "Drag and drop or click to upload"; } });
+  zone.addEventListener("drop", function (e) {
+    e.preventDefault(); depth = 0; zone.classList.remove("over"); msg.textContent = "Drag and drop or click to upload";
+    take(e.dataTransfer.files);
+  });
+  window.addEventListener("dragover", function (e) { e.preventDefault(); });
+  window.addEventListener("drop", function (e) { e.preventDefault(); });
+
+  sync();
+  setTimeout(runDemo, 400);
+})();
+</script>
+</body>
+</html>

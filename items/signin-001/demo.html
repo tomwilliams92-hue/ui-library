@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client portal sign-in</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #141a24;
+  --muted: #5d6675;
+  --surface: #f4f6fa;
+  --card: #fff;
+  --line: #dde2ea;
+  --accent: #0f5c8a;
+  --accent-soft: #e3f0f8;
+  --accent-ink: #fff;
+  --danger: #b42318;
+  --ok: #15803d;
+  --radius: 16px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); }
+button, input { font: inherit; color: inherit; }
+.page { min-height: 100dvh; display: grid; grid-template-columns: 1fr; background: var(--card); }
+.panel { display: none; }
+.formside { display: grid; place-items: center; padding: 32px 24px; }
+.wrap { width: 100%; max-width: 380px; position: relative; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 16px; margin-bottom: 32px; }
+.mark { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; letter-spacing: -.01em; }
+.lead { margin: 0 0 24px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.socials { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.btn { height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background calc(.15s * var(--speed)) ease-out, border-color calc(.15s * var(--speed)) ease-out, transform calc(.15s * var(--speed)) ease-out; }
+.btn:hover { background: var(--surface); border-color: #c4cbd8; }
+.btn:active { transform: scale(.98); }
+.btn svg { width: 16px; height: 16px; }
+.or { display: flex; align-items: center; gap: 12px; margin: 24px 0; font-size: 12px; color: var(--muted); }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.field { margin-bottom: 16px; }
+.lab { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+.lab a, .foot a { color: var(--accent); font-weight: 600; text-decoration: none; font-size: 13px; border-radius: 4px; }
+.lab a:hover, .foot a:hover { text-decoration: underline; }
+.inp { position: relative; }
+input[type=email], input[type=password], input[type=text] { width: 100%; height: 44px; padding: 0 44px 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 16px; font-weight: 500; transition: border-color calc(.15s * var(--speed)) ease-out, box-shadow calc(.15s * var(--speed)) ease-out; }
+input::placeholder { color: #8b93a1; font-weight: 400; }
+input:hover { border-color: #c4cbd8; }
+input:focus-visible, .btn:focus-visible, a:focus-visible, .eye:focus-visible, .go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[aria-invalid="true"] { border-color: var(--danger); }
+input.valid { border-color: var(--ok); }
+.tick { position: absolute; right: 12px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--ok); opacity: 0; transform: scale(.6); transition: opacity calc(.2s * var(--speed)) ease-out, transform calc(.25s * var(--speed)) cubic-bezier(.3,1.5,.5,1); pointer-events: none; }
+.valid ~ .tick, input.valid ~ .tick { opacity: 1; transform: scale(1); }
+.eye { position: absolute; right: 4px; top: 4px; width: 36px; height: 36px; border: 0; background: none; border-radius: 8px; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.eye:hover { color: var(--ink); background: var(--surface); }
+.eye svg { width: 18px; height: 18px; }
+.eye .off { display: none; }
+.eye[aria-pressed="true"] .on { display: none; }
+.eye[aria-pressed="true"] .off { display: block; }
+.err { margin: 8px 0 0; font-size: 13px; color: var(--danger); display: none; align-items: center; gap: 8px; }
+.err.show { display: flex; animation: in calc(.2s * var(--speed)) ease-out; }
+.err svg { width: 14px; height: 14px; flex: none; }
+@keyframes in { from { opacity: 0; transform: translateY(-4px); } }
+.remember { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 0 0 24px; cursor: pointer; width: fit-content; }
+.remember input { position: absolute; opacity: 0; width: 20px; height: 20px; margin: 0; cursor: pointer; }
+.box { width: 20px; height: 20px; border-radius: 6px; border: 1px solid #c4cbd8; background: var(--card); display: grid; place-items: center; flex: none; transition: background calc(.15s * var(--speed)) ease-out, border-color calc(.15s * var(--speed)) ease-out; }
+.box svg { width: 14px; height: 14px; color: var(--accent-ink); opacity: 0; transition: opacity calc(.15s * var(--speed)); }
+.remember input:checked + .box { background: var(--accent); border-color: var(--accent); }
+.remember input:checked + .box svg { opacity: 1; }
+.remember input:focus-visible + .box { outline: 2px solid var(--accent); outline-offset: 2px; }
+.remember { position: relative; }
+.go { width: 100%; height: 48px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: filter calc(.15s * var(--speed)) ease-out, transform calc(.15s * var(--speed)) ease-out; }
+.go:hover { filter: brightness(1.08); }
+.go:active { transform: scale(.99); }
+.go[aria-busy="true"] { cursor: progress; filter: none; opacity: .85; }
+.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin .7s linear infinite; display: none; }
+.go[aria-busy="true"] .spin { display: block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.foot { margin: 24px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
+.done { display: none; text-align: center; padding: 24px 0; }
+.wrap.is-done form, .wrap.is-done .head, .wrap.is-done .foot, .wrap.is-done .socials, .wrap.is-done .or { display: none; }
+.wrap.is-done .done { display: block; animation: in calc(.3s * var(--speed)) ease-out; }
+.bigtick { width: 56px; height: 56px; border-radius: 50%; background: #e4f5ea; color: var(--ok); display: grid; place-items: center; margin: 0 auto 16px; }
+.bigtick svg { width: 28px; height: 28px; }
+.done h2 { margin: 0 0 8px; font-size: 22px; }
+.done p { margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.done .btn { width: 100%; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 860px) {
+  .page { grid-template-columns: 1fr 1fr; }
+  .panel { display: flex; flex-direction: column; justify-content: space-between; padding: 48px; background: var(--accent); color: var(--accent-ink); position: relative; overflow: hidden; }
+  .panel::before { content: ""; position: absolute; inset: auto -80px -80px auto; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,.07); }
+  .panel::after { content: ""; position: absolute; inset: auto auto -140px -60px; width: 280px; height: 280px; border-radius: 50%; background: rgba(255,255,255,.05); }
+  .panel > * { position: relative; z-index: 1; }
+  .panel h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; max-width: 14em; }
+  .panel p { margin: 0; font-size: 15px; line-height: 1.55; opacity: .85; max-width: 26em; }
+  .job { background: var(--card); color: var(--ink); border-radius: 16px; padding: 16px; display: grid; gap: 12px; max-width: 340px; }
+  .job .row { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+  .job .ic { width: 32px; height: 32px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; flex: none; }
+  .job .ic svg { width: 16px; height: 16px; }
+  .job b { display: block; font-size: 14px; }
+  .job span { color: var(--muted); }
+  .bar { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 72%; background: var(--ok); border-radius: 4px; }
+  .ptop { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+  .ptop .mark { background: rgba(255,255,255,.18); }
+  .formside .brand { display: none; }
+}
+@media (max-height: 560px) and (min-width: 860px) { .panel { padding: 32px; } .panel h2 { font-size: 22px; } .formside { padding: 16px; } .job { display: none; } }
+@media (max-height: 520px) { .formside { padding: 24px; } .socials, .or { display: none; } .brand { margin-bottom: 8px; } .lead { display: none; } h1 { font-size: 20px; margin-bottom: 8px; } .or { margin: 8px 0; } .field { margin-bottom: 4px; } .remember { margin-bottom: 8px; } .foot { margin-top: 8px; } .btn { height: 36px; } input[type=email], input[type=password], input[type=text] { height: 40px; } .eye { top: 2px; } .go { height: 40px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  .spin { animation: none; border-top-color: rgba(255,255,255,.4); }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3z"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16h.01"/></symbol>
+</defs></svg>
+<main class="page">
+  <section class="panel" aria-label="About the portal">
+    <div class="ptop"><span class="mark"><svg width="18" height="18"><use href="#drop"/></svg></span>Afon Plumbing &amp; Heating</div>
+    <div>
+      <h2>See your jobs, quotes and boiler service dates in one place.</h2>
+      <p>Serving homes and holiday lets across Bangor, Caernarfon and Anglesey since 2009.</p>
+    </div>
+    <div class="job" aria-hidden="true">
+      <div class="row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg></span><div><b>Boiler service, Tuesday 22 December</b><span>Engineer: Gareth, arriving 9 to 11am</span></div></div>
+      <div class="bar"><i></i></div>
+    </div>
+  </section>
+  <section class="formside">
+    <div class="wrap" id="wrap">
+      <div class="brand"><span class="mark"><svg width="18" height="18"><use href="#drop"/></svg></span>Afon Plumbing &amp; Heating</div>
+      <div class="head">
+        <h1>Sign in to your portal</h1>
+        <p class="lead">Welcome back. Enter your details to see your jobs and invoices.</p>
+      </div>
+      <div class="socials">
+        <button class="btn" type="button" data-social="Google"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><path d="M12 12h8"/></svg>Google</button>
+        <button class="btn" type="button" data-social="Apple"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 6.5c1.5-2 3.8-2 3.8-2s.4 2.3-1.3 3.6C13.4 9 12 8.6 12 8.6s-1.4.4-2.5-.5C7.8 6.8 8.2 4.5 8.2 4.5S10.5 4.5 12 6.5zM12 9c2.5 0 3.5-1 5-1 1 0 2 .5 2.500 1.200-2.700 1.500-2.300 5 .5 6.200-.8 2.300-2.200 4.600-4 4.600-1.200 0-1.600-.7-3-.7s-1.800.7-3 .7c-2 0-4.500-3.500-4.500-7C5.500 9.500 8 8 9.500 8c1.500 0 1.800 1 2.500 1z"/></svg>Apple</button>
+      </div>
+      <div class="or">or sign in with email</div>
+      <form id="f" novalidate>
+        <div class="field">
+          <label class="lab" for="email">Email address</label>
+          <div class="inp"><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.co.uk" aria-describedby="email-err"><svg class="tick" aria-hidden="true"><use href="#chk"/></svg></div>
+          <p class="err" id="email-err" role="alert"><svg><use href="#warn"/></svg><span></span></p>
+        </div>
+        <div class="field">
+          <div class="lab"><label for="pw">Password</label><a href="#" id="forgot">Forgotten password?</a></div>
+          <div class="inp">
+            <input id="pw" name="pw" type="password" autocomplete="current-password" placeholder="Enter your password" aria-describedby="pw-err">
+            <button class="eye" type="button" id="eye" aria-label="Show password" aria-pressed="false" aria-controls="pw">
+              <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.900 5.200A10 10 0 0 1 12 5c6.400 0 10 7 10 7a17 17 0 0 1-3.100 4M6.500 6.600C3.700 8.400 2 12 2 12s3.600 7 10 7a9.700 9.700 0 0 0 4-.9M3 3l18 18M10 10a3 3 0 0 0 4 4"/></svg>
+            </button>
+          </div>
+          <p class="err" id="pw-err" role="alert"><svg><use href="#warn"/></svg><span></span></p>
+        </div>
+        <label class="remember"><input type="checkbox" id="rem" checked><span class="box"><svg><use href="#chk"/></svg></span>Remember me on this device</label>
+        <button class="go" type="submit" id="go"><span class="spin" aria-hidden="true"></span><span id="golabel">Sign in</span></button>
+      </form>
+      <p class="foot">New customer? <a href="#">Ask us for an invite</a></p>
+      <div class="done" id="done" role="status" tabindex="-1">
+        <div class="bigtick"><svg><use href="#chk"/></svg></div>
+        <h2>You are signed in</h2>
+        <p>Taking you to your jobs and invoices.</p>
+        <button class="btn" type="button" id="again">Sign out of demo</button>
+      </div>
+      <div class="sr" aria-live="polite" id="live"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var email = $('#email'), pw = $('#pw'), eye = $('#eye'), f = $('#f'), go = $('#go'), label = $('#golabel');
+  var wrap = $('#wrap'), live = $('#live'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sample = 'sian.roberts@btinternet.com', auto = true, timer = 0, busy = false;
+  var re = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setErr(input, msg) {
+    var p = $('#' + input.id + '-err');
+    p.querySelector('span').textContent = msg || '';
+    p.classList.toggle('show', !!msg);
+    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
+  function checkEmail(show) {
+    var v = email.value.trim(), ok = re.test(v);
+    email.classList.toggle('valid', ok);
+    if (ok) { setErr(email); return true; }
+    if (show) setErr(email, v ? 'That email address does not look right.' : 'Enter the email address you gave us.');
+    return false;
+  }
+  function checkPw(show) {
+    var v = pw.value;
+    if (v.length >= 8) { setErr(pw); return true; }
+    if (show) setErr(pw, v ? 'Passwords are at least 8 characters.' : 'Enter your password.');
+    return false;
+  }
+
+  function stopAuto() {
+    if (!auto) return;
+    auto = false; clearTimeout(timer);
+    if (email.value === sample.slice(0, email.value.length) || email.classList.contains('valid')) { email.value = ''; email.classList.remove('valid'); setErr(email); }
+  }
+  function loop(i) {
+    if (!auto) return;
+    if (i <= sample.length) {
+      email.value = sample.slice(0, i);
+      timer = setTimeout(function () { loop(i + 1); }, reduce ? 30 : 70);
+    } else {
+      email.classList.add('valid');
+      timer = setTimeout(function () {
+        email.classList.remove('valid');
+        timer = setTimeout(function () { email.value = ''; loop(0); }, 600);
+      }, 1800);
+    }
+  }
+  ['focusin', 'pointerdown', 'keydown'].forEach(function (ev) { wrap.addEventListener(ev, stopAuto, true); });
+  timer = setTimeout(function () { loop(0); }, 300);
+
+  email.addEventListener('blur', function () { if (email.value) checkEmail(true); });
+  email.addEventListener('input', function () { if (!auto) { var ok = re.test(email.value.trim()); email.classList.toggle('valid', ok); if (ok) setErr(email); } });
+  pw.addEventListener('input', function () { if (pw.value.length >= 8) setErr(pw); });
+  pw.addEventListener('blur', function () { if (pw.value) checkPw(true); });
+
+  eye.addEventListener('click', function () {
+    var show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', show);
+    eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    var a = checkEmail(true), b = checkPw(true);
+    if (!a) { email.focus(); return; }
+    if (!b) { pw.focus(); return; }
+    busy = true; go.setAttribute('aria-busy', 'true'); label.textContent = 'Signing in';
+    live.textContent = 'Signing in';
+    setTimeout(function () {
+      busy = false; go.removeAttribute('aria-busy'); label.textContent = 'Sign in';
+      wrap.classList.add('is-done');
+      live.textContent = 'You are signed in';
+      $('#done').focus();
+    }, 1400);
+  });
+
+  document.querySelectorAll('[data-social]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      email.value = ''; email.classList.remove('valid');
+      live.textContent = 'Demo only: ' + b.dataset.social + ' sign-in would open here.';
+    });
+  });
+  $('#forgot').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!re.test(email.value.trim())) { checkEmail(true); email.focus(); return; }
+    live.textContent = 'We have emailed a reset link to ' + email.value.trim();
+  });
+  $('#again').addEventListener('click', function () {
+    wrap.classList.remove('is-done'); pw.value = ''; email.focus();
+  });
+})();
+</script>
+</body>
+</html>

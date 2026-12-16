@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated stepper: book a bike service</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #141a24;
+  --muted: #5d6675;
+  --surface: #f4f6fa;
+  --card: #fff;
+  --line: #e1e5ec;
+  --accent: #225bff;
+  --accent-soft: #e6edff;
+  --accent-ink: #fff;
+  --radius: 16px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); display: grid; place-items: center; padding: 16px; min-height: 100dvh; height: 100dvh; overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+.card { width: 100%; max-width: 760px; max-height: 100%; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 24px; overflow: auto; }
+.head h1 { margin: 0; font-size: 18px; letter-spacing: -.01em; }
+.head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.track { display: flex; align-items: center; }
+.step { display: flex; align-items: center; flex: 1; min-width: 0; }
+.step:last-child { flex: none; }
+.dot { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--line); background: var(--card); color: var(--muted); font-weight: 600; font-size: 14px; display: grid; place-items: center; cursor: pointer; transition: background calc(.25s * var(--speed)) ease-out, border-color calc(.25s * var(--speed)) ease-out, color calc(.25s * var(--speed)) ease-out, transform calc(.25s * var(--speed)) ease-out; }
+.dot:active { transform: scale(.92); }
+.dot:focus-visible, .btn:focus-visible, .opt:focus-within, .chip:focus-visible, .field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.step.active .dot, .step.done .dot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.dot .num, .dot svg { grid-area: 1 / 1; transition: opacity calc(.2s * var(--speed)) ease-out, transform calc(.25s * var(--speed)) cubic-bezier(.3,1.4,.5,1); }
+.dot svg { width: 20px; height: 20px; opacity: 0; transform: scale(.5); }
+.step.done .dot svg { opacity: 1; transform: scale(1); }
+.step.done .dot .num { opacity: 0; transform: scale(.5); }
+.dot .ring { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; pointer-events: none; }
+.step.pulse .dot .ring { animation: ring calc(.6s * var(--speed)) cubic-bezier(.23,1,.32,1); }
+@keyframes ring { from { opacity: .5; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } }
+.label { margin-left: 8px; min-width: 0; }
+.label b { display: block; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; transition: color .2s; }
+.label small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.step.active .label b { color: var(--ink); }
+.bar { flex: 1; height: 2px; margin: 0 8px; border-radius: 2px; background: var(--line); overflow: hidden; min-width: 8px; }
+.bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform calc(.35s * var(--speed)) cubic-bezier(.2,.7,.2,1); }
+.step.done .bar i { transform: scaleX(1); }
+.panel { flex: 1; min-height: 168px; position: relative; }
+.pane { animation: in calc(.3s * var(--speed)) cubic-bezier(.2,.7,.2,1) both; }
+.pane.back { --dx: -20px; }
+.pane { --dx: 20px; }
+@keyframes in { from { opacity: 0; transform: translateX(var(--dx)); } to { opacity: 1; transform: none; } }
+.pane h2 { margin: 0 0 12px; font-size: 15px; }
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.opt { position: relative; border: 1px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; display: grid; gap: 4px; transition: border-color .15s, background .15s; }
+.opt:hover { border-color: var(--accent); }
+.opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.opt svg { width: 28px; height: 28px; color: var(--accent); }
+.opt b { font-size: 13px; }
+.opt span { font-size: 12px; color: var(--muted); }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.days { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 8px 16px; cursor: pointer; text-align: center; transition: border-color .15s, background .15s; min-width: 72px; }
+.chip b { display: block; font-size: 15px; }
+.chip span { font-size: 12px; color: var(--muted); }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.chip[disabled] { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: grid; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+.field input { height: 40px; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; background: var(--card); color: var(--ink); font-weight: 400; font-size: 14px; }
+.sum { margin: 0; display: grid; gap: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.sum div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 16px; font-size: 14px; border-top: 1px solid var(--line); }
+.sum div:first-child { border-top: 0; }
+.sum dt { color: var(--muted); }
+.sum dd { margin: 0; font-weight: 600; text-align: right; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hint { font-size: 12px; color: var(--muted); }
+.btns { display: flex; gap: 8px; }
+.btn { height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-weight: 600; font-size: 14px; cursor: pointer; transition: background .15s, transform .15s; }
+.btn:hover { background: var(--surface); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn[disabled] { opacity: .4; pointer-events: none; }
+@media (max-width: 860px) {
+  .card { padding: 16px; gap: 16px; }
+  .label small { display: none; }
+}
+@media (max-width: 560px) {
+  .label { display: none; }
+  .opts { grid-template-columns: 1fr; }
+  .opt { grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; }
+  .opt svg { grid-row: span 2; }
+  .fields { grid-template-columns: 1fr; }
+  .hint { display: none; }
+  .foot { justify-content: flex-end; }
+}
+@media (max-height: 460px) { .opt svg { display: none; } .panel { min-height: 0; } .card { gap: 16px; } }
+@media (prefers-reduced-motion: reduce) {
+  .pane { animation: fade .2s linear both; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .step.pulse .dot .ring { animation: none; }
+  .dot, .dot .num, .dot svg, .bar i { transition: none; }
+}
+</style>
+</head>
+<body>
+<section class="card" aria-label="Book a service">
+  <div class="head">
+    <h1>Book a service at Eryri Cycle Works</h1>
+    <p>Betws-y-Coed. Usually back with you the same day.</p>
+  </div>
+  <div class="track" role="tablist" aria-label="Booking steps" id="track"></div>
+  <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+  <div class="foot">
+    <span class="hint" id="hint">Press a step number to jump to it.</span>
+    <div class="btns">
+      <button class="btn" id="back" type="button">Back</button>
+      <button class="btn primary" id="next" type="button">Next</button>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var steps = [
+    { label: "Your bike", desc: "What needs a look" },
+    { label: "Pick a day", desc: "Drop-off slot" },
+    { label: "Your details", desc: "So we can ring you" },
+    { label: "Confirm", desc: "Check and book" }
+  ];
+  var bikes = [
+    { id: "mtb", name: "Mountain bike", note: "Full service, from £85" },
+    { id: "road", name: "Road bike", note: "Standard service, from £65" },
+    { id: "ebike", name: "Electric bike", note: "Motor check, from £95" }
+  ];
+  var days = [["Mon","18 Jan"],["Tue","19 Jan"],["Wed","20 Jan"],["Thu","21 Jan"],["Fri","22 Jan"],["Sat","23 Jan"]];
+  var state = { step: 0, bike: "mtb", day: 2, name: "Gwen Pritchard", phone: "07700 900123" };
+  var dir = 1, timer = null, auto = true;
+  var track = document.getElementById("track"), panel = document.getElementById("panel");
+  var back = document.getElementById("back"), next = document.getElementById("next"), hint = document.getElementById("hint");
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
+  var BIKE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17l4-9h5l4 9M9.5 8L12 17M14 5h3"/></svg>';
+  var prev = -1;
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function buildTrack() {
+    track.innerHTML = steps.map(function (s, i) {
+      return '<div class="step" data-i="' + i + '"><button class="dot" type="button" role="tab" id="tab' + i + '" aria-controls="panel"><span class="ring"></span><span class="num">' + (i + 1) + '</span>' + CHECK + '</button>' +
+        '<div class="label"><b>' + s.label + '</b><small>' + s.desc + '</small></div>' +
+        (i < steps.length - 1 ? '<div class="bar"><i></i></div>' : '') + '</div>';
+    }).join("");
+  }
+
+  function paintTrack() {
+    Array.prototype.forEach.call(track.children, function (el, i) {
+      var active = i === state.step, done = i < state.step;
+      el.classList.toggle("active", active);
+      el.classList.toggle("done", done);
+      var dot = el.querySelector(".dot");
+      dot.setAttribute("aria-selected", active);
+      dot.tabIndex = active ? 0 : -1;
+      dot.setAttribute("aria-label", "Step " + (i + 1) + ": " + steps[i].label + (done ? ", completed" : "") + (active ? ", current" : ""));
+      if (active && prev !== state.step) { el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
+    });
+  }
+
+  function paneHTML() {
+    var s = state.step;
+    if (s === 0) return '<h2>Which bike is coming in?</h2><div class="opts">' + bikes.map(function (b) {
+      return '<label class="opt">' + BIKE + '<input type="radio" name="bike" value="' + b.id + '"' + (state.bike === b.id ? " checked" : "") + '><b>' + b.name + '</b><span>' + b.note + '</span></label>';
+    }).join("") + '</div>';
+    if (s === 1) return '<h2>Pick a drop-off day</h2><div class="days" role="group" aria-label="Days">' + days.map(function (d, i) {
+      var off = i === 4;
+      return '<button type="button" class="chip" data-day="' + i + '" aria-pressed="' + (state.day === i) + '"' + (off ? " disabled" : "") + '><b>' + d[0] + '</b><span>' + (off ? "Full" : d[1]) + '</span></button>';
+    }).join("") + '</div>';
+    if (s === 2) return '<h2>Where do we reach you?</h2><div class="fields"><label class="field">Name<input name="name" autocomplete="name" value="' + esc(state.name) + '"></label><label class="field">Phone<input name="phone" autocomplete="tel" inputmode="tel" value="' + esc(state.phone) + '"></label></div>';
+    var b = bikes.filter(function (x) { return x.id === state.bike; })[0], d = days[state.day];
+    return '<h2>Everything look right?</h2><dl class="sum"><div><dt>Bike</dt><dd>' + b.name + '</dd></div><div><dt>Drop-off</dt><dd>' + d[0] + " " + d[1] + ', 8:30 to 10:00</dd></div><div><dt>Name</dt><dd>' + esc(state.name) + '</dd></div><div><dt>Phone</dt><dd>' + esc(state.phone) + '</dd></div></dl>';
+  }
+
+  function render() {
+    paintTrack();
+    if (prev !== state.step) {
+      panel.innerHTML = '<div class="pane' + (dir < 0 ? " back" : "") + '">' + paneHTML() + '</div>';
+      panel.setAttribute("aria-labelledby", "tab" + state.step);
+    }
+    prev = state.step;
+    back.disabled = state.step === 0; next.disabled = false;
+    next.textContent = state.step === steps.length - 1 ? "Book service" : "Next";
+  }
+
+  function go(n) {
+    if (n < 0 || n >= steps.length) return;
+    dir = n >= state.step ? 1 : -1;
+    state.step = n;
+    render();
+  }
+
+  function stop() {
+    if (!auto) return;
+    auto = false; clearInterval(timer);
+    hint.textContent = "Press a step number to jump to it.";
+  }
+
+  function start() {
+    hint.textContent = "Playing a demo. Click anything to take over.";
+    setTimeout(function () {
+      if (!auto) return;
+      tick();
+      timer = setInterval(tick, 2000);
+    }, 1700);
+  }
+  function tick() { go(state.step === steps.length - 1 ? 0 : state.step + 1); }
+
+  track.addEventListener("click", function (e) {
+    var st = e.target.closest(".step"); if (!st) return;
+    stop(); go(+st.dataset.i);
+  });
+  track.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "ArrowRight" || k === "ArrowLeft") {
+      e.preventDefault(); stop();
+      go(state.step + (k === "ArrowRight" ? 1 : -1));
+      document.getElementById("tab" + state.step).focus();
+    }
+  });
+  back.addEventListener("click", function () { stop(); go(state.step - 1); });
+  next.addEventListener("click", function () {
+    stop();
+    if (state.step === steps.length - 1) { next.textContent = "Booked, thanks"; next.disabled = true; hint.textContent = "Demo only: nothing was sent."; return; }
+    go(state.step + 1);
+  });
+  panel.addEventListener("click", function (e) {
+    var c = e.target.closest(".chip");
+    if (c) { stop(); state.day = +c.dataset.day; Array.prototype.forEach.call(panel.querySelectorAll(".chip"), function (x) { x.setAttribute("aria-pressed", x === c); }); }
+  });
+  panel.addEventListener("change", function (e) { stop(); if (e.target.name === "bike") state.bike = e.target.value; });
+  panel.addEventListener("input", function (e) { stop(); if (e.target.name === "name") state.name = e.target.value; if (e.target.name === "phone") state.phone = e.target.value; });
+  panel.addEventListener("pointerdown", stop);
+
+  buildTrack(); render(); start();
+})();
+</script>
+</body>
+</html>

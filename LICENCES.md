@@ -58,6 +58,7 @@ Source, licence and original copyright for every item:
 - **btn-009** Like heart toggle: uiverse (https://uiverse.io/LilaRest/loud-walrus-26), MIT. Copyright (c) 2023 Uiverse.io
 - **btn-010** Copy to clipboard with tooltip: uiverse (https://uiverse.io/Galahhad/kind-cheetah-52), MIT. Copyright (c) 2023 Uiverse.io
 - **btn-011** Waiting list text-swap toggle: animata (https://animata.design/docs/button/animated-follow-button), MIT. Copyright (c) Animata
+- **btn-012** Pixel-border 8-bit buttons: 8bitcn (https://github.com/TheOrcDev/8bitcn-ui/blob/main/components/ui/8bit/button.tsx), MIT. Copyright (c) 2025 8bitcn
 - **bg-001** Retro perspective grid: magicui (https://magicui.design/docs/components/retro-grid), MIT. Copyright (c) Magic UI
 - **bg-002** Flickering grid: magicui (https://magicui.design/docs/components/flickering-grid), MIT. Copyright (c) Magic UI
 - **bg-003** Animated grid pattern: magicui (https://magicui.design/docs/components/animated-grid-pattern), MIT. Copyright (c) Magic UI
@@ -80,6 +81,20 @@ Source, licence and original copyright for every item:
 - **review-009** Bento review grid with featured quote: hyperui (https://github.com/markmead/hyperui/blob/main/public/examples/marketing/testimonials/2.html), MIT. Copyright (c) Mark Mead
 - **review-010** Review list with filter chips and owner replies: hyperui (https://github.com/markmead/hyperui/blob/main/public/examples/marketing/testimonials/3.html), MIT. Copyright (c) Mark Mead
 - **review-011** Snap-scroll review carousel with arrows and progress: hyperui (https://github.com/markmead/hyperui/blob/main/public/examples/marketing/testimonials/2.html), MIT. Copyright (c) Mark Mead
+- **stat-001** KPI stat tiles with sparklines and progress ring: boardui (https://github.com/BoardUI/boardui/blob/main/components/application/dashboard/stat-cards.tsx), MIT. Copyright (c) 2026 Mertcan Dundar Esmergul (BoardUI)
+- **chart-001** Revenue chart card with period tabs: boardui (https://github.com/BoardUI/boardui/blob/main/components/application/dashboard/revenue-chart-card.tsx), MIT. Copyright (c) 2026 Mertcan Dundar Esmergul (BoardUI)
 - **table-001** Data table with sorting, selection and pages: astryx (https://github.com/meta/astryx/tree/main/packages/core/src/Table), MIT. Copyright (c) 2026 Meta Platforms, Inc.
 - **chat-001** AI chat with tool calls and streaming reply: astryx (https://github.com/meta/astryx/tree/main/packages/core/src/Chat), MIT. Copyright (c) 2026 Meta Platforms, Inc.
+- **card-001** Swipeable card deck (save or skip): smoothui (https://github.com/educlopez/smoothui/tree/main/packages/smoothui/components/card-swipe-deck), MIT. Copyright (c) 2024 Eduardo Calvo
 - **sidebar-001** App layout with collapsible side nav and phone drawer: astryx (https://github.com/meta/astryx/tree/main/packages/core/src/AppShell), MIT. Copyright (c) 2026 Meta Platforms, Inc.
+- **toast-001** Stacked toasts that fan out into a list: bencho (https://github.com/cabralorenzo/bencho/blob/main/blocks/toast-stack/ToastStack.tsx), MIT. Copyright (c) 2026 Lorenzo Cabra
+- **nav-001** Glass dock with magnify-on-hover: vengeance-ui (https://github.com/Ashutoshx11/VengeanceUI/blob/main/src/components/ui/glass-dock.tsx), MIT. Copyright (c) 2025-2026 Ashutoshx7
+- **faq-001** FAQ accordion with side bar: vengeance-ui (https://github.com/Ashutoshx11/VengeanceUI/blob/main/src/components/ui/faq-accordion.tsx), MIT. Copyright (c) 2025-2026 Ashutoshx7
+- **gallery-001** Draggable snapping gallery with infinite loop: smooothy (https://github.com/vallafederico/smooothy/blob/master/package/src/core.ts), MIT. Copyright (c) 2025 vallafederico
+- **steps-001** Animated stepper with sliding panels: smoothui (https://github.com/educlopez/smoothui/tree/main/packages/smoothui/components/animated-stepper), MIT. Copyright (c) 2024 Eduardo Calvo
+- **form-001** Sign-up input that bursts into particles: spell-ui (https://github.com/xxtomm/spell-ui/blob/main/registry/spell-ui/exploding-input.tsx), MIT. Copyright (c) 2025 Spell UI
+- **tabs-001** Tabs with sliding indicator (line, subtle, enclosed): park-ui (https://github.com/chakra-ui/park-ui/blob/main/packages/preset/src/recipes/tabs.ts), MIT. Copyright (c) 2025 cschroeter
+- **toggle-001** Animated checkbox with self-drawing tick and strike-through: spell-ui (https://github.com/xxtomm/spell-ui/blob/main/registry/spell-ui/animated-checkbox.tsx), MIT. Copyright (c) 2025 Spell UI
+- **signin-001** Client portal sign-in with show/hide password and social buttons: blocks-so (https://github.com/ephraimduncan/blocks/blob/main/content/components/login/login-08.tsx), MIT. Copyright (c) 2025 Ephraim Duncan
+- **upload-001** Animated file upload drop zone: smoothui (https://github.com/educlopez/smoothui/tree/main/packages/smoothui/components/animated-file-upload), MIT. Copyright (c) 2024 Eduardo Calvo
+- **counter-001** Stats counter with rolling digits: vengeance-ui (https://github.com/Ashutoshx11/VengeanceUI/blob/main/src/components/ui/stats-counter.tsx), MIT. Copyright (c) 2025-2026 Ashutoshx7

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draggable snapping gallery with infinite loop</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #1d2a2a;
+  --muted: #4d5a58;
+  --surface: #eef1ec;
+  --card: #fbfcfa;
+  --line: #d9dfd8;
+  --accent: #1f6b5c;
+  --accent-soft: #dcebe6;
+  --accent-ink: #fff;
+  --radius: 24px;
+  --speed: 1;
+  --slide-w: clamp(220px, 46%, 440px);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); overflow: hidden; }
+button { font: inherit; color: inherit; }
+.gallery { height: 100dvh; display: flex; flex-direction: column; padding: 16px 0; gap: 12px; }
+.head, .foot { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 24px; }
+.head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.mark { flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; }
+.mark svg { width: 18px; height: 18px; }
+.brand b { font-size: 15px; display: block; line-height: 1.2; }
+.brand span { font-size: 12px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hint { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.stage { flex: 1; min-height: 0; position: relative; outline: none; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.stage.dragging { cursor: grabbing; }
+.stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.slide { position: absolute; top: 0; bottom: 0; left: 50%; width: var(--slide-w); margin-left: calc(var(--slide-w) / -2); padding: 0 8px; will-change: transform; }
+.card { height: 100%; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; overflow: hidden; transform-origin: 50% 50%; }
+.art { position: relative; flex: 1; min-height: 0; border-radius: calc(var(--radius) - 8px); overflow: hidden; background: var(--tone, #cfe0d8); }
+.layer { position: absolute; top: 0; bottom: 0; left: -70%; width: 240%; will-change: transform; }
+.layer svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.badge { position: absolute; left: 12px; top: 12px; z-index: 2; height: 24px; padding: 0 12px; border-radius: 999px; background: rgba(251,252,250,.92); color: var(--ink); font-size: 12px; font-weight: 600; display: flex; align-items: center; }
+.info { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 8px 8px; }
+.info > div:first-child { min-width: 0; }
+.info h2 { margin: 0; font-size: 16px; line-height: 1.25; }
+.info p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.price { flex: none; white-space: nowrap; text-align: right; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.price small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+.foot { flex: none; display: flex; align-items: center; gap: 16px; }
+.count { flex: none; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 48px; }
+.count span { color: var(--muted); font-weight: 500; }
+.bar { flex: 1; height: 4px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 100%; background: var(--accent); border-radius: inherit; transform-origin: 0 50%; transform: scaleX(.17); will-change: transform; }
+.nav { flex: none; display: flex; gap: 8px; }
+.nav button { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background calc(.15s * var(--speed)), border-color calc(.15s * var(--speed)), color calc(.15s * var(--speed)), transform calc(.15s * var(--speed)); }
+.nav button:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.nav button:active { transform: scale(.94); }
+.nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.nav svg { width: 18px; height: 18px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 860px) {
+  .gallery { padding: 12px 0; gap: 12px; }
+  .head, .foot { padding-inline: 16px; }
+  .hint { display: none; }
+  :root { --slide-w: clamp(200px, 76%, 400px); }
+}
+@media (max-height: 460px) {
+  .info p { display: none; }
+  .head .brand span { display: none; }
+  .gallery { gap: 8px; padding-block: 12px; }
+  .info h2 { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav button { transition: none; }
+  .nav button:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<section class="gallery" aria-roledescription="carousel" aria-label="Rooms at Bryn Teg Guest House">
+  <header class="head">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 6-11 4 7 3-4 5 8z"/></svg></div>
+      <div><b>Bryn Teg Guest House</b><span>Bed and breakfast, Betws-y-Coed</span></div>
+    </div>
+    <div class="hint">Drag, scroll or use the arrow keys</div>
+  </header>
+  <div class="stage" id="stage" tabindex="0" aria-label="Rooms. Use the left and right arrow keys to move between them."></div>
+  <footer class="foot">
+    <div class="count" aria-hidden="true"><b id="cur">1</b> <span>/ <span id="tot">6</span></span></div>
+    <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+    <div class="nav">
+      <button type="button" id="prev" aria-label="Previous room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button type="button" id="next" aria-label="Next room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </footer>
+  <div class="sr" id="live" aria-live="polite"></div>
+</section>
+<script>
+(function () {
+  // Rebuilt from smooothy's Core: a continuous `target` that drag, wheel and
+  // buttons push around, a damped `current` that chases it, snapping to whole
+  // slides, and symmetricMod wrapping each slide's position for the infinite loop.
+  var ROOMS = [
+    { name: "Snowdon View", tag: "Double", blurb: "King bed, a window seat and the whole ridge at breakfast.", price: 95, tone: "#d6e4ea", sky: "#cfe0ea", far: "#8fa9b8", mid: "#5f8a8e", near: "#2f5f55", sun: "#f4e3b5", motif: "peak" },
+    { name: "The Harbour Room", tag: "Twin", blurb: "Two singles, sea air and the fishing boats below.", price: 88, tone: "#f1e3cf", sky: "#f4e6d0", far: "#9fc0c8", mid: "#4f8794", near: "#2a5c6b", sun: "#f2b872", motif: "sea" },
+    { name: "Slate Loft", tag: "Family", blurb: "Sleeps four under the old slate beams, with a small kitchen.", price: 118, tone: "#dcdfe2", sky: "#dfe3e6", far: "#9aa4ac", mid: "#6c7881", near: "#3e4a55", sun: "#f1efe6", motif: "roof" },
+    { name: "Garden Suite", tag: "Suite", blurb: "Ground floor, private patio and a deep bath for two.", price: 126, tone: "#dbe8d3", sky: "#e4efd9", far: "#a9c79a", mid: "#6fa06a", near: "#356b45", sun: "#f6e9a8", motif: "tree" },
+    { name: "Cwm Single", tag: "Single", blurb: "Quiet, compact and warm, with a desk and a proper kettle.", price: 64, tone: "#efdcd2", sky: "#f2e0d5", far: "#d4a898", mid: "#a96f62", near: "#6d4140", sun: "#f8efd8", motif: "bed" },
+    { name: "The Tower Room", tag: "Double", blurb: "Round walls, a four-poster and views down the valley.", price: 110, tone: "#e3dcec", sky: "#e6e0ee", far: "#b3a8c4", mid: "#7f7499", near: "#4a4366", sun: "#f5ead2", motif: "tower" }
+  ];
+  var N = ROOMS.length;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function symMod(n, m) { return ((((n % m) + m * 1.5) % m) - m * 0.5); }
+  function damp(a, b, lambda, dt) { return a + (b - a) * (1 - Math.exp(-lambda * dt)); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function sceneBack(r) {
+    return '<svg viewBox="-300 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<rect x="-400" y="-40" width="1400" height="480" fill="' + r.sky + '"/>' +
+      '<circle cx="410" cy="110" r="46" fill="' + r.sun + '"/>' +
+      '<path d="M-300 260 L0 260 L90 170 L150 215 L250 120 L350 220 L430 160 L520 230 L600 190 L900 190 V430 H-300Z" fill="' + r.far + '" stroke="' + r.far + '" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M-300 300 L0 300 Q120 230 240 275 T480 270 T600 285 L900 285 V430 H-300Z" fill="' + r.mid + '" stroke="' + r.mid + '" stroke-width="2" stroke-linejoin="round"/></svg>';
+  }
+  function sceneFront(r) {
+    var m = "";
+    if (r.motif === "peak") m = '<path d="M200 400 L310 210 L360 290 L395 240 L470 400Z" fill="' + r.near + '"/><path d="M310 210 L290 245 L312 238 L330 252Z" fill="#fff" opacity=".85"/>';
+    if (r.motif === "sea") m = '<path d="M-300 330 L0 330 Q75 310 150 330 T300 330 T450 330 T600 330 L900 330 V430 H-300Z" fill="' + r.near + '"/><path d="M260 330 L300 250 L340 330Z" fill="#fff" opacity=".9"/><path d="M300 250 V330" stroke="' + r.near + '" stroke-width="3"/>';
+    if (r.motif === "roof") m = '<path d="M130 400 V300 L300 190 L470 300 V400Z" fill="' + r.near + '"/><rect x="270" y="300" width="60" height="100" rx="4" fill="' + r.sun + '"/><rect x="215" y="285" width="34" height="34" rx="3" fill="' + r.sun + '" opacity=".8"/><rect x="351" y="285" width="34" height="34" rx="3" fill="' + r.sun + '" opacity=".8"/>';
+    if (r.motif === "tree") m = '<rect x="293" y="290" width="14" height="110" fill="#5b4a38"/><circle cx="300" cy="250" r="64" fill="' + r.near + '"/><circle cx="262" cy="280" r="40" fill="' + r.near + '"/><circle cx="342" cy="282" r="42" fill="' + r.near + '"/><path d="M-300 360 L0 360 Q150 335 300 360 T600 355 L900 355 V430 H-300Z" fill="' + r.near + '" opacity=".7"/>';
+    if (r.motif === "bed") m = '<rect x="170" y="290" width="260" height="70" rx="10" fill="' + r.near + '"/><rect x="170" y="250" width="22" height="110" rx="6" fill="' + r.near + '"/><rect x="200" y="268" width="70" height="30" rx="12" fill="' + r.sun + '"/><rect x="170" y="320" width="260" height="40" rx="8" fill="' + r.mid + '"/><rect x="200" y="360" width="10" height="28" fill="' + r.near + '"/><rect x="390" y="360" width="10" height="28" fill="' + r.near + '"/>';
+    if (r.motif === "tower") m = '<rect x="250" y="190" width="100" height="210" fill="' + r.near + '"/><path d="M240 190 L300 130 L360 190Z" fill="' + r.near + '"/><path d="M240 190 H360 M250 160 H350" stroke="' + r.near + '" stroke-width="0"/><rect x="288" y="225" width="24" height="42" rx="12" fill="' + r.sun + '"/><rect x="288" y="305" width="24" height="95" rx="3" fill="' + r.sun + '" opacity=".8"/>';
+    return '<svg viewBox="-300 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' + m + '</svg>';
+  }
+
+  var stage = document.getElementById("stage");
+  var els = ROOMS.map(function (r, i) {
+    var s = document.createElement("div");
+    s.className = "slide";
+    s.setAttribute("role", "group");
+    s.setAttribute("aria-roledescription", "slide");
+    s.setAttribute("aria-label", (i + 1) + " of " + N + ": " + r.name);
+    s.innerHTML =
+      '<div class="card"><div class="art" style="--tone:' + r.tone + '">' +
+      '<span class="badge">' + esc(r.tag) + '</span>' +
+      '<div class="layer back">' + sceneBack(r) + '</div>' +
+      '<div class="layer front">' + sceneFront(r) + '</div></div>' +
+      '<div class="info"><div><h2>' + esc(r.name) + '</h2><p>' + esc(r.blurb) + '</p></div>' +
+      '<div class="price">&pound;' + r.price + '<small>per night</small></div></div></div>';
+    stage.appendChild(s);
+    return { root: s, card: s.firstChild, info: s.querySelector(".info"), back: s.querySelector(".back"), front: s.querySelector(".front") };
+  });
+
+  var cur = document.getElementById("cur"), fill = document.getElementById("fill"), live = document.getElementById("live");
+  document.getElementById("tot").textContent = N;
+
+  var current = 0, target = 0, lspeed = 0;
+  var width = 1, dragging = false, moved = 0, startX = 0, startTarget = 0, lastX = 0, lastT = 0, vel = 0;
+  var slide = 0, auto = true, timers = [];
+
+  var narrow = false;
+  function measure() { width = els[0].root.getBoundingClientRect().width || 1; narrow = stage.clientWidth <= 520; }
+  function stopAuto() { if (!auto) return; auto = false; timers.forEach(clearTimeout); timers.forEach(clearInterval); }
+
+  function setSlide(i) {
+    if (i === slide) return;
+    slide = i;
+    cur.textContent = i + 1;
+    if (!auto) live.textContent = ROOMS[i].name + ", " + (i + 1) + " of " + N;
+  }
+
+  function next() { target = Math.round(target - 1); }
+  function prev() { target = Math.round(target + 1); }
+  function goTo(i) { var k = Math.round(-target); var d = symMod(i - k, N); target = -(k + Math.round(d)); }
+
+  // pointer drag: delta in px converts to slide units, flick adds momentum on release
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.button > 0) return;
+    stopAuto();
+    dragging = true; moved = 0; vel = 0;
+    startX = lastX = e.clientX; startTarget = target; lastT = performance.now();
+    stage.classList.add("dragging");
+    try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  stage.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    var dx = e.clientX - startX;
+    moved = Math.max(moved, Math.abs(dx));
+    target = startTarget + dx / width;
+    var now = performance.now(), dt = Math.max(now - lastT, 1);
+    vel = vel * 0.7 + ((e.clientX - lastX) / width / dt * 1000) * 0.3;
+    lastX = e.clientX; lastT = now;
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    stage.classList.remove("dragging");
+    var flick = Math.max(-1, Math.min(1, vel * 0.25));
+    target = Math.round(target + flick);
+  }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+  stage.addEventListener("click", function (e) {
+    if (moved > 5) return;
+    var s = e.target.closest(".slide");
+    if (!s) return;
+    var i = els.findIndex(function (x) { return x.root === s; });
+    if (i > -1 && i !== slide) goTo(i);
+  });
+
+  // wheel / trackpad: horizontal delta nudges the target, snapping settles it
+  var wheelEnd;
+  stage.addEventListener("wheel", function (e) {
+    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
+    if (!d) return;
+    e.preventDefault();
+    stopAuto();
+    target -= d / width * 0.6;
+    clearTimeout(wheelEnd);
+    wheelEnd = setTimeout(function () { target = Math.round(target); }, 120);
+  }, { passive: false });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") { if (e.key === "Tab") stopAuto(); return; }
+    stopAuto();
+    if (e.key === "ArrowRight") next();
+    else if (e.key === "ArrowLeft") prev();
+    else if (e.key === "Home") goTo(0);
+    else goTo(N - 1);
+    e.preventDefault();
+  });
+  document.getElementById("next").addEventListener("click", function () { stopAuto(); next(); });
+  document.getElementById("prev").addEventListener("click", function () { stopAuto(); prev(); });
+
+  var prevTime = performance.now();
+  function frame(now) {
+    var dt = Math.min((now - prevTime) / 1000, 0.05); prevTime = now;
+    // snap pull while not dragging (smooothy's snapStrength)
+    if (!dragging) target += (Math.round(target) - target) * 0.1;
+    current = reduce ? target : damp(current, target, 1 / 0.3, dt);
+    if (Math.abs(current - target) < 0.0005) current = target;
+
+    var idx = ((Math.round(-current) % N) + N) % N;
+    setSlide(idx);
+
+    for (var i = 0; i < N; i++) {
+      var pos = symMod(current + i, N);       // 0 = centred, +-1 = neighbours
+      var a = Math.min(Math.abs(pos), 1);
+      var p = Math.max(-1.2, Math.min(1.2, pos));
+      var e = els[i];
+      e.info.style.opacity = narrow ? Math.max(0, 1 - a * 1.8).toFixed(3) : "";
+      e.root.style.transform = "translate3d(" + (pos * width).toFixed(2) + "px,0,0)";
+      e.card.style.transform = "scale(" + (1 - a * 0.1).toFixed(4) + ")";
+      e.card.style.opacity = Math.max(0.35, 1 - Math.max(0, Math.abs(pos) - 0.4) * 0.5).toFixed(3);
+      e.back.style.transform = "translate3d(" + (-p * width * 0.1).toFixed(2) + "px,0,0)";
+      e.front.style.transform = "translate3d(" + (-p * width * 0.22).toFixed(2) + "px,0,0)";
+      e.root.setAttribute("aria-hidden", i === idx ? "false" : "true");
+    }
+    var pr = ((-current % N) + N) % N / N;
+    fill.style.transform = "scaleX(" + (1 / N + pr * (1 - 1 / N)).toFixed(4) + ")";
+    requestAnimationFrame(frame);
+  }
+
+  measure();
+  new ResizeObserver(measure).observe(stage);
+  window.addEventListener("resize", measure);
+  requestAnimationFrame(function (t) { prevTime = t; frame(t); });
+
+  // auto demo: first step early, then every ~2 s until the visitor does anything
+  timers.push(setTimeout(function () {
+    if (!auto) return;
+    next();
+    timers.push(setInterval(function () { if (auto) next(); }, 2000));
+  }, 1200));
+})();
+</script>
+</body>
+</html>

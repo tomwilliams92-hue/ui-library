@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toast stack: café till alerts</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #141a24;
+  --muted: #586172;
+  --surface: #eceff4;
+  --card: #fff;
+  --line: #e1e5ec;
+  --accent: #2f6fed;
+  --accent-soft: #e6edff;
+  --accent-ink: #fff;
+  --success: #1f9d55;
+  --error: #e5484d;
+  --warning: #e09a12;
+  --radius: 20px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+.wrap { width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 16px; }
+.head { display: flex; flex-direction: column; gap: 4px; }
+h1 { font-size: 16px; line-height: 1.25; margin: 0; }
+.sub { font-size: 14px; color: var(--muted); margin: 0; text-wrap: pretty; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; min-height: 16px; }
+
+.tst { position: relative; width: 100%; --mute: color-mix(in srgb, var(--ink) 52%, var(--card)); --wash: color-mix(in srgb, var(--ink) 6%, var(--card)); }
+.toast { position: absolute; left: 0; top: 0; width: 100%; height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 12px 0 16px; border-radius: var(--radius); background: var(--card); transform-origin: 50% 0; will-change: transform, opacity; transition: background-color calc(.22s * var(--speed)) ease, box-shadow calc(.22s * var(--speed)) ease; }
+.tst:not([data-open]) .toast:not([data-front]) { background: var(--wash); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent); }
+.toast > * { transition: opacity calc(.22s * var(--speed)) ease; }
+.tst:not([data-open]) .toast:not([data-front]) > * { opacity: 0; }
+.icon { flex: none; display: grid; place-items: center; }
+.icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.toast[data-kind="success"] .icon { color: var(--success); }
+.toast[data-kind="error"] .icon { color: var(--error); }
+.toast[data-kind="warning"] .icon { color: var(--warning); }
+.toast[data-kind="info"] .icon { color: var(--mute); }
+.text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.text b { font-size: 14px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.01em; }
+.text span { font-size: 13px; line-height: 17px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.act { flex: none; height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--wash); color: inherit; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: scale calc(.16s * var(--speed)) cubic-bezier(.22,1,.36,1), background-color .16s; }
+.act:hover { background: var(--accent-soft); }
+.act:active { scale: .96; }
+.x { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 999px; background: none; color: var(--mute); cursor: pointer; transition: background-color .16s ease, color .16s ease; }
+.x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.x:hover { background: var(--wash); color: var(--ink); }
+.act:focus-visible, .x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 860px) {
+  .wrap { max-width: 960px; display: grid; grid-template-columns: minmax(0, 1fr) 440px; column-gap: 64px; row-gap: 16px; align-items: center; grid-template-rows: 1fr auto; }
+  .head { grid-column: 1; grid-row: 1; align-self: end; gap: 12px; }
+  .tst { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  .hint { grid-column: 1; grid-row: 2; align-self: start; }
+  h1 { font-size: 40px; letter-spacing: -.02em; }
+  .sub { font-size: 16px; line-height: 1.55; max-width: 24em; }
+}
+@media (min-width: 1100px) and (min-height: 700px) { .tst { zoom: 1.2; } .wrap { max-width: 1120px; grid-template-columns: minmax(0, 1fr) 528px; } h1 { font-size: 48px; } }
+@media (max-height: 460px) { body { padding: 16px; } .wrap { gap: 12px; } }
+@media (prefers-reduced-motion: reduce) { .toast, .toast > *, .act, .x { transition-duration: .01s; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head">
+    <h1>Till alerts</h1>
+    <p class="sub">Caffi'r Bont, Betws-y-Coed. Point at the stack to fan it out.</p>
+  </div>
+  <div class="tst" id="stack" role="region" aria-label="Notifications"></div>
+  <p class="hint" id="hint" aria-live="polite"></p>
+</main>
+<script>
+(function () {
+  var ICONS = {
+    success: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>',
+    info: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+    error: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></svg>',
+    warning: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></svg>'
+  };
+  var XICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+  var POOL = [
+    { kind: "error", title: "Card declined", body: "Table 4. Try another card.", action: "Retry" },
+    { kind: "info", title: "Mari booked a table", body: "Four people, Saturday 10:30." },
+    { kind: "success", title: "Order 214 is ready", body: "Two flat whites and a Welsh cake." },
+    { kind: "warning", title: "Oat milk is low", body: "Three cartons left until Friday." },
+    { kind: "success", title: "Dairy delivery arrived", body: "Checked in by Gwen at 8:05." }
+  ];
+  var H = 64, SHOWN = 3, PEEK = 14, GAP = 10;
+  var FH = SHOWN * H + (SHOWN - 1) * GAP;
+  var STACKH = H + (SHOWN - 1) * PEEK;
+  var root = document.getElementById("stack");
+  var hint = document.getElementById("hint");
+  root.style.height = FH + "px";
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var nextId = SHOWN, open = false, leaving = null, auto = true, timers = [], stack;
+  stack = POOL.slice(0, SHOWN).map(function (t, i) { return mk(t, i); });
+  stack.forEach(function (t) { root.appendChild(t.el); });
+  layout(true);
+
+  function mk(t, id) {
+    var o = { id: id, kind: t.kind, title: t.title, body: t.body, action: t.action, el: document.createElement("div") };
+    o.p = { y: 0, s: 1, x: 0, o: 0 }; o.v = { y: 0, s: 0, x: 0, o: 0 }; o.t = { y: 0, s: 1, x: 0, o: 1 };
+    o.el.className = "toast";
+    render(o);
+    return o;
+  }
+  function render(o) {
+    o.el.dataset.kind = o.kind;
+    o.el.innerHTML = '<span class="icon">' + ICONS[o.kind] + '</span><span class="text"><b></b><span></span></span>' +
+      (o.action ? '<button type="button" class="act"></button>' : '') +
+      '<button type="button" class="x">' + XICON + '</button>';
+    o.el.querySelector("b").textContent = o.title;
+    o.el.querySelector(".text span").textContent = o.body;
+    var a = o.el.querySelector(".act");
+    if (a) { a.textContent = o.action; a.addEventListener("click", function () { userAct(); retry(o); }); }
+    var x = o.el.querySelector(".x");
+    x.setAttribute("aria-label", "Dismiss " + o.title);
+    x.addEventListener("click", function () { userAct(); dismiss(o.id); });
+    syncFocus();
+  }
+  function place(k) {
+    if (open) return { y: (SHOWN - 1 - k) * (H + GAP), s: 1 };
+    var top = (FH - STACKH) / 2, d = Math.min(k, SHOWN - 1);
+    return { y: top + (SHOWN - 1 - d) * PEEK, s: 1 - d * 0.05 };
+  }
+  function layout(snap) {
+    stack.forEach(function (o, k) {
+      var p = place(k), front = k === 0;
+      o.el.style.zIndex = SHOWN - k;
+      if (front) o.el.setAttribute("data-front", ""); else o.el.removeAttribute("data-front");
+      if (o.out) { o.t.y = o.p.y; o.t.s = o.p.s; o.t.x = 60; o.t.o = 0; }
+      else { o.t.y = p.y; o.t.s = p.s; o.t.x = 0; o.t.o = 1; }
+      if (snap) { o.p = { y: o.t.y, s: o.t.s, x: 0, o: 1 }; draw(o); }
+    });
+    root.toggleAttribute("data-open", open);
+    syncFocus();
+    run();
+  }
+  function syncFocus() {
+    if (!stack) return;
+    stack.forEach(function (o, k) {
+      var vis = open || k === 0;
+      o.el.querySelectorAll("button").forEach(function (b) { b.tabIndex = vis ? 0 : -1; });
+      if (!vis) o.el.setAttribute("aria-hidden", "true"); else o.el.removeAttribute("aria-hidden");
+    });
+  }
+  function draw(o) {
+    o.el.style.transform = "translate(" + o.p.x + "px," + o.p.y + "px) scale(" + o.p.s + ")";
+    o.el.style.opacity = Math.max(0, Math.min(1, o.p.o));
+  }
+  /* one spring for every toast: a touch under critical, so it settles with a hint of give */
+  var raf = 0, last = 0;
+  function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  function tick(now) {
+    var dt = Math.min(0.032, (now - last) / 1000); last = now;
+    var k = 380, c = 34, moving = false;
+    stack.forEach(function (o) {
+      ["y", "s", "x"].forEach(function (a) {
+        var f = (k * (o.t[a] - o.p[a]) - c * o.v[a]) * (reduce ? 0 : 1);
+        if (reduce) { o.p[a] = o.t[a]; o.v[a] = 0; return; }
+        var sub = 2, h = dt / sub;
+        for (var i = 0; i < sub; i++) { f = k * (o.t[a] - o.p[a]) - c * o.v[a]; o.v[a] += f * h; o.p[a] += o.v[a] * h; }
+        if (Math.abs(o.t[a] - o.p[a]) > .01 || Math.abs(o.v[a]) > .01) moving = true; else { o.p[a] = o.t[a]; o.v[a] = 0; }
+      });
+      var d = o.t.o - o.p.o;
+      var step = dt / (o.out ? 0.22 : 0.25);
+      o.p.o += Math.max(-step, Math.min(step, d));
+      if (Math.abs(o.t.o - o.p.o) > .005) moving = true;
+      draw(o);
+    });
+    raf = moving ? requestAnimationFrame(tick) : 0;
+    if (!moving) last = 0;
+  }
+
+  function dismiss(id) {
+    if (leaving !== null) return;
+    var o = stack.filter(function (t) { return t.id === id; })[0];
+    if (!o) return;
+    leaving = id; o.out = true; layout(false);
+    timers.push(setTimeout(function () {
+      var n = nextId++, fresh = mk(POOL[n % POOL.length], n);
+      var oldFront = stack.filter(function (t) { return t.id !== id; });
+      stack = [fresh].concat(oldFront);
+      var fp = place(0);
+      fresh.p = { y: fp.y + 24, s: 1, x: 0, o: 0 };
+      root.insertBefore(fresh.el, root.firstChild);
+      o.el.remove();
+      leaving = null; layout(false);
+      hint.textContent = "";
+    }, reduce ? 20 : 220));
+  }
+  function retry(o) {
+    o.kind = "success"; o.title = "Payment complete"; o.body = "Table 4 has been charged."; o.action = undefined;
+    render(o);
+  }
+  function setOpen(v) { if (open === v) return; open = v; layout(false); }
+
+  /* hover is the whole frame: containment test, not enter/leave */
+  root.addEventListener("pointerover", function () { userAct(); setOpen(true); });
+  root.addEventListener("pointerout", function (e) { if (!e.relatedTarget || !root.contains(e.relatedTarget)) setOpen(false); });
+  root.addEventListener("focusin", function () { userAct(); setOpen(true); });
+  root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) setOpen(false); });
+  root.addEventListener("pointerdown", userAct);
+
+  /* auto demo: fan out, clear the front toast, gather back, repeat; stops on first interaction */
+  var step = 0, loopT;
+  function userAct() { if (!auto) return; auto = false; clearTimeout(loopT); }
+  function loop() {
+    if (!auto) return;
+    var seq = [
+      function () { setOpen(true); },
+      function () { dismiss(stack[0].id); },
+      function () { setOpen(false); },
+      function () { dismiss(stack[0].id); }
+    ];
+    seq[step++ % seq.length]();
+    loopT = setTimeout(loop, step === 1 ? 700 : 2000);
+  }
+  loopT = setTimeout(loop, 1000);
+})();
+</script>
+</body>
+</html>

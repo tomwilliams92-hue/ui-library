@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revenue chart card with period tabs</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #141a24;
+  --muted: #5d6675;
+  --surface: #f4f6fa;
+  --card: #fff;
+  --line: #e1e5ec;
+  --accent: #225bff;
+  --accent-soft: #e6edff;
+  --accent-ink: #fff;
+  --good: #166534;
+  --good-soft: #dcfce7;
+  --bad: #b42318;
+  --bad-soft: #fee4e2;
+  --radius: 16px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; min-height: 100dvh; font-family: var(--font); color: var(--ink); background: var(--surface); padding: 24px; display: flex; }
+.card { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; max-width: 960px; margin: auto; width: 100%; height: calc(100dvh - 48px); max-height: 520px; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.lbl { margin: 0; font-size: 14px; font-weight: 500; color: var(--muted); }
+.big { display: flex; align-items: center; gap: 8px; margin-top: 4px; flex-wrap: wrap; }
+.val { margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.chip { font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; background: var(--good-soft); color: var(--good); }
+.chip.down { background: var(--bad-soft); color: var(--bad); }
+.cmp { margin: 4px 0 0; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.tabs { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.tabs button { height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; font: 500 13px var(--font); color: var(--muted); cursor: pointer; transition: background calc(.18s * var(--speed)), color calc(.18s * var(--speed)); }
+.tabs button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.tabs button:focus-visible, .plot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); font-weight: 500; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.legend i.prev { background: #aab2c0; }
+.plot { position: relative; flex: 1; min-height: 0; border-radius: 8px; touch-action: pan-y; }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.tip { position: absolute; top: 0; left: 0; pointer-events: none; opacity: 0; transition: opacity calc(.15s * var(--speed)); background: var(--ink); color: #fff; border-radius: 8px; padding: 8px 12px; font-size: 12px; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; z-index: 2; }
+.tip.on { opacity: 1; }
+.tip b { display: block; font-size: 13px; }
+.tip span { color: #c7cdd9; }
+.halo { fill: var(--accent); opacity: .22; }
+.pt { fill: var(--accent); stroke: var(--card); stroke-width: 2; }
+.axis text { font: 600 12px var(--font); fill: #4a5465; }
+.cur-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.prev-line { fill: none; stroke: #aab2c0; stroke-width: 2; stroke-dasharray: 5 5; }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw calc(.6s * var(--speed)) cubic-bezier(.4,0,.2,1) forwards; }
+.area { fill: url(#fill); }
+.reveal { transform-box: fill-box; transform-origin: 0 0; transform: scaleX(0); animation: reveal calc(.6s * var(--speed)) cubic-bezier(.4,0,.2,1) forwards; }
+.prev-line { opacity: 0; animation: fade calc(.5s * var(--speed)) ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes reveal { to { transform: scaleX(1); } }
+@keyframes fade { to { opacity: 1; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 860px) { body { padding: 16px; } .card { height: calc(100dvh - 32px); } .side { align-items: flex-start; } .val { font-size: 28px; } }
+@media (prefers-reduced-motion: reduce) { .draw { animation: none; stroke-dashoffset: 0; } .prev-line { animation: none; opacity: 1; } .reveal { animation: none; transform: none; } .tip { transition: none; } }
+</style>
+</head>
+<body>
+<section class="card" aria-label="Takings">
+  <div class="head">
+    <div>
+      <p class="lbl" id="lbl">Takings this week</p>
+      <div class="big"><p class="val" id="val" aria-live="off">£0</p><span class="chip" id="chip">+0%</span></div>
+      <p class="cmp" id="cmp"></p>
+    </div>
+    <div class="side">
+      <div class="tabs" role="tablist" aria-label="Period" id="tabs">
+        <button role="tab" id="t-week" aria-selected="true" aria-controls="plot" data-p="week">Week</button>
+        <button role="tab" id="t-month" aria-selected="false" tabindex="-1" aria-controls="plot" data-p="month">Month</button>
+        <button role="tab" id="t-year" aria-selected="false" tabindex="-1" aria-controls="plot" data-p="year">Year</button>
+      </div>
+      <div class="legend"><span><i></i><b style="font-weight:500" id="l1">This week</b></span><span><i class="prev"></i><b style="font-weight:500" id="l2">Last week</b></span></div>
+    </div>
+  </div>
+  <div class="plot" id="plot" role="tabpanel" tabindex="0" aria-label="Takings chart. Use left and right arrow keys to move between points.">
+    <svg id="svg" aria-hidden="true"></svg>
+    <div class="tip" id="tip"></div>
+    <div class="sr" id="live" aria-live="polite"></div>
+  </div>
+</section>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var $ = function (id) { return document.getElementById(id); };
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var P = {
+    week: { name: "Week", cur: [420,510,480,630,720,890,560], prev: [340,410,455,480,520,640,430], labels: DAYS, full: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], l1: "This week", l2: "Last week", title: "Takings this week", vs: "last week", tickEvery: 1 },
+    month: { name: "Month", cur: [420,380,510,460,690,820,540,400,360,490,530,740,880,610,450,470,560,620,810,1020,930,640,720,860,380,290,520,610,450,570], prev: [350,310,420,390,540,650,430,330,300,400,380,520,610,450,340,360,410,470,590,720,560,380,420,510,330,360,450,480,390,420], labels: null, l1: "This month", l2: "Last month", title: "Takings this month", vs: "last month", tickEvery: 5 },
+    year: { name: "Year", cur: [6200,6900,9800,13400,15900,18200,19800,17100,13600,10200,8300,9700], prev: [5400,5700,7900,11100,13200,15100,16000,14800,11200,8100,7000,8100], labels: MONTHS, full: ["January","February","March","April","May","June","July","August","September","October","November","December"], l1: "This year", l2: "Last year", title: "Takings this year", vs: "last year", tickEvery: 1 }
+  };
+  P.month.labels = P.month.cur.map(function (_, i) { return String(i + 1); });
+  P.month.full = P.month.cur.map(function (_, i) { return i + 1 + " December"; });
+  var order = ["week", "month", "year"];
+  var cur = "week", active = null, auto = true, timer = 0, shown = 0, tween = 0;
+  var svg = $("svg"), plot = $("plot"), tip = $("tip");
+  var W = 0, H = 0, M = { t: 8, r: 8, b: 28, l: 44 }, geo = null;
+  var money = function (v) { return "£" + Math.round(v).toLocaleString("en-GB"); };
+  var kfmt = function (v) { return v >= 1000 ? "£" + (v / 1000).toFixed(v % 1000 ? 1 : 0) + "k" : "£" + v; };
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function sum(a) { return a.reduce(function (s, v) { return s + v; }, 0); }
+  function smooth(pts) {
+    var d = "M" + pts[0][0] + "," + pts[0][1];
+    for (var i = 1; i < pts.length; i++) { var mx = (pts[i - 1][0] + pts[i][0]) / 2; d += " C" + mx + "," + pts[i - 1][1] + " " + mx + "," + pts[i][1] + " " + pts[i][0] + "," + pts[i][1]; }
+    return d;
+  }
+  function draw(animate) {
+    var d = P[cur]; W = plot.clientWidth; H = plot.clientHeight;
+    if (!W || !H) return;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.innerHTML = "";
+    var max = Math.max.apply(null, d.cur.concat(d.prev)) * 1.1;
+    var step = Math.pow(10, Math.floor(Math.log10(max / 3))); var nice = [1, 2, 2.5, 5, 10].map(function (m) { return m * step; }).filter(function (s) { return max / s <= 4.5; })[0] || step * 10;
+    var top = Math.ceil(max / nice) * nice, n = d.cur.length, iw = W - M.l - M.r, ih = H - M.t - M.b;
+    var x = function (i) { return M.l + (n === 1 ? 0 : i * iw / (n - 1)); }, y = function (v) { return M.t + ih - v / top * ih; };
+    var defs = el("defs", {}, svg), g = el("linearGradient", { id: "fill", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    el("stop", { offset: "0%", "stop-color": getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#225bff", "stop-opacity": .28 }, g);
+    el("stop", { offset: "100%", "stop-color": getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#225bff", "stop-opacity": 0 }, g);
+    var axis = el("g", { "class": "axis" }, svg);
+    for (var v = 0; v <= top + 1; v += nice) { el("line", { x1: M.l, x2: W - M.r, y1: y(v), y2: y(v), stroke: "#e1e5ec", "stroke-width": 1 }, axis); var t = el("text", { x: M.l - 8, y: y(v) + 4, "text-anchor": "end" }, axis); t.textContent = kfmt(v); }
+    d.labels.forEach(function (l, i) { if (i % d.tickEvery) return; var t = el("text", { x: x(i), y: H - 8, "text-anchor": n > 1 && i === 0 ? "start" : (i === n - 1 ? "end" : "middle") }, axis); t.textContent = l; });
+    var cp = d.cur.map(function (v, i) { return [x(i), y(v)]; }), pp = d.prev.map(function (v, i) { return [x(i), y(v)]; });
+    var curve = smooth(cp);
+    el("path", { "class": "prev-line", d: smooth(pp) }, svg);
+    var cl = el("clipPath", { id: "reveal" }, defs), rc = el("rect", { "class": "reveal", x: 0, y: -12, width: W, height: H + 24 }, cl);
+    if (reduce || !animate) { rc.style.animation = "none"; rc.style.transform = "none"; }
+    el("path", { "class": "area", "clip-path": "url(#reveal)", d: curve + " L" + x(n - 1) + "," + (M.t + ih) + " L" + x(0) + "," + (M.t + ih) + " Z" }, svg);
+    var ln = el("path", { "class": "cur-line draw", d: curve, pathLength: 1 }, svg);
+    if (reduce || !animate) { ln.style.animation = "none"; ln.style.strokeDashoffset = 0; }
+    el("line", { id: "cursor", y1: M.t, y2: M.t + ih, stroke: "#aab2c0", "stroke-dasharray": "4 4", opacity: 0 }, svg);
+    var dot = el("g", { id: "dot", opacity: 0 }, svg);
+    el("circle", { r: 8, "class": "halo" }, dot); el("circle", { r: 4.5, "class": "pt" }, dot);
+    geo = { x: x, y: y, n: n, iw: iw };
+    if (active !== null) place(active);
+  }
+  function setHead(i) {
+    var d = P[cur], c, p, label, cmp;
+    if (i === null) { c = sum(d.cur); p = sum(d.prev); label = d.title; cmp = money(p) + " " + d.vs; }
+    else { c = d.cur[i]; p = d.prev[i]; label = d.full[i]; cmp = money(p) + " same point " + d.vs.replace("last ", "last ") ; }
+    var ch = (c - p) / p * 100, chip = $("chip");
+    chip.textContent = (ch >= 0 ? "+" : "") + ch.toFixed(1) + "%"; chip.className = "chip" + (ch < 0 ? " down" : "");
+    $("lbl").textContent = label; $("cmp").textContent = cmp;
+    count(c);
+  }
+  function count(to) {
+    cancelAnimationFrame(tween); var from = shown, t0 = performance.now(), dur = reduce ? 0 : 450;
+    (function f(t) { var k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3); shown = from + (to - from) * e; $("val").textContent = money(shown); if (k < 1) tween = requestAnimationFrame(f); })(t0);
+  }
+  function place(i) {
+    if (!geo) return; var d = P[cur], px = geo.x(i), py = geo.y(d.cur[i]);
+    var c = $("cursor"), dot = $("dot"); c.setAttribute("x1", px); c.setAttribute("x2", px); c.setAttribute("opacity", 1);
+    dot.setAttribute("transform", "translate(" + px + "," + py + ")"); dot.setAttribute("opacity", 1);
+    tip.innerHTML = "<b>" + money(d.cur[i]) + "</b><span>" + d.full[i] + " &middot; " + money(d.prev[i]) + " " + d.vs + "</span>";
+    tip.classList.add("on");
+    var tw = tip.offsetWidth, left = Math.max(0, Math.min(W - tw, px - tw / 2)), topPos = Math.max(0, py - tip.offsetHeight - 16);
+    tip.style.transform = "translate(" + left + "px," + topPos + "px)";
+  }
+  function setActive(i) {
+    if (i === active) return; active = i;
+    if (i === null) { $("cursor").setAttribute("opacity", 0); $("dot").setAttribute("opacity", 0); tip.classList.remove("on"); setHead(null); return; }
+    place(i); setHead(i); $("live").textContent = P[cur].full[i] + ": " + money(P[cur].cur[i]);
+  }
+  function setPeriod(p, animate) {
+    cur = p; active = null; var d = P[p];
+    order.forEach(function (k) { var b = $("t-" + k); b.setAttribute("aria-selected", k === p); b.tabIndex = k === p ? 0 : -1; });
+    $("l1").textContent = d.l1; $("l2").textContent = d.l2; tip.classList.remove("on");
+    draw(animate !== false); setHead(null);
+  }
+  function stop() { auto = false; clearInterval(timer); clearTimeout(timer); }
+  function idx(e) { var r = plot.getBoundingClientRect(), x = e.clientX - r.left - M.l; return Math.max(0, Math.min(geo.n - 1, Math.round(x / geo.iw * (geo.n - 1)))); }
+  plot.addEventListener("pointermove", function (e) { if (!geo) return; stop(); setActive(idx(e)); });
+  plot.addEventListener("pointerleave", function () { setActive(null); });
+  plot.addEventListener("keydown", function (e) {
+    var n = geo.n, k = e.key, i = active === null ? (k === "ArrowLeft" ? n : -1) : active;
+    if (k === "ArrowRight") i = Math.min(n - 1, i + 1); else if (k === "ArrowLeft") i = Math.max(0, i - 1); else if (k === "Home") i = 0; else if (k === "End") i = n - 1; else if (k === "Escape") { setActive(null); return; } else return;
+    e.preventDefault(); stop(); setActive(i);
+  });
+  plot.addEventListener("blur", function () { setActive(null); });
+  $("tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; stop(); setPeriod(b.dataset.p); });
+  $("tabs").addEventListener("keydown", function (e) {
+    var i = order.indexOf(cur), k = e.key;
+    if (k === "ArrowRight") i = (i + 1) % 3; else if (k === "ArrowLeft") i = (i + 2) % 3; else if (k === "Home") i = 0; else if (k === "End") i = 2; else return;
+    e.preventDefault(); stop(); setPeriod(order[i]); $("t-" + order[i]).focus();
+  });
+  $("tabs").addEventListener("focusin", stop);
+  new ResizeObserver(function () { draw(false); }).observe(plot);
+  setPeriod("week");
+  function nextP() { if (auto) setPeriod(order[(order.indexOf(cur) + 1) % 3]); }
+  timer = setTimeout(function () { nextP(); if (auto) timer = setInterval(nextP, 2600); }, 1700);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animated checkbox: booking add-ons</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #141a24;
+  --muted: #5d6675;
+  --surface: #f4f6fa;
+  --card: #fff;
+  --line: #e1e5ec;
+  --accent: #141a24;
+  --accent-soft: #e6edff;
+  --accent-ink: #fff;
+  --radius: 16px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+.card { width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.paw { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--accent-soft); color: var(--ink); display: grid; place-items: center; }
+.paw svg { width: 20px; height: 20px; }
+h1 { font-size: 16px; line-height: 1.25; margin: 0; }
+.sub { font-size: 13px; color: var(--muted); margin: 0; }
+ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+li { border-bottom: 1px solid var(--line); }
+.row { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 0; cursor: pointer; user-select: none; }
+.row input { position: absolute; opacity: 0; width: 18px; height: 18px; margin: 0; left: 0; cursor: pointer; }
+.box { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid #7a8393; display: grid; place-items: center; transition: background-color calc(.2s * var(--speed)) ease-out, border-color calc(.2s * var(--speed)) ease-out; }
+.row:hover .box { border-color: #5d6675; }
+.box svg { width: 100%; height: 100%; color: var(--accent-ink); overflow: visible; }
+.box path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset calc(.3s * var(--speed)) ease-out, opacity 0s; }
+input:checked ~ .box { background: var(--accent); border-color: transparent; }
+input:checked ~ .box path { stroke-dashoffset: 0; opacity: 1; }
+input:focus-visible ~ .box { outline: 2px solid var(--ink); outline-offset: 2px; }
+.name { position: relative; font-size: 15px; font-weight: 500; transition: color calc(.2s * var(--speed)) ease-out; }
+.name::after { content: ""; position: absolute; left: 0; top: 50%; height: 1.5px; width: 0; background: var(--muted); opacity: 0; transform: translateY(-50%); transition: width calc(.4s * var(--speed)) cubic-bezier(.34,1.3,.64,1), opacity calc(.2s * var(--speed)); }
+input:checked ~ .name { color: var(--muted); }
+input:checked ~ .name::after { width: 100%; opacity: 1; }
+.price { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.total { display: flex; align-items: baseline; justify-content: space-between; padding-top: 16px; }
+.total span { font-size: 13px; color: var(--muted); }
+.total b { font-size: 24px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.count { font-size: 12px; color: var(--muted); margin: 4px 0 0; text-align: right; }
+@media (max-height: 460px) { body { padding: 16px; } .row { padding: 8px 0; } .head { margin-bottom: 8px; } .total { padding-top: 12px; } }
+@media (min-width: 860px) { .card { max-width: 460px; padding: 32px; } }
+@media (prefers-reduced-motion: reduce) {
+  .box, .box path, .name, .name::after { transition-duration: .01s; }
+}
+</style>
+</head>
+<body>
+<main class="card" id="app">
+  <div class="head">
+    <div class="paw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="10" r="1.8"/><circle cx="9.5" cy="5.5" r="1.8"/><circle cx="14.5" cy="5.5" r="1.8"/><circle cx="19" cy="10" r="1.8"/><path d="M7 17c0-3 2.5-5 5-5s5 2 5 5c0 2-1.5 3-3 3-1 0-1.4-.5-2-.5s-1 .5-2 .5c-1.5 0-3-1-3-3z"/></svg></div>
+    <div><h1>Biscuit's full groom</h1><p class="sub">Paws &amp; Whiskers, Prestatyn. Pick your extras.</p></div>
+  </div>
+  <ul id="list" role="group" aria-label="Grooming add-ons">
+    <li><label class="row"><input type="checkbox" data-price="8"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M 5 11 L 8.2 14 L 15 6"/></svg></span><span class="name">Nail trim</span><span class="price">£8</span></label></li>
+    <li><label class="row"><input type="checkbox" data-price="10" checked><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M 5 11 L 8.2 14 L 15 6"/></svg></span><span class="name">Teeth clean</span><span class="price">£10</span></label></li>
+    <li><label class="row"><input type="checkbox" data-price="15"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M 5 11 L 8.2 14 L 15 6"/></svg></span><span class="name">De-shed treatment</span><span class="price">£15</span></label></li>
+    <li><label class="row"><input type="checkbox" data-price="4"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M 5 11 L 8.2 14 L 15 6"/></svg></span><span class="name">Bandana</span><span class="price">£4</span></label></li>
+  </ul>
+  <div class="total"><span>Full groom £35 plus extras</span><b id="total" aria-live="off">£45</b></div>
+  <p class="count" id="count">1 extra selected</p>
+</main>
+<script>
+(function () {
+  var BASE = 35;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#list input'));
+  var total = document.getElementById('total');
+  var count = document.getElementById('count');
+  var auto = true, timer = null, step = 0;
+
+  function update() {
+    var sum = BASE, n = 0;
+    boxes.forEach(function (b) { if (b.checked) { sum += +b.dataset.price; n++; } });
+    total.textContent = '£' + sum;
+    count.textContent = n + (n === 1 ? ' extra' : ' extras') + ' selected';
+  }
+  function tick() {
+    var b = boxes[step % boxes.length];
+    b.checked = !b.checked;
+    step++;
+    update();
+  }
+  function stop() {
+    if (!auto) return;
+    auto = false;
+    clearInterval(timer);
+    total.setAttribute('aria-live', 'polite');
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', function () { stop(); update(); }); });
+  ['pointerdown', 'keydown'].forEach(function (ev) { document.getElementById('app').addEventListener(ev, stop); });
+  update();
+  setTimeout(function () {
+    if (!auto) return;
+    tick();
+    timer = setInterval(tick, 2000);
+  }, 1700);
+})();
+</script>
+</body>
+</html>

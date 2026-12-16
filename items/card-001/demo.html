@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipeable offer card deck</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #141a24;
+  --muted: #515b6b;
+  --surface: #f4f6fa;
+  --card: #fff;
+  --line: #e1e5ec;
+  --accent: #225bff;
+  --accent-soft: #e6edff;
+  --accent-ink: #fff;
+  --yes: #0f7a47;
+  --no: #c0352d;
+  --radius: 24px;
+  --speed: 1;
+  --card-w: 340px;
+  --card-h: 480px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); overflow: hidden; }
+button { font: inherit; color: inherit; }
+.page { height: 100dvh; display: grid; grid-template-columns: 1fr; place-items: center; padding: 16px; gap: 48px; }
+.intro, .saved { display: none; }
+.stage { display: flex; flex-direction: column; align-items: center; gap: 16px; min-height: 0; width: 100%; }
+
+/* Deck */
+.deck { position: relative; width: min(var(--card-w), 100%); height: clamp(208px, calc(100dvh - 148px), var(--card-h)); margin-bottom: 24px; touch-action: pan-y; outline: none; border-radius: var(--radius); user-select: none; -webkit-user-select: none; }
+.deck:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.slot { position: absolute; inset: 0; z-index: calc(10 - var(--pos)); transform: translateY(calc(var(--pos) * 14px)) scale(calc(1 - var(--pos) * .05)); transition: transform calc(.25s * var(--speed)) cubic-bezier(.34,1.3,.64,1); }
+.slot.snap { transition: none; }
+.card { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--card); border-radius: var(--radius); border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(20,26,36,.06), 0 12px 24px -12px rgba(20,26,36,.2); transform-origin: 50% 165%; cursor: grab; will-change: transform; opacity: 1; transition: opacity calc(.2s * var(--speed)) ease-out; }
+.slot.buried .card { opacity: 0; }
+.slot.top .card { cursor: grab; }
+.slot.top .card.dragging { cursor: grabbing; transition: none; }
+.card.throw { transition: transform calc(.34s * var(--speed)) cubic-bezier(.2,.7,.2,1), opacity calc(.14s * var(--speed)) ease-out calc(.2s * var(--speed)); opacity: 0; }
+.card.back { transition: transform calc(.45s * var(--speed)) cubic-bezier(.34,1.56,.64,1); }
+
+.art { flex: 1 1 0; min-height: 72px; background: var(--tint); display: grid; place-items: center; color: var(--tint-ink); position: relative; }
+.art svg { width: clamp(48px, 22%, 88px); height: auto; aspect-ratio: 1; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.chip { position: absolute; left: 16px; bottom: 12px; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: var(--card); color: var(--ink); }
+.body { flex: none; padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 4px; }
+.biz { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0; }
+.body h2 { font-size: 20px; line-height: 1.2; margin: 0; letter-spacing: -.01em; }
+.body p.d { font-size: 14px; line-height: 1.45; color: var(--muted); margin: 4px 0 0; }
+.code { margin-top: 8px; align-self: flex-start; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 8px; background: var(--accent-soft); color: #1a47d1; letter-spacing: .04em; }
+.wash { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.wash.yes { background: linear-gradient(270deg, color-mix(in srgb, var(--yes) 55%, transparent), color-mix(in srgb, var(--yes) 12%, transparent) 60%, transparent); }
+.wash.no { background: linear-gradient(90deg, color-mix(in srgb, var(--no) 55%, transparent), color-mix(in srgb, var(--no) 12%, transparent) 60%, transparent); }
+.stamp { position: absolute; top: 24px; pointer-events: none; opacity: 0; font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: .08em; line-height: 1; padding: 4px 12px; border: 3px solid; border-radius: 12px; background: color-mix(in srgb, var(--card) 70%, transparent); }
+.stamp.yes { left: 24px; color: var(--yes); border-color: var(--yes); transform: rotate(-20deg); }
+.stamp.no { right: 24px; color: var(--no); border-color: var(--no); transform: rotate(20deg); }
+
+/* Controls */
+.controls { display: flex; align-items: center; gap: 16px; flex: none; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); font-size: 14px; font-weight: 600; cursor: pointer; transition: border-color calc(.15s * var(--speed)), background calc(.15s * var(--speed)), transform calc(.15s * var(--speed)); }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn.skip { color: var(--no); }
+.btn.save { background: var(--yes); border-color: var(--yes); color: #fff; }
+.btn:hover { border-color: currentColor; }
+.btn.save:hover { filter: brightness(1.06); }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; text-align: center; }
+.hint kbd { font: inherit; font-weight: 600; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hint-short { display: none; }
+
+@media (max-height: 520px) { .hint { display: none; } .page { padding: 16px; } .deck { height: clamp(208px, calc(100dvh - 132px), var(--card-h)); margin-bottom: 24px; } .body { padding: 12px 24px 16px; } .body p.d { display: none; } }
+@media (min-width: 860px) {
+  .page { grid-template-columns: minmax(0, 280px) auto; justify-content: center; padding: 32px; gap: 48px; }
+  .intro { display: block; }
+  .intro h1 { font-size: 28px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px; }
+  .intro p { font-size: 15px; line-height: 1.55; color: var(--muted); margin: 0; }
+  .saved { display: block; margin-top: 32px; }
+  .saved h2 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+  .saved ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-height: 96px; }
+  .saved li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; font-weight: 500; animation: pop calc(.25s * var(--speed)) ease-out; }
+  .saved li i { width: 8px; height: 8px; border-radius: 50%; background: var(--yes); flex: none; }
+  .saved .none { color: var(--muted); font-size: 14px; border-style: dashed; background: transparent; }
+  .deck { height: var(--card-h); }
+}
+@media (min-width: 860px) and (max-height: 520px) { .deck { height: clamp(208px, calc(100dvh - 132px), var(--card-h)); } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) {
+  .slot, .card, .card.throw, .card.back, .btn { transition: none !important; }
+  .saved li { animation: none; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="intro">
+    <h1>Today's offers on the prom</h1>
+    <p>Save the ones you fancy, skip the rest. Cards come round again, so nothing is lost.</p>
+    <div class="saved"><h2>Saved so far</h2><ul id="saved"><li class="none">Nothing saved yet</li></ul></div>
+  </section>
+  <section class="stage">
+    <div class="deck" id="deck" tabindex="0" role="group" aria-roledescription="card deck" aria-label="Local offers. Use the left arrow to skip and the right arrow to save."></div>
+    <div class="controls">
+      <button class="btn skip" id="skip" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Skip</button>
+      <button class="btn save" id="save" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Save offer</button>
+    </div>
+    <p class="hint">Drag a card, or press <kbd>&larr;</kbd> <kbd>&rarr;</kbd></p>
+    <div class="sr" aria-live="polite" id="live"></div>
+  </section>
+</main>
+<script>
+(function () {
+  var OFFERS = [
+    { biz: "Seaglass Café, Mostyn Street", title: "Two flat whites for the price of one", d: "Any weekday before 11 am. Bring a friend, or a very long book.", chip: "Weekdays", code: "FLAT2", tint: "#ffe9d6", ink: "#a4501b", icon: '<path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Z"/><path d="M7 2v2M11 2v2M15 2v2"/>' },
+    { biz: "Mostyn Street Bakery", title: "Free Welsh cake with any large coffee", d: "Baked on the griddle at 9 o'clock and again at 1.", chip: "Until Sunday", code: "WELSH", tint: "#fff1c9", ink: "#8a6a00", icon: '<path d="M4 15a8 8 0 0 1 16 0Z"/><path d="M3 15h18v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z"/><path d="M12 7V4"/>' },
+    { biz: "Orme View Bike Hire", title: "Half-day hire for the price of two hours", d: "Helmets and a map of the Marine Drive loop included.", chip: "This week", code: "ORME2", tint: "#dff3e8", ink: "#16694a", icon: '<circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 8h5l4.5 9M9 8 12 17M14 8l-1-3h3"/>' },
+    { biz: "Craig y Don Cleaners", title: "10% off your first home clean", d: "Eco products, local team, no long contract to sign.", chip: "New customers", code: "FRESH10", tint: "#e3ecff", ink: "#2146a8", icon: '<path d="M12 3 3 11h2v9h14v-9h2Z"/><path d="M10 20v-5h4v5"/>' },
+    { biz: "Happy Valley Ice Cream", title: "Free sprinkles and a flake on any cone", d: "Cash or card. Rain or shine, the van is open until 6.", chip: "Today only", code: "FLAKE", tint: "#fde4ef", ink: "#9b2a62", icon: '<path d="M7 11a5 5 0 0 1 10 0"/><path d="M6 11h12l-6 11Z"/><path d="M12 6V3"/>' },
+    { biz: "Bodafon Physio Studio", title: "Free 15-minute back check", d: "Book a slot on the day and a physio will talk you through it.", chip: "Limited slots", code: "BACK15", tint: "#e6e6fa", ink: "#43439a", icon: '<path d="M3 12h4l2-6 4 12 2-6h6"/>' }
+  ];
+  var deckEl = document.getElementById("deck"), live = document.getElementById("live"), savedEl = document.getElementById("saved");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var THRESH = 110, STACK = 3, RANGE = 260, ROT = 18, VLIM = 90, VEL = 450, EXIT = 900;
+  var order = OFFERS.map(function (_, i) { return i; });
+  var cards = [], busy = false, auto = true, autoN = 0, timers = [];
+
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  OFFERS.forEach(function (o, i) {
+    var slot = el("div", "slot"), card = el("article", "card");
+    card.style.setProperty("--tint", o.tint); card.style.setProperty("--tint-ink", o.ink);
+    card.innerHTML = '<div class="art"><svg viewBox="0 0 24 24" aria-hidden="true">' + o.icon + '</svg><span class="chip">' + o.chip + '</span></div>' +
+      '<div class="body"><p class="biz">' + o.biz + '</p><h2>' + o.title + '</h2><p class="d">' + o.d + '</p><span class="code">Code ' + o.code + '</span></div>' +
+      '<div class="wash yes"></div><div class="wash no"></div><div class="stamp yes">Save</div><div class="stamp no">Skip</div>';
+    slot.appendChild(card); deckEl.appendChild(slot);
+    cards[i] = { slot: slot, card: card, yes: card.querySelector(".wash.yes"), no: card.querySelector(".wash.no"), sy: card.querySelector(".stamp.yes"), sn: card.querySelector(".stamp.no") };
+  });
+
+  function layout(animateSlots) {
+    order.forEach(function (idx, pos) {
+      var c = cards[idx];
+      c.slot.style.setProperty("--pos", Math.min(pos, STACK));
+      c.slot.classList.toggle("top", pos === 0);
+      c.slot.classList.toggle("buried", pos >= STACK);
+      c.slot.setAttribute("aria-hidden", pos === 0 ? "false" : "true");
+      c.slot.style.pointerEvents = pos === 0 ? "auto" : "none";
+    });
+  }
+  function setDrag(c, x, y) {
+    var rot = Math.max(-1, Math.min(1, x / RANGE)) * ROT;
+    c.card.style.transform = "translate(" + x + "px," + y + "px) rotate(" + rot + "deg)";
+    var s = THRESH * .85, w = THRESH * 1.35;
+    var r = Math.max(0, Math.min(1, x / s)), l = Math.max(0, Math.min(1, -x / s));
+    c.sy.style.opacity = r; c.sy.style.transform = "rotate(-20deg) scale(" + (.7 + .3 * r) + ")";
+    c.sn.style.opacity = l; c.sn.style.transform = "rotate(20deg) scale(" + (.7 + .3 * l) + ")";
+    c.yes.style.opacity = Math.max(0, Math.min(1, x / w)) * .9;
+    c.no.style.opacity = Math.max(0, Math.min(1, -x / w)) * .9;
+  }
+  function clearDrag(c) {
+    c.card.style.transform = ""; c.sy.style.opacity = c.sn.style.opacity = c.yes.style.opacity = c.no.style.opacity = 0;
+    c.sy.style.transform = "rotate(-20deg) scale(.7)"; c.sn.style.transform = "rotate(20deg) scale(.7)";
+  }
+  function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
+
+  function commit(dir, vx, vy) {
+    if (busy) return;
+    busy = true;
+    var idx = order[0], c = cards[idx], sign = dir === "right" ? 1 : -1;
+    live.textContent = (dir === "right" ? "Saved: " : "Skipped: ") + OFFERS[idx].title;
+    if (dir === "right") addSaved(idx);
+    var dur = reduce.matches ? 0 : 340 * parseSpeed();
+    // everything behind moves forward while the top card flies off
+    order.push(order.shift());
+    layout();
+    c.slot.style.setProperty("--pos", 0); c.slot.style.zIndex = 20; c.slot.classList.add("snap");
+    if (reduce.matches) { finish(); return; }
+    c.card.classList.remove("dragging"); c.card.classList.add("throw");
+    c.sy.style.opacity = dir === "right" ? 1 : 0; c.sn.style.opacity = dir === "left" ? 1 : 0;
+    c.yes.style.opacity = dir === "right" ? .9 : 0; c.no.style.opacity = dir === "left" ? .9 : 0;
+    var y = (vy == null ? -60 : Math.max(-VLIM, Math.min(VLIM, vy * .12)));
+    c.card.style.transform = "translate(" + sign * EXIT + "px," + y + "px) rotate(" + sign * 40 + "deg)";
+    later(finish, dur + 60);
+    function finish() {
+      c.card.classList.remove("throw"); c.card.style.transform = ""; clearDrag(c);
+      c.slot.style.zIndex = ""; c.slot.classList.remove("snap");
+      layout(); busy = false;
+    }
+  }
+  function parseSpeed() { return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--speed")) || 1; }
+  function addSaved(idx) {
+    if (!savedEl) return;
+    var none = savedEl.querySelector(".none"); if (none) none.remove();
+    var name = OFFERS[idx].biz.split(",")[0];
+    if ([].some.call(savedEl.children, function (li) { return li.dataset.i == idx; })) return;
+    var li = el("li", "", "<i></i>" + name); li.dataset.i = idx; savedEl.appendChild(li);
+    while (savedEl.children.length > 4) savedEl.removeChild(savedEl.firstChild);
+  }
+
+  // Pointer dragging
+  var drag = null;
+  deckEl.addEventListener("pointerdown", function (e) {
+    var c = cards[order[0]];
+    if (busy || e.button > 0 || !c.card.contains(e.target)) return;
+    stopAuto();
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, t: performance.now(), lx: e.clientX, ly: e.clientY, vx: 0, vy: 0, c: c };
+    c.card.classList.remove("back"); c.card.classList.add("dragging");
+    try { deckEl.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  deckEl.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var now = performance.now(), dt = Math.max(1, now - drag.t);
+    drag.vx = (e.clientX - drag.lx) / dt * 1000; drag.vy = (e.clientY - drag.ly) / dt * 1000;
+    drag.lx = e.clientX; drag.ly = e.clientY; drag.t = now;
+    var dy = e.clientY - drag.y0;
+    setDrag(drag.c, e.clientX - drag.x0, Math.max(-VLIM, Math.min(VLIM, dy * .5)));
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag, dx = e.clientX - d.x0; drag = null;
+    d.c.card.classList.remove("dragging");
+    var fast = performance.now() - d.t < 120 ? Math.abs(d.vx) > VEL : false;
+    if (e.type !== "pointercancel" && (Math.abs(dx) > THRESH || (fast && Math.abs(dx) > 24))) {
+      commit(dx > 0 ? "right" : "left", d.vx, d.vy);
+    } else {
+      d.c.card.classList.add("back"); clearDrag(d.c);
+      later(function () { d.c.card.classList.remove("back"); }, 480);
+    }
+  }
+  deckEl.addEventListener("pointerup", end);
+  deckEl.addEventListener("pointercancel", end);
+  deckEl.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); stopAuto(); commit("left"); }
+    else if (e.key === "ArrowRight" || e.key === "Enter") { e.preventDefault(); stopAuto(); commit("right"); }
+  });
+  document.getElementById("skip").addEventListener("click", function () { stopAuto(); commit("left"); });
+  document.getElementById("save").addEventListener("click", function () { stopAuto(); commit("right"); });
+  document.addEventListener("keydown", function () { stopAuto(); }, true);
+  document.addEventListener("pointerdown", function () { stopAuto(); }, true);
+
+  // Gentle auto-demo until the user interacts
+  var autoTimer = null;
+  function stopAuto() { if (!auto) return; auto = false; clearTimeout(autoTimer); }
+  function tick() {
+    if (!auto) return;
+    autoN++;
+    commit(autoN % 3 === 0 ? "left" : "right");
+    autoTimer = setTimeout(tick, 2000);
+  }
+  layout();
+  autoTimer = setTimeout(tick, 1700);
+})();
+</script>
+</body>
+</html>

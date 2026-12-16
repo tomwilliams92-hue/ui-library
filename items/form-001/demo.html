@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-up input that bursts into particles</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #141a24;
+  --muted: #5d6675;
+  --surface: #f4f6fa;
+  --card: #fff;
+  --line: #e1e5ec;
+  --accent: #225bff;
+  --accent-soft: #e6edff;
+  --accent-ink: #fff;
+  --danger: #b42318;
+  --radius: 16px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); overflow: hidden; }
+.stage { height: 100dvh; display: grid; place-items: center; padding: 24px; position: relative; overflow: hidden; }
+.card { position: relative; width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 32px 0; z-index: 1; }
+.card .kicker { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 4px; }
+.card h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; letter-spacing: -.01em; }
+.card p.lead { margin: 0 0 24px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.row { display: flex; gap: 8px; }
+.field { position: relative; flex: 1; min-width: 0; }
+input[type=email] { width: 100%; height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 16px; font-weight: 500; transition: border-color calc(.15s * var(--speed)), box-shadow calc(.15s * var(--speed)); }
+input[type=email]::placeholder { color: #8b93a1; font-weight: 400; }
+input[type=email]:hover { border-color: #c4cbd8; }
+input[type=email]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+input[aria-invalid="true"] { border-color: var(--danger); }
+button.go { flex: none; height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 108px; transition: opacity calc(.15s * var(--speed)), transform calc(.15s * var(--speed)); }
+button.go:hover { opacity: .92; }
+button.go:active { transform: scale(.98); }
+button.go:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+button.go[disabled] { cursor: progress; opacity: .85; }
+.spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); border-top-color: currentColor; animation: spin calc(.7s / var(--speed)) linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.msg { min-height: 24px; margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.msg.err { color: var(--danger); }
+.msg.ok { color: #0f6b3a; font-weight: 600; }
+.msg svg { flex: none; width: 16px; height: 16px; }
+.parts { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 0; pointer-events: none; }
+.p { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity; }
+.p svg { display: block; width: 18px; height: 18px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 860px) {
+  .card { padding: 24px 24px 0; }
+  .msg { min-height: 16px; }
+}
+@media (max-width: 480px) { .row { flex-direction: column; } button.go { width: 100%; } }
+@media (max-height: 460px) { .card { padding: 24px 24px 0; } .card p.lead { margin-bottom: 16px; } .card h1 { font-size: 20px; } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2s; } input[type=email], button.go { transition: none; } }
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="parts" id="parts" aria-hidden="true"></div>
+  <form class="card" id="form" novalidate>
+    <p class="kicker">Tŷ Heulwen Yoga, Abergele</p>
+    <h1>Join the studio newsletter</h1>
+    <p class="lead">Weekly timetable changes, new beginner blocks and the odd retreat day. We will email once a week at most.</p>
+    <label for="email">Email address</label>
+    <div class="row">
+      <div class="field" id="field">
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.co.uk" aria-describedby="msg">
+      </div>
+      <button class="go" id="go" type="submit"><span id="golabel">Sign me up</span></button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+  <span class="sr" id="mirror" aria-hidden="true"></span>
+</main>
+<script>
+(function () {
+  var form = document.getElementById("form"), input = document.getElementById("email"), parts = document.getElementById("parts"),
+      field = document.getElementById("field"), go = document.getElementById("go"), label = document.getElementById("golabel"), msg = document.getElementById("msg");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var auto = true, touched = false;
+  var colours = ["var(--accent)", "#f2a33a", "#2fa36b", "#e2578a"];
+  var shapes = [
+    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7 7 5 11 5 14a7 7 0 0 0 14 0c0-3-2-7-7-12Z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c3 4 3 8 0 12-3-4-3-8 0-12Zm-8 8c4 0 7 2 8 6-4 0-7-2-8-6Zm16 0c-1 4-4 6-8 6 1-4 4-6 8-6Z"/></svg>'
+  ];
+  var live = [];
+  var raf = null, last = 0;
+
+  var mirror = document.getElementById("mirror");
+  function caretX() {
+    var cs = getComputedStyle(input);
+    mirror.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font:" + cs.font + ";letter-spacing:" + cs.letterSpacing;
+    mirror.textContent = input.value;
+    var w = mirror.getBoundingClientRect().width;
+    return Math.min(parseFloat(cs.paddingLeft) + w, input.clientWidth - 8);
+  }
+  function burst(n, fromButton) {
+    if (reduce) return;
+    // Particles live behind the card (z-index 0 vs 1), so they never cover a label or typed text.
+    var sr = parts.parentNode.getBoundingClientRect(), x, y, wide = !!fromButton;
+    if (wide) { var br = go.getBoundingClientRect(); x = br.left + br.width / 2 - sr.left; y = br.top + br.height / 2 - sr.top; }
+    else { var ir = input.getBoundingClientRect(); x = ir.left + caretX() - sr.left; y = ir.top + ir.height / 2 - sr.top; }
+    for (var i = 0; i < n; i++) {
+      var el = document.createElement("div");
+      el.className = "p";
+      el.style.color = colours[Math.floor(Math.random() * colours.length)];
+      el.innerHTML = shapes[Math.floor(Math.random() * shapes.length)];
+      parts.appendChild(el);
+      var s = 0.6 + Math.random() * 0.8;
+      live.push({ el: el, x: x, y: y, vx: (Math.random() < .5 ? -1 : 1) * (wide ? 100 + Math.random() * 180 : 60 + Math.random() * 120), vy: -(wide ? 160 + Math.random() * 180 : 100 + Math.random() * 140), g: 700, born: performance.now(), life: 1200 + Math.random() * 500, s: s, r: Math.random() * 360, vr: (Math.random() - 0.5) * 540 });
+    }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  }
+  function tick(t) {
+    var dt = Math.min(0.032, (t - last) / 1000); last = t;
+    var SW = parts.parentNode.clientWidth, SH = parts.parentNode.clientHeight;
+    live = live.filter(function (p) {
+      var age = t - p.born;
+      if (age >= p.life) { p.el.remove(); return false; }
+      p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt;
+      var k = age / p.life;
+      var edge = Math.max(0, Math.min(1, Math.min(p.x, p.y, SW - p.x, SH - p.y) / 56));
+      p.el.style.opacity = String(Math.min(edge, k > 0.6 ? 1 - (k - 0.6) / 0.4 : 1));
+      p.el.style.transform = "translate(" + p.x + "px," + p.y + "px) translate(-50%,-50%) scale(" + p.s + ") rotate(" + p.r + "deg)";
+      return true;
+    });
+    raf = live.length ? requestAnimationFrame(tick) : null;
+  }
+
+  input.addEventListener("input", function () {
+    if (input.value.length) burst(3);
+    if (touched) clearMsg();
+  });
+
+  var check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  var warn = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
+  function clearMsg() { msg.className = "msg"; msg.innerHTML = ""; input.removeAttribute("aria-invalid"); }
+  function error(t) { msg.className = "msg err"; msg.innerHTML = warn + "<span></span>"; msg.lastChild.textContent = t; input.setAttribute("aria-invalid", "true"); }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    stopAuto();
+    var v = input.value.trim();
+    if (!v) { error("Enter your email address so we know where to send it."); input.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { error("That does not look like an email address. Check for a missing @ or dot."); input.focus(); return; }
+    clearMsg();
+    go.disabled = true; go.setAttribute("aria-busy", "true");
+    label.textContent = "Sending";
+    var sp = document.createElement("span"); sp.className = "spin"; sp.id = "sp"; go.insertBefore(sp, label);
+    burst(24, true);
+    setTimeout(function () {
+      sp.remove(); go.disabled = false; go.removeAttribute("aria-busy"); label.textContent = "Sign me up";
+      msg.className = "msg ok"; msg.innerHTML = check + "<span>You are on the list. Look out for Friday's timetable.</span>";
+      input.value = "";
+    }, 1100);
+  });
+
+  // Auto demo: types a sample address letter by letter, then clears, until the user focuses the field.
+  var sample = "hannah@tyheulwen.uk", pos = 0, timer, typing = true;
+  function demo() {
+    if (!auto) return;
+    if (typing) {
+      pos++;
+      input.value = sample.slice(0, pos);
+      burst(2);
+      if (pos >= sample.length) { typing = false; timer = setTimeout(demo, 1400); return; }
+      timer = setTimeout(demo, 110);
+    } else {
+      input.value = ""; pos = 0; typing = true;
+      timer = setTimeout(demo, 700);
+    }
+  }
+  function stopAuto() {
+    if (!auto) return;
+    auto = false; clearTimeout(timer); touched = true;
+    if (input.value === sample.slice(0, pos)) input.value = "";
+  }
+  input.addEventListener("focus", stopAuto);
+  go.addEventListener("pointerdown", stopAuto);
+  timer = setTimeout(demo, 300);
+})();
+</script>
+</body>
+</html>

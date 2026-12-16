@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel buttons: arcade café</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #1b1530;
+  --muted: #5f5a73;
+  --surface: #eef1f5;
+  --card: #fff;
+  --line: #d5dce5;
+  --accent: #2a2147;
+  --accent-soft: #ffd75e;
+  --accent-ink: #fff;
+  --radius: 0px;
+  --speed: 1;
+  --px: 6px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); min-height: 100dvh; display: grid; place-items: center; padding: 24px; }
+.panel { width: 100%; max-width: 560px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px 24px; }
+h1 { font-size: 24px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 8px; }
+.lede { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0 0 32px; }
+.btns { display: flex; flex-wrap: wrap; gap: 24px; padding: 0 var(--px); }
+
+/* Pixel border, drawn the way 8bitcn does it: ::before is the top edge, ::after the bottom edge,
+   and two box-shadows add the side bars. */
+.px {
+  --pixel-border: var(--ink);
+  --pixel-shade: transparent;
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 24px; border: 0; border-radius: 0; cursor: pointer;
+  font: 800 13px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  background: var(--bg); color: var(--fg);
+  box-shadow: -12px 0 0 -6px var(--pixel-border), 12px 0 0 -6px var(--pixel-border);
+  transition: transform calc(.08s * var(--speed)) ease-out, background-color calc(.15s * var(--speed)) ease-out;
+}
+.px svg { width: 16px; height: 16px; flex: none; }
+.px::before, .px::after { content: ""; position: absolute; pointer-events: none; border: 0 solid var(--pixel-border); left: var(--px); right: var(--px); height: 18px; }
+.px::before { top: calc(var(--px) * -1); border-top-width: var(--px); box-shadow: -12px 0 0 -6px var(--pixel-shade), -12px 6px 0 -6px var(--pixel-shade), 12px 0 0 -6px var(--pixel-shade), -12px 0 0 -6px var(--pixel-border), 12px 0 0 -6px var(--pixel-border), inset 6px 6px 0 0 var(--pixel-shade); }
+.px::after { bottom: calc(var(--px) * -1); border-bottom-width: var(--px); box-shadow: 12px 0 0 -6px var(--pixel-shade), 12px -6px 0 -6px var(--pixel-shade), -12px 0 0 -6px var(--pixel-shade), -12px 0 0 -6px var(--pixel-border), 12px 0 0 -6px var(--pixel-border), inset -6px -6px 0 0 var(--pixel-shade); }
+.px.outline::before { box-shadow: -12px 0 0 -6px var(--pixel-border), 12px 0 0 -6px var(--pixel-border); }
+.px.outline::after { box-shadow: -12px 0 0 -6px var(--pixel-border), 12px 0 0 -6px var(--pixel-border); }
+
+.primary { --bg: var(--accent); --fg: var(--accent-ink); --pixel-shade: color-mix(in oklab, #fff 22%, transparent); }
+.secondary { --bg: var(--accent-soft); --fg: var(--ink); --pixel-shade: color-mix(in oklab, var(--ink) 20%, transparent); }
+.outline { --bg: var(--card); --fg: var(--ink); }
+.primary:hover { --bg: color-mix(in oklab, var(--accent) 85%, #fff); }
+.secondary:hover { --bg: color-mix(in oklab, var(--accent-soft) 85%, #fff); }
+.outline:hover { --bg: var(--surface); }
+.px:active, .px.is-pressed { transform: translateY(4px); }
+.px:focus-visible { outline: 3px solid var(--ink); outline-offset: 10px; }
+
+.status { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+.status p { margin: 0; min-height: 21px; }
+.tokens { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tokens i { width: 12px; height: 12px; background: var(--accent-soft); box-shadow: 0 0 0 2px var(--ink); }
+
+@media (max-height: 460px) { .panel { padding: 24px; } .lede { margin-bottom: 24px; } .status { margin-top: 24px; } h1 { font-size: 20px; } }
+@media (min-width: 860px) { .panel { max-width: 640px; padding: 48px; } h1 { font-size: 32px; } .lede { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .px { transition-duration: .01s; } }
+</style>
+</head>
+<body>
+<main class="panel" id="app">
+  <h1>Pixel Pier Arcade Café</h1>
+  <p class="lede">Retro cabinets, proper coffee and a toasted teacake on Rhyl seafront that never lasts the level. Tokens go on the cabinets, not the cake.</p>
+  <div class="btns">
+    <button type="button" class="px primary" data-act="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16v13H4zM4 11h16M8 4v4M16 4v4"/></svg>Book a table</button>
+    <button type="button" class="px secondary" data-act="tokens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 12h6"/></svg>Buy tokens</button>
+    <button type="button" class="px outline" data-act="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>Menu</button>
+  </div>
+  <div class="status"><p id="msg" aria-live="off">Pick something to get started.</p><span class="tokens"><i aria-hidden="true"></i><span id="bal">20</span> tokens</span></div>
+</main>
+<script>
+(function () {
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.px'));
+  var msg = document.getElementById('msg'), balEl = document.getElementById('bal');
+  var bal = 20, tables = 0, auto = true, timer = null, step = 0;
+  var acts = {
+    book: function () { tables++; msg.textContent = 'Table for 4 requested, Saturday at 7pm' + (tables > 1 ? ' (' + tables + ' requests)' : '') + '.'; },
+    tokens: function () { bal += 10; balEl.textContent = bal; msg.textContent = '10 tokens added. Happy gaming.'; },
+    menu: function () { msg.textContent = 'Today: toasted teacake £3.50, flat white £2.80, pixel pancakes £6.'; }
+  };
+  function run(b) { acts[b.dataset.act](); }
+  function press() {
+    var b = btns[step % btns.length]; step++;
+    b.classList.add('is-pressed');
+    run(b);
+    setTimeout(function () { b.classList.remove('is-pressed'); }, 260);
+  }
+  function stop() {
+    if (!auto) return;
+    auto = false; clearInterval(timer);
+    btns.forEach(function (b) { b.classList.remove('is-pressed'); });
+    msg.setAttribute('aria-live', 'polite');
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { stop(); run(b); }); });
+  ['pointerdown', 'keydown'].forEach(function (ev) { document.getElementById('app').addEventListener(ev, stop); });
+  setTimeout(function () { if (!auto) return; press(); timer = setInterval(press, 2000); }, 1700);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass dock navigation</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #1d2733;
+  --muted: #566273;
+  --surface: #eef1f5;
+  --card: #fff;
+  --line: #d5dce5;
+  --accent: #a8481a;
+  --accent-soft: #f6e3d7;
+  --accent-ink: #fff;
+  --radius: 24px;
+  --speed: 1;
+  --icon: 44px;
+  --gap: 8px;
+  --pad: 12px;
+  --max: 1.6;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); height: 100dvh; overflow: hidden; position: relative; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.page { position: absolute; inset: 0; padding: 24px 32px 144px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 32px; align-items: stretch; max-width: 1120px; margin: 0 auto; }
+.copy { align-self: center; }
+.copy small { display: block; font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+.copy h1 { margin: 0 0 16px; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -.02em; }
+.copy p { margin: 0; max-width: 40ch; font-size: 16px; line-height: 1.55; color: var(--muted); }
+.copy.swap > * { animation: in calc(.3s * var(--speed)) ease-out; }
+@keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.art { position: relative; min-height: 0; max-height: 560px; align-self: center; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 16px; }
+.art > div { border-radius: 24px; background: var(--card); border: 1px solid var(--line); position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; min-height: 0; }
+.art > div:nth-child(1) { grid-row: span 2; background: #dde5ee; }
+.art > div:nth-child(2) { background: #f3dfcf; }
+.art > div:nth-child(3) { background: #e6ebf1; }
+.art > div:nth-child(4) { background: #f6e3d7; }
+.art > div:nth-child(5) { background: #d9e2ea; }
+.art svg { flex: 1; min-height: 0; width: 100%; }
+.art b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.art em { display: block; font-style: normal; font-size: 12px; font-weight: 500; color: var(--muted); }
+.wrap { position: absolute; left: 0; right: 0; bottom: 32px; display: flex; justify-content: center; padding-inline: 16px; }
+.dock { position: relative; display: flex; align-items: flex-end; gap: var(--gap); padding: var(--pad); min-height: calc(var(--icon) + 2 * var(--pad)); border-radius: 24px; background: rgba(255, 255, 255, .74); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); border: 1px solid rgba(255,255,255,.7); outline: 1px solid var(--line); outline-offset: -1px; }
+.tip { position: absolute; left: 50%; bottom: calc(100% + 8px); pointer-events: none; padding: 4px 12px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap; opacity: 0; transform: translateX(-50%); transition: opacity calc(.15s * var(--speed)) ease-out; z-index: 3; }
+.item.near .tip { opacity: 1; }
+.item { position: relative; flex: none; display: flex; align-items: center; justify-content: center; align-self: flex-end; width: var(--icon); height: var(--icon); padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; }
+.item .face { position: absolute; inset: 0; border-radius: 28%; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); transition: background calc(.15s * var(--speed)), color calc(.15s * var(--speed)); }
+.item .face svg { width: 50%; height: 50%; }
+.item.near .face { color: var(--ink); }
+.item[aria-current="page"] .face { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.item::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--accent); opacity: 0; transform: scale(0); transition: opacity calc(.2s * var(--speed)), transform calc(.2s * var(--speed)); }
+.item[aria-current="page"]::after { opacity: 1; transform: scale(1); }
+.item:focus-visible { outline: none; }
+.item:focus-visible .face { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 860px) {
+  .page { grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px 24px 164px; }
+  .copy h1 { font-size: 32px; }
+  .copy p { font-size: 15px; }
+  .art { gap: 8px; }
+  .art > div { padding: 8px; border-radius: 16px; }
+  .art em { display: none; }
+  .art b { margin-top: 4px; font-size: 11px; }
+  .wrap { bottom: 24px; }
+}
+@media (max-width: 560px) {
+  .page { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 24px; padding: 24px 24px 148px; align-content: stretch; }
+  .copy { align-self: end; }
+  .art { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); max-height: none; height: auto; min-height: 0; align-self: stretch; }
+  .art > div:nth-child(1) { grid-row: auto; grid-column: span 2; }
+  .art b { font-size: 12px; }
+}
+@media (max-width: 420px) {
+  :root { --icon: 40px; --gap: 4px; --pad: 8px; --max: 1.4; }
+  .copy h1 { font-size: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy.swap > * { animation: none; }
+  .tip, .item .face, .item::after { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="copy" id="copy"><small id="kicker">Popty'r Aber, Caernarfon</small><h1 id="title">Fresh bread from half past six.</h1><p id="blurb">Bara brith, cob loaves and Welsh cakes, baked on the Maes every morning.</p></div>
+  <div class="art" aria-hidden="true">
+    <div><svg viewBox="0 10 160 100" preserveAspectRatio="xMidYMid meet"><ellipse cx="80" cy="104" rx="62" ry="6" fill="#1d2733" opacity=".12"/><path d="M16 84c0-34 28-58 64-58s64 24 64 58c0 10-6 18-16 18H32c-10 0-16-8-16-18z" fill="#c9854b"/><path d="M16 84c0-34 28-58 64-58s64 24 64 58" fill="none" stroke="#a8481a" stroke-width="3"/><path d="M52 46l14 26M80 38l6 32M108 46l-8 26" stroke="#f1d3b0" stroke-width="5" stroke-linecap="round"/></svg><b>Cob loaf</b><em>Sold out by ten</em></div>
+    <div><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid meet"><circle cx="42" cy="44" r="26" fill="#d9a05e"/><circle cx="82" cy="40" r="24" fill="#e6b678"/><g fill="#7b3a14"><circle cx="34" cy="38" r="2.4"/><circle cx="48" cy="50" r="2.4"/><circle cx="40" cy="56" r="2.4"/><circle cx="76" cy="34" r="2.4"/><circle cx="88" cy="46" r="2.4"/><circle cx="82" cy="28" r="2.4"/></g></svg><b>Welsh cakes</b><em>Griddled to order</em></div>
+    <div><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid meet"><rect x="18" y="14" width="84" height="56" rx="10" fill="#6b3a22"/><g fill="#d9a05e"><circle cx="40" cy="34" r="5"/><circle cx="66" cy="28" r="5"/><circle cx="86" cy="44" r="5"/><circle cx="52" cy="54" r="5"/><circle cx="74" cy="58" r="4"/></g><rect x="18" y="14" width="84" height="12" rx="6" fill="#4d2918" opacity=".35"/></svg><b>Bara brith</b><em>Sliced, with butter</em></div>
+    <div><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid meet"><path d="M14 58c0-26 20-42 46-42s46 16 46 42z" fill="#e0a95f"/><path d="M14 58h92" stroke="#a8481a" stroke-width="3" stroke-linecap="round"/><path d="M26 48c10-14 24-20 34-20M70 28c12 2 22 10 28 20" stroke="#a8481a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></svg><b>Cheese pasty</b><em>Hot from 7am</em></div>
+    <div><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid meet"><circle cx="60" cy="42" r="28" fill="#e8b24d"/><path d="M60 14c-16 8-16 20 0 28s16 20 0 28" fill="none" stroke="#a8481a" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="30" r="3" fill="#7b3a14"/><circle cx="78" cy="54" r="3" fill="#7b3a14"/></svg><b>Saffron bun</b><em>Baked on Fridays</em></div>
+  </div>
+</div>
+<div class="wrap">
+  <nav class="dock" id="dock" aria-label="Popty'r Aber">
+    <a class="item" href="#home" data-key="home" aria-current="page"><span class="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span><span class="tip" aria-hidden="true">Home</span><span class="sr">Home</span></a>
+    <a class="item" href="#menu" data-key="menu"><span class="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span><span class="tip" aria-hidden="true">Menu</span><span class="sr">Menu</span></a>
+    <a class="item" href="#order" data-key="order"><span class="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span class="tip" aria-hidden="true">Order</span><span class="sr">Order</span></a>
+    <a class="item" href="#find" data-key="find"><span class="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><span class="tip" aria-hidden="true">Find us</span><span class="sr">Find us</span></a>
+    <a class="item" href="#contact" data-key="contact"><span class="face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><span class="tip" aria-hidden="true">Contact</span><span class="sr">Contact</span></a>
+  </nav>
+</div>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dock = document.getElementById("dock");
+  const items = [...dock.querySelectorAll(".item")];
+  const pages = {
+    home: ["Popty'r Aber, Caernarfon", "Fresh bread from half past six.", "Bara brith, cob loaves and Welsh cakes, baked on the Maes every morning."],
+    menu: ["Today's bake", "Loaves, pies and sweet things.", "Cheese and onion pasties, saffron buns, custard slices and a sourdough that sells out by ten."],
+    order: ["Order ahead", "Collect it warm after school.", "Pick your loaves and cakes by 5pm and we will have them bagged for the next morning."],
+    find: ["Find us", "Two minutes from the castle gates.", "Palace Street, Caernarfon. Open Monday to Saturday, 6.30am until 3pm."],
+    contact: ["Get in touch", "Wedding cakes and party boxes.", "Ring the counter or send a message and we will come back to you the same day."]
+  };
+  const n = items.length;
+  let base = 0, gap = 0, pad = 0, maxS = 1.6, sigma = 0;
+  const scales = items.map(() => 1), target = items.map(() => 1);
+  let ptr = null, focusIdx = -1, auto = true, autoIdx = 0, near = -1, raf = 0;
+
+  function measure() {
+    const cs = getComputedStyle(document.documentElement);
+    base = parseFloat(cs.getPropertyValue("--icon"));
+    gap = parseFloat(cs.getPropertyValue("--gap"));
+    pad = parseFloat(cs.getPropertyValue("--pad"));
+    maxS = parseFloat(cs.getPropertyValue("--max"));
+    sigma = base * 1.4;
+  }
+  // Un-magnified centre of item i, relative to the dock's left padding edge.
+  const baseCentre = i => pad + i * (base + gap) + base / 2;
+
+  function compute() {
+    let cx = null;
+    if (ptr !== null) cx = ptr;
+    else if (focusIdx >= 0) cx = baseCentre(focusIdx);
+    else if (auto) cx = baseCentre(autoIdx);
+    let nearest = -1;
+    items.forEach((_, i) => {
+      if (cx === null) { target[i] = 1; return; }
+      const d = (baseCentre(i) - cx) / sigma;
+      target[i] = 1 + (maxS - 1) * Math.exp(-d * d);
+    });
+    if (cx !== null) {
+      let best = Infinity;
+      items.forEach((_, i) => { const d = Math.abs(baseCentre(i) - cx); if (d < best) { best = d; nearest = i; } });
+    }
+    near = nearest;
+    items.forEach((el, i) => el.classList.toggle("near", i === near));
+    loop();
+  }
+
+  function loop() {
+    if (raf) return;
+    raf = requestAnimationFrame(step);
+  }
+  function step() {
+    raf = 0;
+    let moving = false;
+    items.forEach((el, i) => {
+      const diff = target[i] - scales[i];
+      if (reduce || Math.abs(diff) < .002) scales[i] = target[i];
+      else { scales[i] += diff * .22; moving = true; }
+      const s = scales[i], size = base * s;
+      el.style.width = el.style.height = size + "px";
+    });
+    if (moving) raf = requestAnimationFrame(step);
+  }
+  function setPage(key) {
+    items.forEach(a => a.toggleAttribute("aria-current", false));
+    items.forEach(a => { if (a.dataset.key === key) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    const p = pages[key], copy = document.getElementById("copy");
+    document.getElementById("kicker").textContent = p[0];
+    document.getElementById("title").textContent = p[1];
+    document.getElementById("blurb").textContent = p[2];
+    copy.classList.remove("swap"); void copy.offsetWidth; copy.classList.add("swap");
+  }
+
+  function userTook() { auto = false; clearInterval(timer); }
+
+  dock.addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    userTook();
+    const w = dock.parentElement.getBoundingClientRect();
+    const rest = 2 * pad + n * base + (n - 1) * gap;
+    ptr = e.clientX - (w.left + w.width / 2 - rest / 2);
+    compute();
+  });
+  dock.addEventListener("pointerleave", () => { ptr = null; compute(); });
+  dock.addEventListener("focusin", e => {
+    userTook();
+    focusIdx = items.indexOf(e.target.closest(".item"));
+    compute();
+  });
+  dock.addEventListener("focusout", () => { focusIdx = -1; compute(); });
+  items.forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); userTook(); setPage(a.dataset.key);
+  }));
+  dock.addEventListener("keydown", e => {
+    const i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      items[(i + (e.key === "ArrowRight" ? 1 : n - 1)) % n].focus();
+    }
+  });
+
+  const timer = setInterval(() => {
+    if (!auto) return;
+    autoIdx = (autoIdx + 1) % n;
+    compute();
+  }, 1100);
+
+  addEventListener("resize", () => { measure(); items.forEach(el => { el.style.width = el.style.height = ""; }); scales.fill(1); compute(); });
+  measure();
+  // Begin the auto-loop straight away on the first item.
+  autoIdx = 0;
+  compute();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ accordion with side bar</title>
+<style>
+@font-face { font-family: "Plus Jakarta Sans"; src: url("../../vendor/fonts/plus-jakarta-sans.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+  --font: "Plus Jakarta Sans", system-ui, sans-serif;
+  --ink: #141a24;
+  --muted: #4a5465;
+  --surface: #f4f6fa;
+  --card: #fff;
+  --line: #e1e5ec;
+  --accent: #225bff;
+  --accent-soft: #e6edff;
+  --accent-ink: #fff;
+  --radius: 16px;
+  --speed: 1;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--surface); }
+.stage { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; }
+.wrap { width: 100%; max-width: 720px; }
+.head { text-align: center; margin-bottom: 24px; }
+.head .kicker { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 4px; }
+.head h1 { margin: 0; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; }
+.list { list-style: none; margin: 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.item { position: relative; border-bottom: 1px solid var(--line); }
+.item::before { content: ""; position: absolute; left: 8px; top: 12px; bottom: 12px; width: 4px; border-radius: 2px; background: #c9d0db; pointer-events: none; transition: background-color calc(.2s * var(--speed)) ease-out; }
+.item:hover::before { background: var(--muted); }
+.item.open::before { background: var(--accent); }
+.item:last-child { border-bottom: 0; }
+.item h2 { margin: 0; font-size: inherit; }
+.q {
+  all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 16px; width: 100%; min-height: 56px; padding: 12px 16px 12px 28px; cursor: pointer;
+  font-size: 16px; font-weight: 500; color: #2d3544;
+  transition: border-color calc(.2s * var(--speed)) ease-out, background-color calc(.2s * var(--speed)) ease-out, color calc(.2s * var(--speed)) ease-out;
+}
+.q:hover { color: var(--ink); background: var(--surface); }
+.q:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.q .sign { flex: none; width: 20px; height: 20px; position: relative; color: var(--muted); }
+.q .sign::before, .q .sign::after { content: ""; position: absolute; left: 3px; right: 3px; top: 9px; height: 2px; border-radius: 2px; background: currentColor; transition: transform calc(.25s * var(--speed)) ease-out; }
+.q .sign::after { transform: rotate(90deg); }
+.q .txt { flex: 1; min-width: 0; }
+.q[aria-expanded="true"] { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.q[aria-expanded="true"] .sign { color: var(--accent); }
+.q[aria-expanded="true"] .sign::after { transform: rotate(0deg); }
+.panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows calc(.3s * var(--speed)) ease-out, background-color calc(.2s * var(--speed)) ease-out, visibility 0s linear calc(.3s * var(--speed)); }
+.panel > div { overflow: hidden; min-height: 0; }
+.panel p { margin: 0; padding: 4px 48px 24px 64px; font-size: 15px; line-height: 1.6; color: #3a4353; }
+.item.open .panel { grid-template-rows: 1fr; background: var(--accent-soft); visibility: visible; transition-delay: 0s; }
+.foot { margin: 16px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+.foot a { color: var(--accent); font-weight: 600; }
+@media (max-width: 860px) {
+  .stage { padding: 16px; }
+  .head h1 { font-size: 24px; }
+  .panel p { padding: 4px 16px 16px 28px; }
+}
+@media (max-height: 520px) { .stage { padding: 32px 16px 16px; align-items: flex-start; } .head { margin-bottom: 12px; } .head .kicker { display: none; } .head h1 { font-size: 22px; } .q { min-height: 40px; padding: 4px 16px; } .panel p { font-size: 14px; line-height: 1.5; padding: 0 16px 12px 28px; } .foot { margin-top: 12px; font-size: 13px; } }
+@media (prefers-reduced-motion: reduce) {
+  .q, .q .sign::before, .q .sign::after, .panel, .item::before { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="wrap">
+    <div class="head">
+      <p class="kicker">Rhyl Rapid Plumbing</p>
+      <h1>Questions we get asked a lot</h1>
+    </div>
+    <ul class="list" id="list"></ul>
+    <p class="foot">Not here? Ring the office on 01745 555 0142 and we will help.</p>
+  </div>
+</main>
+<script>
+(function () {
+  var items = [
+    ["Do you charge a call-out fee?", "No call-out fee on weekdays between 8am and 5pm. We quote before we start, and you only pay for the time and parts agreed. Out-of-hours visits carry a flat <span style='white-space:nowrap'>£45 call-out</span>."],
+    ["What counts as an emergency?", "Burst pipes, no heating in winter, leaks through ceilings and blocked toilets in a one-bathroom home. Ring us any time and an engineer will aim to be with you within two hours."],
+    ["How often should my boiler be serviced?", "Once a year. A service takes about 45 minutes, keeps your warranty valid and picks up small faults before they turn into a cold January morning. We book you a reminder each spring."],
+    ["Which areas do you cover?", "Rhyl, Prestatyn, Kinmel Bay, Abergele, St Asaph and Rhuddlan. Further out, such as Colwyn Bay and Denbigh, we will usually come, with a small mileage charge we agree up front."],
+    ["How do I pay?", "Card, bank transfer or cash once the job is finished. Larger jobs, like a new boiler, take a deposit up front and the balance on completion. You get a written invoice every time."]
+  ];
+  var list = document.getElementById("list");
+  var rows = [];
+  items.forEach(function (it, i) {
+    var li = document.createElement("li");
+    li.className = "item";
+    li.innerHTML =
+      '<h2><button type="button" class="q" id="q' + i + '" aria-expanded="false" aria-controls="a' + i + '">' +
+      '<span class="sign" aria-hidden="true"></span><span class="txt"></span></button></h2>' +
+      '<div class="panel" id="a' + i + '" role="region" aria-labelledby="q' + i + '"><div><p></p></div></div>';
+    li.querySelector(".txt").textContent = it[0];
+    li.querySelector("p").innerHTML = it[1];
+    list.appendChild(li);
+    rows.push(li);
+  });
+
+  function setOpen(i, open) {
+    var li = rows[i];
+    li.classList.toggle("open", open);
+    li.querySelector(".q").setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  function openOnly(i) {
+    var was = rows[i].classList.contains("open");
+    rows.forEach(function (_, k) { setOpen(k, k === i && !was); });
+  }
+
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest(".q");
+    if (!b) return;
+    var i = rows.indexOf(b.closest(".item"));
+    openOnly(i);
+  });
+  list.addEventListener("keydown", function (e) {
+    var b = e.target.closest(".q");
+    if (!b) return;
+    var qs = rows.map(function (r) { return r.querySelector(".q"); });
+    var i = qs.indexOf(b), n = -1;
+    if (e.key === "ArrowDown") n = (i + 1) % qs.length;
+    else if (e.key === "ArrowUp") n = (i - 1 + qs.length) % qs.length;
+    else if (e.key === "Home") n = 0;
+    else if (e.key === "End") n = qs.length - 1;
+    if (n >= 0) { e.preventDefault(); qs[n].focus(); }
+  });
+
+  // Gentle auto demo: opens the next question every ~2 s until the user steps in.
+  var auto = true, idx = -1, timer;
+  function step() {
+    if (!auto) return;
+    idx = (idx + 1) % rows.length;
+    rows.forEach(function (_, k) { setOpen(k, k === idx); });
+    timer = setTimeout(step, 2000);
+  }
+  function stop() { auto = false; clearTimeout(timer); }
+  ["pointerdown", "keydown", "focusin"].forEach(function (t) { list.addEventListener(t, stop, { once: true }); });
+  timer = setTimeout(step, 1700);
+})();
+</script>
+</body>
+</html>
