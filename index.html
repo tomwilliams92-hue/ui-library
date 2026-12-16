@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI library</title>
+<link rel="preload" href="vendor/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to components</a>
+<header class="top">
+  <div class="top-row wrap">
+    <div class="title">
+      <h1>UI library</h1>
+      <p class="sub" id="summary">Loading…</p>
+    </div>
+    <div class="tools">
+      <label class="search">
+        <span class="visually-hidden">Search by name, ref or source</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="button" class="btn" id="binned" aria-pressed="false" hidden>Binned <span class="n" id="binned-n">0</span></button>
+    </div>
+  </div>
+  <div class="wrap tabs-wrap">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Categories"></div>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+  <div id="warnings" class="notice" hidden></div>
+
+  <section id="library" role="tabpanel" aria-label="Library">
+    <div class="grid" aria-hidden="true">
+      <div class="card skeleton frame-medium"><div class="frame"></div><div class="body"><span></span><span></span></div></div>
+      <div class="card skeleton frame-medium"><div class="frame"></div><div class="body"><span></span><span></span></div></div>
+      <div class="card skeleton frame-medium"><div class="frame"></div><div class="body"><span></span><span></span></div></div>
+    </div>
+  </section>
+
+  <section id="sources" role="tabpanel" aria-labelledby="tab-sources" hidden></section>
+</main>
+
+<div class="toasts" role="region" aria-label="Notifications" id="toasts"></div>
+<div class="visually-hidden" id="announce" aria-live="polite"></div>
+</body>
+</html>
